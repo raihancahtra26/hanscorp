@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#050a0e">
+  <meta name="theme-color" content="#060d0b" id="themeColorMeta">
   <meta name="description" content="Han's Corp. — One vision. Multiple ventures. Connected future.">
   <link rel="canonical" href="https://www.hanscorp.my.id/">
   <meta property="og:title" content="Han's Corp. — Connected Business Ecosystem">
@@ -12,110 +12,169 @@
   <meta property="og:type" content="website">
   <title>Han's Corp. — Connected Business Ecosystem</title>
 
-  <!-- Google Fonts: Unbounded (Display) & Inter (Body/UI) -->
+  <!-- Google Fonts: Unbounded (Display), Inter (UI) & Material Symbols Rounded -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&display=swap" rel="stylesheet">
 
   <style>
     /* ==========================================================================
-       1. DESIGN TOKENS & THEME SYSTEM (DARK DEFAULT / LIGHT MODE)
+       1. GOOGLE MATERIAL DESIGN 3 — HANS CORP DESIGN TOKENS
        ========================================================================== */
     :root {
-      --bg: #050a0e;
-      --bg-elevated: #081016;
-      --surface: rgba(11, 20, 26, 0.72);
-      --surface-solid: #0b141a;
-      --surface-hover: rgba(16, 29, 38, 0.85);
-      --text: #f2f8f5;
-      --muted: #8a9e98;
-      --line: rgba(166, 219, 198, 0.12);
-      --line-strong: rgba(25, 215, 139, 0.35);
+      /* Typography */
+      --font-display: 'Unbounded', ui-sans-serif, system-ui, sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-      --accent: #19d78b;
-      --accent-bright: #1bd898;
-      --accent-cyan: #27b6c1;
-      --accent-soft: rgba(25, 215, 139, 0.12);
-      --accent-glow: rgba(25, 215, 139, 0.24);
+      /* M3 Shape Scale */
+      --md-shape-xs: 8px;
+      --md-shape-sm: 12px;
+      --md-shape-md: 16px;
+      --md-shape-lg: 24px;
+      --md-shape-xl: 28px;
+      --md-shape-full: 9999px;
 
+      /* M3 Expressive Motion */
+      --md-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+      --md-ease-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+      --md-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+      --md-dur-short: 200ms;
+      --md-dur-medium: 360ms;
+      --md-dur-long: 700ms;
+
+      /* Partner Brand Accents */
       --pru-red: #ed1b2e;
+      --pru-red-soft: rgba(237, 27, 46, 0.12);
       --brighton-yellow: #fdd315;
-
-      --header-bg: rgba(7, 14, 19, 0.74);
-      --shadow-sm: 0 10px 30px rgba(0, 0, 0, 0.28);
-      --shadow-lg: 0 28px 80px rgba(0, 0, 0, 0.45);
-      --grid-dot: rgba(166, 219, 198, 0.08);
-      --spotlight: rgba(25, 215, 139, 0.14);
-
-      --font-display: 'Unbounded', sans-serif;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --radius-sm: 12px;
-      --radius-md: 18px;
-      --radius-lg: 26px;
-      --radius-pill: 999px;
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --brighton-yellow-soft: rgba(253, 211, 21, 0.14);
+      --brighton-ink: #141916;
     }
 
+    /* Dark Theme (Default — M3 Tonal Emerald & Cyan Surfaces) */
+    :root,
+    [data-theme="dark"] {
+      --md-primary: #19d78b;
+      --md-primary-hover: #4be4a5;
+      --md-on-primary: #003822;
+      --md-primary-container: #005134;
+      --md-on-primary-container: #8ef5c6;
+
+      --md-secondary: #27b6c1;
+      --md-secondary-container: #14363a;
+      --md-on-secondary-container: #b7eef3;
+
+      --md-surface: #060d0b;
+      --md-surface-dim: #040908;
+      --md-surface-lowest: #081210;
+      --md-surface-low: #0c1815;
+      --md-surface-container: #10201c;
+      --md-surface-high: #162a25;
+      --md-surface-highest: #1d352f;
+      --md-surface-glass: rgba(14, 28, 24, 0.76);
+      --md-header-glass: rgba(8, 17, 15, 0.80);
+
+      --md-on-surface: #eef6f2;
+      --md-on-surface-variant: #95aca3;
+      --md-outline: rgba(169, 214, 195, 0.26);
+      --md-outline-variant: rgba(169, 214, 195, 0.12);
+
+      --md-inverse-surface: #e3efe9;
+      --md-inverse-on-surface: #0c1c16;
+      --md-scrim: rgba(2, 9, 7, 0.72);
+      --md-state-hover: rgba(255, 255, 255, 0.06);
+
+      --accent-soft: rgba(25, 215, 139, 0.13);
+      --accent-glow: rgba(25, 215, 139, 0.24);
+      --grid-dot: rgba(166, 219, 198, 0.09);
+      --spotlight: rgba(25, 215, 139, 0.14);
+
+      --md-elev-1: 0 2px 10px rgba(0, 0, 0, 0.26), 0 1px 2px rgba(0, 0, 0, 0.22);
+      --md-elev-2: 0 10px 28px rgba(0, 0, 0, 0.34), 0 2px 6px rgba(0, 0, 0, 0.22);
+      --md-elev-3: 0 24px 64px rgba(0, 0, 0, 0.48), 0 6px 16px rgba(0, 0, 0, 0.28);
+      --md-elev-primary: 0 10px 28px rgba(25, 215, 139, 0.24);
+    }
+
+    /* Light Theme (Clean Google Workspace / M3 Botanical Tonal Palette) */
     [data-theme="light"] {
-      --bg: #f4f8f6;
-      --bg-elevated: #eaf2ee;
-      --surface: rgba(255, 255, 255, 0.82);
-      --surface-solid: #ffffff;
-      --surface-hover: rgba(255, 255, 255, 0.96);
-      --text: #0c1f17;
-      --muted: #586e64;
-      --line: rgba(12, 31, 23, 0.10);
-      --line-strong: rgba(16, 168, 108, 0.38);
+      --md-primary: #006d46;
+      --md-primary-hover: #005838;
+      --md-on-primary: #ffffff;
+      --md-primary-container: #b8f5d6;
+      --md-on-primary-container: #003822;
 
-      --accent: #0ea86b;
-      --accent-bright: #14c27d;
-      --accent-cyan: #189aa6;
-      --accent-soft: rgba(14, 168, 107, 0.10);
-      --accent-glow: rgba(14, 168, 107, 0.20);
+      --md-secondary: #0f7681;
+      --md-secondary-container: #cdeef2;
+      --md-on-secondary-container: #05353a;
 
-      --header-bg: rgba(244, 248, 246, 0.82);
-      --shadow-sm: 0 10px 28px rgba(12, 38, 26, 0.06);
-      --shadow-lg: 0 24px 70px rgba(12, 38, 26, 0.10);
-      --grid-dot: rgba(12, 31, 23, 0.08);
-      --spotlight: rgba(14, 168, 107, 0.11);
+      --md-surface: #f4faf7;
+      --md-surface-dim: #e6f0eb;
+      --md-surface-lowest: #ffffff;
+      --md-surface-low: #edf6f1;
+      --md-surface-container: #e4f0ea;
+      --md-surface-high: #dae8e1;
+      --md-surface-highest: #cfdfd7;
+      --md-surface-glass: rgba(255, 255, 255, 0.84);
+      --md-header-glass: rgba(244, 250, 247, 0.84);
+
+      --md-on-surface: #0e1e18;
+      --md-on-surface-variant: #486056;
+      --md-outline: rgba(20, 61, 44, 0.26);
+      --md-outline-variant: rgba(20, 61, 44, 0.11);
+
+      --md-inverse-surface: #162620;
+      --md-inverse-on-surface: #edf7f2;
+      --md-scrim: rgba(12, 28, 21, 0.48);
+      --md-state-hover: rgba(0, 109, 70, 0.06);
+
+      --accent-soft: rgba(0, 109, 70, 0.10);
+      --accent-glow: rgba(0, 109, 70, 0.20);
+      --grid-dot: rgba(14, 38, 28, 0.08);
+      --spotlight: rgba(0, 109, 70, 0.10);
+
+      --md-elev-1: 0 1px 4px rgba(12, 36, 25, 0.07), 0 1px 2px rgba(12, 36, 25, 0.05);
+      --md-elev-2: 0 8px 24px rgba(12, 36, 25, 0.09), 0 2px 6px rgba(12, 36, 25, 0.05);
+      --md-elev-3: 0 22px 56px rgba(12, 36, 25, 0.14), 0 4px 14px rgba(12, 36, 25, 0.06);
+      --md-elev-primary: 0 10px 24px rgba(0, 109, 70, 0.22);
     }
 
     /* ==========================================================================
-       2. RESET, BASE STYLES & UTILITIES
+       2. RESET, BASE TYPOGRAPHY & M3 HELPERS
        ========================================================================== */
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html {
       scroll-behavior: smooth;
       scroll-padding-top: 100px;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
       margin: 0;
-      background-color: var(--bg);
-      color: var(--text);
+      background-color: var(--md-surface);
+      color: var(--md-on-surface);
       font-family: var(--font-sans);
+      font-size: 15px;
       line-height: 1.65;
-      overflow-x: hidden;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.35s var(--ease-out), color 0.35s var(--ease-out);
+      transition: background-color var(--md-dur-medium) var(--md-ease-standard),
+                  color var(--md-dur-medium) var(--md-ease-standard);
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
+    body.lock-scroll { overflow: hidden; }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    h1, h2, h3, h4, p { margin-top: 0; }
+    img, svg { max-width: 100%; }
+
+    :focus-visible {
+      outline: 2px solid var(--md-primary);
+      outline-offset: 2px;
     }
 
-    button, input, select, textarea {
-      font: inherit;
-      color: inherit;
-    }
-
-    h1, h2, h3, h4, p {
-      margin-top: 0;
-    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .is-hidden { display: none !important; }
 
     .section-shell {
       width: min(1180px, calc(100% - 48px));
@@ -123,20 +182,57 @@
     }
 
     .accent-link {
-      color: var(--accent);
-      transition: opacity 0.2s;
+      color: var(--md-primary);
+      font-weight: 600;
+      transition: opacity var(--md-dur-short);
     }
+    .accent-link:hover { opacity: 0.82; }
 
-    .accent-link:hover {
-      opacity: 0.82;
+    /* Material Symbols Helper */
+    .ms {
+      font-family: 'Material Symbols Rounded';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 20px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      direction: ltr;
+      -webkit-font-smoothing: antialiased;
+      font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 24;
+      user-select: none;
+      flex-shrink: 0;
     }
+    .ms-filled { font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24; }
+    .ms-sm { font-size: 17px; }
+    .ms-lg { font-size: 24px; }
 
-    .is-hidden {
-      display: none !important;
+    /* M3 Ripple Interaction */
+    .ripple-target {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .ripple-wave {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      background: currentColor;
+      opacity: 0.16;
+      pointer-events: none;
+      animation: md-ripple 560ms var(--md-ease-decelerate) forwards;
+      z-index: 0;
+    }
+    @keyframes md-ripple {
+      to { transform: scale(4); opacity: 0; }
     }
 
     /* ==========================================================================
-       3. SCROLL PROGRESS BAR & MULTI-LAYER PARALLAX BACKDROP
+       3. SCROLL PROGRESS & MULTI-LAYER PARALLAX BACKDROP
        ========================================================================== */
     .scroll-progress {
       position: fixed;
@@ -144,17 +240,17 @@
       left: 0;
       height: 3px;
       width: 100%;
-      z-index: 120;
+      z-index: 140;
       background: transparent;
       pointer-events: none;
     }
-
     .scroll-progress-bar {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-cyan));
-      box-shadow: 0 0 14px var(--accent-glow);
-      transition: width 0.08s linear;
+      background: linear-gradient(90deg, var(--md-primary), var(--md-secondary));
+      border-radius: 0 99px 99px 0;
+      box-shadow: 0 0 12px var(--accent-glow);
+      transition: width 70ms linear;
     }
 
     .backdrop-layer {
@@ -164,17 +260,15 @@
       pointer-events: none;
       overflow: hidden;
     }
-
     .bg-grid {
       position: absolute;
       inset: -120px 0;
       background-image: radial-gradient(var(--grid-dot) 1.25px, transparent 1.25px);
       background-size: 32px 32px;
-      mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 40%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 40%, transparent 100%);
+      mask-image: radial-gradient(ellipse 82% 72% at 50% 26%, #000 38%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 82% 72% at 50% 26%, #000 38%, transparent 100%);
       will-change: transform;
     }
-
     .ambient-orb {
       position: absolute;
       border-radius: 50%;
@@ -182,246 +276,283 @@
       opacity: 0.16;
       will-change: transform;
     }
-
-    [data-theme="light"] .ambient-orb {
-      opacity: 0.22;
-    }
-
+    [data-theme="light"] .ambient-orb { opacity: 0.20; }
     .orb-1 {
-      width: 560px;
-      height: 560px;
-      top: -160px;
-      left: -180px;
-      background: radial-gradient(circle, var(--accent), transparent 70%);
+      width: 560px; height: 560px; top: -160px; left: -180px;
+      background: radial-gradient(circle, var(--md-primary), transparent 70%);
     }
-
     .orb-2 {
-      width: 520px;
-      height: 520px;
-      top: 22vh;
-      right: -180px;
-      background: radial-gradient(circle, var(--accent-cyan), transparent 70%);
+      width: 520px; height: 520px; top: 20vh; right: -180px;
+      background: radial-gradient(circle, var(--md-secondary), transparent 70%);
     }
-
     .orb-3 {
-      width: 480px;
-      height: 480px;
-      bottom: -140px;
-      left: 30%;
-      background: radial-gradient(circle, var(--accent-bright), transparent 72%);
-      opacity: 0.1;
+      width: 480px; height: 480px; bottom: -140px; left: 30%;
+      background: radial-gradient(circle, var(--md-primary), transparent 72%);
+      opacity: 0.10;
     }
 
     /* ==========================================================================
-       4. FLOATING GLASS NAVBAR
+       4. M3 FLOATING TOP APP BAR & MODAL NAVIGATION DRAWER
        ========================================================================== */
     .site-header {
       position: sticky;
-      top: 16px;
-      z-index: 80;
+      top: 14px;
+      z-index: 90;
       padding: 0 20px;
-      transition: top 0.35s var(--ease-out);
+      transition: top var(--md-dur-medium) var(--md-ease-emphasized);
     }
-
-    .site-header.scrolled {
-      top: 12px;
-    }
+    .site-header.scrolled { top: 10px; }
 
     .nav-wrap {
       width: min(1220px, 100%);
       margin-inline: auto;
       height: 74px;
-      padding: 0 22px;
-      border-radius: var(--radius-pill);
-      background: var(--header-bg);
-      backdrop-filter: blur(22px) saturate(160%);
-      -webkit-backdrop-filter: blur(22px) saturate(160%);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow-sm);
+      padding: 0 18px 0 20px;
+      border-radius: var(--md-shape-full);
+      background: var(--md-header-glass);
+      backdrop-filter: blur(22px) saturate(155%);
+      -webkit-backdrop-filter: blur(22px) saturate(155%);
+      border: 1px solid var(--md-outline-variant);
+      box-shadow: var(--md-elev-1);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
-      transition: height 0.35s var(--ease-out), width 0.35s var(--ease-out), background 0.35s, box-shadow 0.35s;
+      gap: 20px;
+      transition: height var(--md-dur-medium) var(--md-ease-emphasized),
+                  width var(--md-dur-medium) var(--md-ease-emphasized),
+                  box-shadow var(--md-dur-medium);
     }
-
     .site-header.scrolled .nav-wrap {
       height: 64px;
       width: min(1100px, 100%);
-      box-shadow: var(--shadow-lg);
+      box-shadow: var(--md-elev-2);
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 12px;
       flex-shrink: 0;
     }
-
     .brand-mark {
       width: 40px;
       height: 40px;
-      border-radius: 13px;
-      border: 1px solid var(--line-strong);
-      background: linear-gradient(145deg, var(--accent-soft), transparent);
+      border-radius: 14px;
+      border: 1px solid var(--md-outline);
+      background: linear-gradient(145deg, var(--md-primary-container), var(--md-surface-high));
       display: grid;
       place-items: center;
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: 16px;
+      font-size: 15px;
       letter-spacing: -0.5px;
-      color: var(--text);
+      color: var(--md-on-primary-container);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
-
-    .brand-mark span {
-      color: var(--accent);
-    }
-
+    .brand-mark span { color: var(--md-primary); }
     .brand-name {
       font-family: var(--font-display);
       font-weight: 700;
       font-size: 13px;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       line-height: 1.15;
     }
-
-    .brand-name b {
-      color: var(--accent);
-    }
-
+    .brand-name b { color: var(--md-primary); }
     .brand-name small {
       display: block;
       font-family: var(--font-sans);
-      font-weight: 600;
+      font-weight: 700;
       font-size: 8.5px;
-      letter-spacing: 2.2px;
-      color: var(--muted);
-      margin-top: 4px;
+      letter-spacing: 2px;
+      color: var(--md-on-surface-variant);
+      margin-top: 3px;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 4px;
       margin-left: auto;
+      padding: 4px;
+      border-radius: var(--md-shape-full);
+      background: var(--md-surface-low);
+      border: 1px solid var(--md-outline-variant);
     }
-
     .nav-links a {
       font-size: 13px;
-      font-weight: 500;
-      color: var(--muted);
-      padding: 8px 14px;
-      border-radius: var(--radius-pill);
-      transition: color 0.2s, background-color 0.2s;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--text);
-      background-color: var(--accent-soft);
-    }
-
-    .nav-links a.active {
-      color: var(--accent);
       font-weight: 600;
+      color: var(--md-on-surface-variant);
+      padding: 8px 15px;
+      border-radius: var(--md-shape-full);
+      transition: color var(--md-dur-short), background-color var(--md-dur-short);
+      white-space: nowrap;
+    }
+    .nav-links a:hover {
+      color: var(--md-on-surface);
+      background: var(--md-state-hover);
+    }
+    .nav-links a.active {
+      color: var(--md-on-primary-container);
+      background: var(--md-primary-container);
     }
 
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .icon-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--text);
-      display: grid;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--md-shape-full);
+      border: 1px solid var(--md-outline-variant);
+      background: var(--md-surface-low);
+      color: var(--md-on-surface-variant);
+      display: inline-grid;
       place-items: center;
       cursor: pointer;
-      font-size: 17px;
-      transition: border-color 0.2s, transform 0.2s, background-color 0.2s;
+      transition: background-color var(--md-dur-short),
+                  color var(--md-dur-short),
+                  border-color var(--md-dur-short),
+                  transform var(--md-dur-short) var(--md-ease-emphasized);
     }
-
     .icon-btn:hover {
-      border-color: var(--line-strong);
-      transform: translateY(-1px);
+      background: var(--md-surface-high);
+      color: var(--md-primary);
+      border-color: var(--md-outline);
     }
+    .icon-btn:active { transform: scale(0.95); }
 
-    .menu-toggle {
-      display: none;
+    .menu-toggle { display: none; }
+
+    /* M3 Mobile Navigation Drawer */
+    .drawer-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 160;
+      background: var(--md-scrim);
+      backdrop-filter: blur(5px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--md-dur-medium), visibility var(--md-dur-medium);
+    }
+    .drawer-scrim.open { opacity: 1; visibility: visible; }
+
+    .nav-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(320px, 86vw);
+      z-index: 170;
+      background: var(--md-surface-low);
+      border-left: 1px solid var(--md-outline-variant);
+      border-radius: var(--md-shape-xl) 0 0 var(--md-shape-xl);
+      padding: 20px 16px 26px;
+      display: flex;
       flex-direction: column;
-      gap: 5px;
-      padding: 0;
+      box-shadow: var(--md-elev-3);
+      transform: translateX(104%);
+      transition: transform var(--md-dur-medium) var(--md-ease-emphasized);
     }
+    .nav-drawer.open { transform: translateX(0); }
 
-    .menu-toggle span {
-      display: block;
-      width: 17px;
-      height: 1.8px;
-      border-radius: 2px;
-      background: var(--text);
-      transition: transform 0.25s var(--ease-out), opacity 0.2s;
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 6px 16px;
+      border-bottom: 1px solid var(--md-outline-variant);
+      margin-bottom: 14px;
     }
-
-    .menu-toggle[aria-expanded="true"] span:first-child {
-      transform: translateY(3.4px) rotate(45deg);
+    .drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
     }
-
-    .menu-toggle[aria-expanded="true"] span:last-child {
-      transform: translateY(-3.4px) rotate(-45deg);
+    .drawer-links a {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 16px;
+      border-radius: var(--md-shape-full);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--md-on-surface-variant);
+      transition: background-color var(--md-dur-short), color var(--md-dur-short);
+    }
+    .drawer-links a:hover { background: var(--md-state-hover); color: var(--md-on-surface); }
+    .drawer-links a.active {
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+    }
+    .drawer-footer {
+      padding-top: 16px;
+      border-top: 1px solid var(--md-outline-variant);
     }
 
     /* ==========================================================================
-       5. BUTTONS & INTERACTIVE LINKS
+       5. M3 BUTTONS & TEXT LINKS
        ========================================================================== */
     .button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      border-radius: var(--radius-pill);
-      padding: 13px 22px;
-      font-size: 13px;
-      font-weight: 600;
+      gap: 9px;
+      min-height: 46px;
+      border-radius: var(--md-shape-full);
+      padding: 11px 22px;
+      font-size: 13.5px;
+      font-weight: 700;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s, background-color 0.25s;
+      white-space: nowrap;
+      transition: transform var(--md-dur-short) var(--md-ease-emphasized),
+                  box-shadow var(--md-dur-short),
+                  border-color var(--md-dur-short),
+                  background-color var(--md-dur-short),
+                  color var(--md-dur-short);
     }
-
-    .button:hover {
-      transform: translateY(-2px);
-    }
+    .button:hover { transform: translateY(-2px); }
+    .button:active { transform: scale(0.975); }
 
     .button-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-bright));
-      color: #031a11;
-      box-shadow: 0 10px 30px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      box-shadow: var(--md-elev-primary);
+    }
+    .button-primary:hover {
+      background: var(--md-primary-hover);
+      box-shadow: 0 14px 34px rgba(25, 215, 139, 0.34);
+    }
+    [data-theme="light"] .button-primary:hover {
+      box-shadow: 0 14px 30px rgba(0, 109, 70, 0.28);
     }
 
-    .button-primary:hover {
-      box-shadow: 0 16px 38px rgba(25, 215, 139, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    .button-tonal {
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
     }
+    .button-tonal:hover { filter: brightness(1.06); }
 
     .button-outline {
-      background: var(--surface);
-      border-color: var(--line);
-      color: var(--text);
+      background: var(--md-surface-low);
+      border-color: var(--md-outline);
+      color: var(--md-on-surface);
     }
-
     .button-outline:hover {
-      border-color: var(--line-strong);
-      background: var(--surface-hover);
+      border-color: var(--md-primary);
+      color: var(--md-primary);
+      background: var(--md-surface-high);
     }
 
     .button-small {
-      padding: 9px 16px;
+      min-height: 38px;
+      padding: 7px 16px;
       font-size: 12.5px;
-      gap: 8px;
+      gap: 7px;
     }
 
     .text-link {
@@ -429,158 +560,146 @@
       align-items: center;
       gap: 8px;
       font-size: 13.5px;
-      font-weight: 600;
-      color: var(--text);
-      transition: color 0.2s;
+      font-weight: 700;
+      color: var(--md-on-surface);
+      padding: 8px 14px;
+      margin-left: -14px;
+      border-radius: var(--md-shape-full);
+      transition: background-color var(--md-dur-short), color var(--md-dur-short);
     }
-
-    .text-link span {
-      color: var(--accent);
-      transition: transform 0.25s var(--ease-out);
+    .text-link:hover {
+      background: var(--md-state-hover);
+      color: var(--md-primary);
     }
-
-    .text-link:hover span {
-      transform: translateX(4px);
+    .text-link .ms {
+      color: var(--md-primary);
+      transition: transform var(--md-dur-short) var(--md-ease-emphasized);
     }
+    .text-link:hover .ms { transform: translateX(4px); }
 
     /* ==========================================================================
        6. HERO SECTION & 3D PARALLAX ORBITAL VISUAL
        ========================================================================== */
     .hero {
-      min-height: calc(100vh - 90px);
+      min-height: calc(100vh - 96px);
       display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
+      grid-template-columns: 1.06fr 0.94fr;
       align-items: center;
-      gap: 40px;
+      gap: 44px;
       position: relative;
-      padding: 72px 0 96px;
+      padding: 66px 0 92px;
     }
 
     .eyebrow,
     .section-kicker {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 2.2px;
+      font-weight: 800;
+      letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--md-primary);
     }
 
     .eyebrow {
-      padding: 7px 14px;
-      border-radius: var(--radius-pill);
-      background: var(--accent-soft);
-      border: 1px solid var(--line-strong);
+      padding: 8px 15px;
+      border-radius: var(--md-shape-full);
+      background: var(--md-surface-low);
+      border: 1px solid var(--md-outline-variant);
+      box-shadow: var(--md-elev-1);
     }
 
     .pulse {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 0 rgba(25, 215, 139, 0.55);
+      background: var(--md-primary);
+      box-shadow: 0 0 0 0 rgba(25, 215, 139, 0.60);
       animation: pulse-ring 2.2s infinite;
     }
-
     @keyframes pulse-ring {
-      0% { box-shadow: 0 0 0 0 rgba(25, 215, 139, 0.55); }
-      70% { box-shadow: 0 0 0 8px rgba(25, 215, 139, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(25, 215, 139, 0.60); }
+      70% { box-shadow: 0 0 0 9px rgba(25, 215, 139, 0); }
       100% { box-shadow: 0 0 0 0 rgba(25, 215, 139, 0); }
     }
 
     .hero h1 {
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: clamp(36px, 4.8vw, 62px);
+      font-size: clamp(35px, 4.6vw, 60px);
       line-height: 1.1;
       letter-spacing: -0.04em;
       margin: 24px 0 22px;
     }
 
     .gradient-text {
-      background: linear-gradient(100deg, var(--accent) 0%, #9af3c9 45%, var(--accent-cyan) 90%);
+      background: linear-gradient(100deg, var(--md-primary) 0%, #9ef5cc 46%, var(--md-secondary) 92%);
       background-size: 200% auto;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
       animation: shimmer-text 6s linear infinite;
     }
-
     [data-theme="light"] .gradient-text {
-      background: linear-gradient(100deg, #0b8a57 0%, #16b877 45%, #12828f 90%);
+      background: linear-gradient(100deg, #006d46 0%, #14a971 48%, #0f7681 92%);
       background-size: 200% auto;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
-
-    @keyframes shimmer-text {
-      to { background-position: 200% center; }
-    }
+    @keyframes shimmer-text { to { background-position: 200% center; } }
 
     .hero-lead {
       font-size: 16px;
-      line-height: 1.75;
-      color: var(--muted);
-      max-width: 470px;
+      line-height: 1.78;
+      color: var(--md-on-surface-variant);
+      max-width: 480px;
       margin-bottom: 0;
     }
 
     .hero-actions {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 16px;
       flex-wrap: wrap;
-      margin-top: 34px;
+      margin-top: 32px;
     }
 
     .hero-proof {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 14px;
-      margin-top: 52px;
+      margin-top: 44px;
+      padding: 10px 16px 10px 12px;
+      border-radius: var(--md-shape-full);
+      background: var(--md-surface-low);
+      border: 1px solid var(--md-outline-variant);
       font-size: 12px;
-      line-height: 1.5;
-      color: var(--muted);
+      line-height: 1.45;
+      color: var(--md-on-surface-variant);
     }
+    .hero-proof b { color: var(--md-on-surface); font-weight: 700; }
 
-    .hero-proof b {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .avatar-stack {
-      display: flex;
-      padding-left: 6px;
-    }
-
+    .avatar-stack { display: flex; padding-left: 6px; }
     .avatar-stack i {
       font-style: normal;
       width: 32px;
       height: 32px;
       margin-left: -8px;
       border-radius: 50%;
-      border: 2px solid var(--bg);
+      border: 2px solid var(--md-surface-low);
       display: grid;
       place-items: center;
       font-family: var(--font-display);
       font-size: 10px;
       font-weight: 700;
-      background: #12382b;
-      color: #8df5c3;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
     }
-
-    .avatar-stack i:nth-child(2) {
-      background: #1b3146;
-      color: #b7d8ff;
-    }
-
-    .avatar-stack i:nth-child(3) {
-      background: #33274a;
-      color: #dfd0ff;
-    }
+    .avatar-stack i:nth-child(2) { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+    .avatar-stack i:nth-child(3) { background: #2f2546; color: #e1d4ff; }
+    [data-theme="light"] .avatar-stack i:nth-child(3) { background: #e8def8; color: #381e72; }
 
     /* 3D Spatial Hero Visual */
     .hero-art {
@@ -590,7 +709,6 @@
       place-items: center;
       perspective: 1100px;
     }
-
     .hero-stage {
       position: relative;
       width: 100%;
@@ -604,152 +722,103 @@
     .orbit {
       position: absolute;
       border-radius: 50%;
-      border: 1px solid rgba(25, 215, 139, 0.18);
+      border: 1px solid rgba(25, 215, 139, 0.22);
       pointer-events: none;
     }
+    [data-theme="light"] .orbit { border-color: rgba(0, 109, 70, 0.18); }
 
-    .orbit-a {
-      width: 440px;
-      height: 270px;
-      transform: rotate(-24deg);
-      animation: orbit-spin-a 26s linear infinite;
-    }
+    .orbit-a { width: 440px; height: 270px; transform: rotate(-24deg); animation: orbit-spin-a 26s linear infinite; }
+    .orbit-b { width: 360px; height: 430px; border-color: rgba(39, 182, 193, 0.20); transform: rotate(38deg); animation: orbit-spin-b 34s linear infinite reverse; }
+    .orbit-c { width: 300px; height: 300px; border-style: dashed; border-color: rgba(25, 215, 139, 0.30); animation: orbit-spin-c 42s linear infinite; }
 
-    .orbit-b {
-      width: 360px;
-      height: 430px;
-      border-color: rgba(39, 182, 193, 0.16);
-      transform: rotate(38deg);
-      animation: orbit-spin-b 34s linear infinite reverse;
-    }
-
-    .orbit-c {
-      width: 300px;
-      height: 300px;
-      border-style: dashed;
-      border-color: rgba(25, 215, 139, 0.26);
-      animation: orbit-spin-c 42s linear infinite;
-    }
-
-    @keyframes orbit-spin-a {
-      0%, 100% { transform: rotate(-24deg) scale(1); }
-      50% { transform: rotate(-18deg) scale(1.03); }
-    }
-
-    @keyframes orbit-spin-b {
-      0%, 100% { transform: rotate(38deg) scale(1); }
-      50% { transform: rotate(45deg) scale(0.97); }
-    }
-
-    @keyframes orbit-spin-c {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
+    @keyframes orbit-spin-a { 0%, 100% { transform: rotate(-24deg) scale(1); } 50% { transform: rotate(-18deg) scale(1.03); } }
+    @keyframes orbit-spin-b { 0%, 100% { transform: rotate(38deg) scale(1); } 50% { transform: rotate(45deg) scale(0.97); } }
+    @keyframes orbit-spin-c { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
     .core-card {
-      width: 224px;
-      height: 244px;
+      width: 228px;
+      height: 248px;
       position: relative;
       z-index: 3;
-      border-radius: 26px;
-      border: 1px solid var(--line-strong);
-      background: linear-gradient(155deg, rgba(16, 40, 33, 0.88), rgba(7, 15, 20, 0.92));
+      border-radius: var(--md-shape-xl);
+      border: 1px solid var(--md-outline);
+      background: linear-gradient(155deg, rgba(16, 42, 34, 0.90), rgba(8, 17, 15, 0.94));
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
-      box-shadow: 0 0 90px rgba(25, 215, 139, 0.16), var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      box-shadow: 0 0 85px rgba(25, 215, 139, 0.15), var(--md-elev-3), inset 0 1px 0 rgba(255, 255, 255, 0.16);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      color: #f2f8f5;
+      color: var(--md-on-surface);
       transform: translateZ(36px);
     }
-
     [data-theme="light"] .core-card {
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.94), rgba(235, 247, 242, 0.92));
-      color: #0c1f17;
-      box-shadow: 0 24px 60px rgba(14, 168, 107, 0.16), inset 0 1px 0 #ffffff;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.96), rgba(232, 245, 239, 0.94));
+      box-shadow: 0 24px 60px rgba(0, 109, 70, 0.14), inset 0 1px 0 #ffffff;
     }
 
     .core-icon {
       width: 64px;
       height: 64px;
       border-radius: 20px;
-      background: linear-gradient(145deg, rgba(25, 215, 139, 0.25), rgba(39, 182, 193, 0.12));
-      border: 1px solid var(--line-strong);
+      background: linear-gradient(145deg, var(--md-primary-container), var(--md-surface-high));
+      border: 1px solid var(--md-outline);
       display: grid;
       place-items: center;
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: 24px;
+      font-size: 23px;
+      color: var(--md-on-primary-container);
       margin-bottom: 6px;
     }
-
-    .core-icon span {
-      color: var(--accent);
-    }
-
-    .core-card strong {
-      font-family: var(--font-display);
-      font-size: 12.5px;
-      letter-spacing: 1.2px;
-    }
-
-    .core-card small {
-      font-size: 8.5px;
-      letter-spacing: 2px;
-      color: var(--muted);
-    }
-
-    .core-line {
-      height: 1px;
-      width: 72%;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
-      margin: 8px 0;
-    }
-
+    .core-icon span { color: var(--md-primary); }
+    .core-card strong { font-family: var(--font-display); font-size: 12.5px; letter-spacing: 1px; }
+    .core-card small { font-size: 8.5px; font-weight: 700; letter-spacing: 2px; color: var(--md-on-surface-variant); }
+    .core-line { height: 1px; width: 70%; background: linear-gradient(90deg, transparent, var(--md-primary), transparent); margin: 8px 0; }
     .core-status {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--md-shape-full);
+      background: var(--accent-soft);
       font-size: 9px;
-      font-weight: 600;
-      letter-spacing: 1.4px;
-      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      color: var(--md-primary);
     }
-
     .core-status i {
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 8px var(--accent);
+      background: var(--md-primary);
+      box-shadow: 0 0 8px var(--md-primary);
     }
 
     .orbit-label {
       position: absolute;
       z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      color: var(--muted);
-      background: var(--surface);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-pill);
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      color: var(--md-on-surface-variant);
+      background: var(--md-surface-glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--md-shape-full);
       padding: 6px 12px;
+      box-shadow: var(--md-elev-1);
       transform: translateZ(18px);
     }
-
-    .orbit-label span {
-      color: var(--accent);
-      margin-left: 5px;
-    }
-
-    .label-top { top: 34px; left: 42%; }
-    .label-right { right: -6px; top: 48%; }
-    .label-bottom { bottom: 34px; left: 36%; }
+    .orbit-label .ms { font-size: 14px; color: var(--md-primary); }
+    .label-top { top: 30px; left: 41%; }
+    .label-right { right: -8px; top: 48%; }
+    .label-bottom { bottom: 30px; left: 34%; }
 
     .float-chip {
       position: absolute;
@@ -757,95 +826,71 @@
       display: flex;
       align-items: center;
       gap: 11px;
-      padding: 12px 15px;
-      border-radius: 16px;
-      border: 1px solid var(--line);
-      background: var(--surface);
+      padding: 11px 15px 11px 12px;
+      border-radius: var(--md-shape-md);
+      border: 1px solid var(--md-outline-variant);
+      background: var(--md-surface-glass);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--md-elev-2);
       transform: translateZ(55px);
       will-change: transform;
     }
-
-    .float-chip b {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .float-chip small {
-      display: block;
-      font-size: 10px;
-      color: var(--muted);
-    }
-
+    .float-chip b { display: block; font-size: 12px; font-weight: 700; color: var(--md-on-surface); }
+    .float-chip small { display: block; font-size: 10.5px; color: var(--md-on-surface-variant); }
     .chip-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
       display: grid;
       place-items: center;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 14px;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
     }
-
-    .chip-one { top: 76px; left: -6px; }
-    .chip-two { right: -12px; top: 148px; }
-    .chip-three { bottom: 72px; left: 12px; }
+    .chip-one { top: 72px; left: -6px; }
+    .chip-two { right: -12px; top: 146px; }
+    .chip-three { bottom: 68px; left: 10px; }
 
     .hero-bottom {
       position: absolute;
-      bottom: 24px;
+      bottom: 22px;
       left: 0;
       right: 0;
       display: flex;
       align-items: center;
       gap: 14px;
-      color: var(--muted);
-      font-size: 9px;
-      font-weight: 600;
+      color: var(--md-on-surface-variant);
+      font-size: 9.5px;
+      font-weight: 700;
       letter-spacing: 2px;
     }
-
-    .hero-bottom span:last-child {
-      margin-left: auto;
-    }
-
-    .scroll-line {
-      width: 68px;
-      height: 1.5px;
-      background: linear-gradient(90deg, var(--accent), transparent);
-    }
+    .hero-bottom span:last-child { margin-left: auto; }
+    .scroll-line { width: 68px; height: 2px; border-radius: 99px; background: linear-gradient(90deg, var(--md-primary), transparent); }
 
     /* ==========================================================================
-       7. METRICS GLASS BENTO STRIP
+       7. METRICS M3 TONAL BENTO STRIP
        ========================================================================== */
     .metrics {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 1px;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background: var(--line);
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 132px;
+      gap: 12px;
+      margin-bottom: 124px;
     }
-
     .metric-item {
-      background: var(--surface);
-      backdrop-filter: blur(16px);
-      padding: 30px 28px;
-      transition: background-color 0.25s;
+      background: var(--md-surface-low);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--md-shape-lg);
+      padding: 26px 24px;
+      box-shadow: var(--md-elev-1);
+      transition: transform var(--md-dur-short) var(--md-ease-emphasized),
+                  border-color var(--md-dur-short),
+                  background-color var(--md-dur-short);
     }
-
     .metric-item:hover {
-      background: var(--surface-hover);
+      transform: translateY(-3px);
+      border-color: var(--md-outline);
+      background: var(--md-surface-container);
     }
-
     .metric-item strong {
       display: block;
       font-family: var(--font-display);
@@ -854,87 +899,59 @@
       letter-spacing: -0.04em;
       margin-bottom: 6px;
     }
-
-    .metric-item strong span {
-      color: var(--accent);
-    }
-
-    .metric-item small {
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .metric-item strong span { color: var(--md-primary); }
+    .metric-item small { font-size: 12.5px; color: var(--md-on-surface-variant); font-weight: 500; }
 
     /* ==========================================================================
-       8. SHARED SECTION HEADINGS & SPOTLIGHT CARD SYSTEM
+       8. SHARED SECTIONS & M3 SPOTLIGHT CARDS
        ========================================================================== */
-    .section {
-      padding-bottom: 136px;
-    }
-
-    .section-kicker {
-      margin-bottom: 20px;
-    }
-
+    .section { padding-bottom: 128px; }
+    .section-kicker { margin-bottom: 18px; }
     .section-title {
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: clamp(30px, 3.8vw, 48px);
+      font-size: clamp(29px, 3.6vw, 46px);
       line-height: 1.15;
       letter-spacing: -0.04em;
       margin: 0;
     }
-
-    .muted {
-      color: var(--muted);
-    }
-
+    .muted { color: var(--md-on-surface-variant); }
     .section-sub {
-      color: var(--muted);
-      font-size: 14.5px;
-      line-height: 1.8;
-      max-width: 450px;
-      margin: 18px 0 0;
+      color: var(--md-on-surface-variant);
+      font-size: 15px;
+      line-height: 1.78;
+      max-width: 460px;
+      margin: 16px 0 0;
     }
 
     .spotlight-card {
       position: relative;
       overflow: hidden;
-      background: var(--surface);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--line);
-      transition: transform 0.3s var(--ease-out), border-color 0.3s, box-shadow 0.3s;
+      background: var(--md-surface-low);
+      border: 1px solid var(--md-outline-variant);
+      box-shadow: var(--md-elev-1);
+      transition: transform var(--md-dur-medium) var(--md-ease-emphasized),
+                  border-color var(--md-dur-short),
+                  box-shadow var(--md-dur-short),
+                  background-color var(--md-dur-short);
     }
-
     .spotlight-card::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(
-        420px circle at var(--mouse-x, -200px) var(--mouse-y, -200px),
-        var(--spotlight),
-        transparent 60%
-      );
+      background: radial-gradient(420px circle at var(--mouse-x, -220px) var(--mouse-y, -220px), var(--spotlight), transparent 60%);
       opacity: 0;
-      transition: opacity 0.3s ease;
+      transition: opacity 280ms ease;
       pointer-events: none;
       z-index: 0;
     }
-
-    .spotlight-card:hover::before {
-      opacity: 1;
-    }
-
+    .spotlight-card:hover::before { opacity: 1; }
     .spotlight-card:hover {
-      border-color: var(--line-strong);
+      border-color: var(--md-outline);
       transform: translateY(-4px);
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--md-elev-2);
     }
-
-    .spotlight-card > * {
-      position: relative;
-      z-index: 1;
-    }
+    .spotlight-card > * { position: relative; z-index: 1; }
 
     /* ==========================================================================
        9. SECTION 01 — ABOUT & PRINCIPLES
@@ -942,51 +959,51 @@
     .about-grid {
       display: grid;
       grid-template-columns: 1.08fr 0.92fr;
-      gap: 64px;
+      gap: 60px;
       align-items: end;
     }
-
     .about-copy p {
-      color: var(--muted);
+      color: var(--md-on-surface-variant);
       font-size: 15px;
-      line-height: 1.85;
-      margin-bottom: 22px;
+      line-height: 1.82;
+      margin-bottom: 18px;
     }
 
     .principles {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 18px;
-      margin-top: 60px;
+      margin-top: 52px;
     }
-
     .principle-card {
-      padding: 28px 26px 30px;
-      border-radius: var(--radius-md);
-      min-height: 215px;
+      padding: 28px 26px;
+      border-radius: var(--md-shape-lg);
+      min-height: 220px;
       display: flex;
       flex-direction: column;
     }
-
     .principle-no {
+      display: inline-flex;
+      width: fit-content;
+      padding: 4px 10px;
+      border-radius: var(--md-shape-full);
+      background: var(--md-surface-high);
       font-family: var(--font-display);
       font-size: 10px;
-      letter-spacing: 1.6px;
-      color: var(--muted);
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--md-on-surface-variant);
     }
-
     .principle-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
-      background: var(--accent-soft);
-      color: var(--accent);
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
       display: grid;
       place-items: center;
-      font-size: 20px;
-      margin: 22px 0 16px;
+      margin: 20px 0 16px;
     }
-
     .principle-card h3 {
       font-family: var(--font-display);
       font-size: 16px;
@@ -994,91 +1011,94 @@
       letter-spacing: -0.02em;
       margin-bottom: 10px;
     }
-
     .principle-card p {
       font-size: 13.5px;
-      color: var(--muted);
+      color: var(--md-on-surface-variant);
       line-height: 1.7;
       margin: 0;
     }
 
     /* ==========================================================================
-       10. SECTION 02 — ECOSYSTEM & INTERACTIVE FILTER BENTO
+       10. SECTION 02 — ECOSYSTEM & M3 FILTER CHIPS
        ========================================================================== */
     .ecosystem-section {
-      padding: 112px 0 120px;
-      background: linear-gradient(180deg, transparent, var(--bg-elevated) 14%, var(--bg-elevated) 86%, transparent);
-      border-block: 1px solid var(--line);
-      margin-bottom: 136px;
+      padding: 104px 0 112px;
+      background: var(--md-surface-low);
+      border-block: 1px solid var(--md-outline-variant);
+      margin-bottom: 128px;
+    }
+    .ecosystem-section .spotlight-card {
+      background: var(--md-surface-lowest);
     }
 
     .section-heading-row {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 30px;
+      gap: 28px;
     }
-
     .ecosystem-count {
       display: flex;
       align-items: center;
       gap: 14px;
-      padding: 12px 20px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--line);
-      background: var(--surface);
+      padding: 14px 20px;
+      border-radius: var(--md-shape-lg);
+      border: 1px solid var(--md-outline-variant);
+      background: var(--md-surface-lowest);
+      box-shadow: var(--md-elev-1);
     }
-
     .ecosystem-count b {
       font-family: var(--font-display);
-      font-size: 34px;
+      font-size: 32px;
       font-weight: 700;
-      color: var(--accent);
+      color: var(--md-primary);
       line-height: 1;
     }
-
     .ecosystem-count span {
-      font-size: 9px;
+      font-size: 9.5px;
       font-weight: 700;
-      letter-spacing: 1.6px;
-      color: var(--muted);
-      line-height: 1.5;
+      letter-spacing: 1.5px;
+      color: var(--md-on-surface-variant);
+      line-height: 1.45;
     }
 
+    /* M3 Filter Chips */
     .filter-row {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
-      margin: 42px 0 28px;
+      margin: 38px 0 26px;
     }
-
     .filter {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      color: var(--muted);
-      padding: 10px 18px;
-      border-radius: var(--radius-pill);
-      font-size: 12.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 40px;
+      padding: 0 18px;
+      border-radius: var(--md-shape-full);
+      background: var(--md-surface-lowest);
+      border: 1px solid var(--md-outline-variant);
+      color: var(--md-on-surface-variant);
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.25s var(--ease-out);
+      transition: all var(--md-dur-short) var(--md-ease-emphasized);
     }
-
     .filter:hover {
-      border-color: var(--line-strong);
-      color: var(--text);
+      border-color: var(--md-outline);
+      color: var(--md-on-surface);
+      background: var(--md-surface-container);
     }
-
     .filter.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #031a11;
-      box-shadow: 0 8px 24px var(--accent-glow);
+      background: var(--md-primary-container);
+      border-color: transparent;
+      color: var(--md-on-primary-container);
+      font-weight: 700;
     }
-
-    .filter span {
-      margin-left: 6px;
-      opacity: 0.75;
+    .filter .filter-count {
+      padding: 2px 7px;
+      border-radius: var(--md-shape-full);
+      background: var(--md-state-hover);
       font-size: 11px;
     }
 
@@ -1087,25 +1107,17 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 16px;
     }
-
     .venture-card {
-      min-height: 248px;
+      min-height: 256px;
       padding: 22px 20px 18px;
-      border-radius: var(--radius-md);
+      border-radius: var(--md-shape-lg);
       display: flex;
       flex-direction: column;
       cursor: pointer;
       text-align: left;
     }
-
-    .venture-card.hidden {
-      display: none;
-    }
-
-    .venture-card.pop-in {
-      animation: card-pop 0.35s var(--ease-out) both;
-    }
-
+    .venture-card.hidden { display: none; }
+    .venture-card.pop-in { animation: card-pop 340ms var(--md-ease-decelerate) both; }
     @keyframes card-pop {
       from { opacity: 0; transform: translateY(12px) scale(0.97); }
       to { opacity: 1; transform: translateY(0) scale(1); }
@@ -1116,44 +1128,54 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
-
     .venture-index {
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 1.4px;
-      color: var(--muted);
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 1.3px;
+      color: var(--md-on-surface-variant);
     }
-
     .card-arrow {
-      color: var(--muted);
-      font-size: 16px;
-      transition: transform 0.25s var(--ease-out), color 0.25s;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--md-surface-container);
+      color: var(--md-on-surface-variant);
+      transition: transform var(--md-dur-short) var(--md-ease-emphasized),
+                  background-color var(--md-dur-short),
+                  color var(--md-dur-short);
     }
-
     .venture-card:hover .card-arrow {
-      color: var(--accent);
-      transform: translate(3px, -3px);
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      transform: translate(2px, -2px);
     }
 
     .venture-symbol {
-      width: 46px;
-      height: 46px;
-      border-radius: 14px;
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
       display: grid;
       place-items: center;
-      font-size: 21px;
-      margin: 24px 0 16px;
-      background: var(--accent-soft);
-      color: var(--accent);
+      margin: 20px 0 16px;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
     }
-
-    .symbol-gold { background: rgba(232, 185, 79, 0.14); color: #e2b54d; }
-    .symbol-blue { background: rgba(86, 156, 245, 0.14); color: #69a9ff; }
-    .symbol-green { background: rgba(25, 215, 139, 0.14); color: var(--accent); }
-    .symbol-violet { background: rgba(167, 118, 245, 0.14); color: #b68dfa; }
-    .symbol-orange { background: rgba(242, 148, 71, 0.14); color: #f29d57; }
-    .symbol-cyan { background: rgba(56, 198, 212, 0.14); color: #4bd0dd; }
+    .symbol-red { background: rgba(237, 27, 46, 0.14); color: #f14a59; }
+    [data-theme="light"] .symbol-red { background: #fde4e6; color: #c81020; }
+    .symbol-gold { background: rgba(253, 211, 21, 0.16); color: #eab90c; }
+    [data-theme="light"] .symbol-gold { background: #fef3c7; color: #926000; }
+    .symbol-green { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+    .symbol-violet { background: rgba(167, 118, 245, 0.16); color: #bfa0fa; }
+    [data-theme="light"] .symbol-violet { background: #ede5fc; color: #5d36a8; }
+    .symbol-orange { background: rgba(242, 148, 71, 0.16); color: #f5a05a; }
+    [data-theme="light"] .symbol-orange { background: #ffebd8; color: #a84d06; }
+    .symbol-blue { background: rgba(86, 156, 245, 0.16); color: #7cb6ff; }
+    [data-theme="light"] .symbol-blue { background: #dbeafe; color: #155da0; }
+    .symbol-cyan { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
 
     .venture-card h3 {
       font-family: var(--font-display);
@@ -1162,31 +1184,31 @@
       letter-spacing: -0.02em;
       margin: 0 0 6px;
     }
-
     .venture-card > p {
       font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.6;
-      margin: 0 0 20px;
+      color: var(--md-on-surface-variant);
+      line-height: 1.62;
+      margin: 0 0 18px;
     }
-
     .card-footer {
       margin-top: auto;
-      border-top: 1px solid var(--line);
+      border-top: 1px solid var(--md-outline-variant);
       padding-top: 13px;
       font-size: 11px;
-      color: var(--muted);
+      color: var(--md-on-surface-variant);
     }
-
-    .card-footer span:last-child {
-      color: var(--accent);
-      font-weight: 600;
+    .card-footer .cta-label {
+      color: var(--md-primary);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
     }
 
     .micro-note {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin: 20px 0 0;
+      font-size: 12px;
+      color: var(--md-on-surface-variant);
+      margin: 22px 0 0;
     }
 
     /* ==========================================================================
@@ -1196,404 +1218,415 @@
       display: grid;
       grid-template-columns: 1.3fr 1fr 1fr;
       gap: 18px;
-      margin-top: 52px;
+      margin-top: 48px;
     }
-
     .solution-card {
-      border-radius: var(--radius-md);
+      border-radius: var(--md-shape-lg);
       display: flex;
       flex-direction: column;
     }
-
     .solution-visual {
       height: 196px;
       position: relative;
       display: grid;
       place-items: center;
       overflow: hidden;
-      border-bottom: 1px solid var(--line);
-      background: radial-gradient(ellipse at center, rgba(25, 215, 139, 0.12), transparent 68%);
+      border-bottom: 1px solid var(--md-outline-variant);
+      background: radial-gradient(ellipse at center, var(--accent-soft), transparent 70%);
     }
-
-    .network-svg {
-      width: 100%;
-      height: 100%;
-      max-width: 340px;
-    }
-
-    .net-pulse {
-      stroke-dasharray: 6 10;
-      animation: dash-flow 2.8s linear infinite;
-    }
-
-    @keyframes dash-flow {
-      to { stroke-dashoffset: -32; }
-    }
+    .network-svg { width: 100%; height: 100%; max-width: 340px; }
+    .net-pulse { stroke-dasharray: 6 10; animation: dash-flow 2.8s linear infinite; }
+    @keyframes dash-flow { to { stroke-dashoffset: -32; } }
 
     .node-badge {
       position: absolute;
       width: 44px;
       height: 44px;
       border-radius: 14px;
-      border: 1px solid var(--line-strong);
-      background: var(--surface-solid);
-      color: var(--accent);
+      border: 1px solid var(--md-outline);
+      background: var(--md-surface-lowest);
+      color: var(--md-primary);
       font-family: var(--font-display);
       font-weight: 700;
       font-size: 13px;
       display: grid;
       place-items: center;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      box-shadow: var(--md-elev-1);
     }
-
     .node-a { top: 34px; left: 20%; }
     .node-b { top: 48px; right: 18%; }
     .node-c { bottom: 26px; left: 46%; }
 
     .visual-orbit-ring {
       position: absolute;
-      width: 130px;
-      height: 130px;
+      width: 128px;
+      height: 128px;
       border-radius: 50%;
-      border: 1px solid rgba(25, 215, 139, 0.35);
+      border: 1px solid rgba(25, 215, 139, 0.36);
       animation: orbit-spin-c 14s linear infinite;
     }
-
     .visual-orbit-ring.ring-2 {
       width: 170px;
       height: 86px;
-      border-color: rgba(39, 182, 193, 0.32);
+      border-color: rgba(39, 182, 193, 0.34);
       animation-duration: 18s;
       animation-direction: reverse;
     }
-
     .visual-center-icon {
-      font-size: 38px;
-      color: var(--accent);
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      display: grid;
+      place-items: center;
       z-index: 2;
-      text-shadow: 0 0 24px var(--accent-glow);
+      box-shadow: var(--md-elev-1);
     }
-
-    .growth-svg {
-      width: 82%;
-      height: 76%;
-    }
-
-    .growth-arrow-icon {
+    .growth-svg { width: 82%; height: 76%; }
+    .growth-arrow-badge {
       position: absolute;
-      right: 22px;
-      top: 20px;
-      font-size: 28px;
+      right: 20px;
+      top: 18px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      display: grid;
+      place-items: center;
     }
 
-    .solution-content {
-      padding: 26px;
-    }
-
+    .solution-content { padding: 26px; }
     .solution-label {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: var(--md-shape-full);
+      background: var(--accent-soft);
       font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 1.8px;
-      color: var(--accent);
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      color: var(--md-primary);
     }
-
     .solution-content h3 {
       font-family: var(--font-display);
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 600;
       letter-spacing: -0.02em;
-      margin: 12px 0 10px;
+      margin: 14px 0 10px;
     }
-
     .solution-content p {
       font-size: 13.5px;
       line-height: 1.75;
-      color: var(--muted);
+      color: var(--md-on-surface-variant);
       margin: 0;
     }
 
     /* ==========================================================================
-       12. SECTION 04 — PARTNERSHIP PARALLAX AURORA BAND
+       12. SECTION 04 — PARTNERSHIP EXPRESSIVE BAND
        ========================================================================== */
+    .partnership-wrap { padding-bottom: 120px; }
     .partnership-band {
       position: relative;
       overflow: hidden;
-      padding: 110px 0;
-      background: linear-gradient(125deg, #07261c 0%, #07171c 52%, #0a141d 100%);
-      border-block: 1px solid var(--line-strong);
+      padding: 86px 56px;
+      border-radius: var(--md-shape-xl);
+      background: linear-gradient(125deg, #07291e 0%, #07191e 54%, #0b151e 100%);
+      border: 1px solid rgba(25, 215, 139, 0.28);
+      box-shadow: var(--md-elev-3);
       color: #f2f8f5;
     }
-
-    [data-theme="light"] .partnership-band {
-      background: linear-gradient(125deg, #092c20 0%, #0b2226 55%, #0e1c24 100%);
-      color: #f2f8f5;
-    }
-
-    .partnership-inner {
-      position: relative;
-      z-index: 2;
-    }
-
+    .partnership-inner { position: relative; z-index: 2; }
+    .partnership-band .section-kicker { color: #7ef2be; }
     .partnership-band h2 {
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: clamp(34px, 5vw, 62px);
-      line-height: 1.1;
+      font-size: clamp(30px, 4.6vw, 54px);
+      line-height: 1.12;
       letter-spacing: -0.04em;
-      margin: 0 0 18px;
+      margin: 0 0 16px;
+      color: #f4faf7;
     }
-
+    .partnership-band .gradient-text {
+      background: linear-gradient(100deg, #19d78b 0%, #9ef5cc 50%, #4bd0dd 92%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
     .partnership-band p {
-      color: #b4cbc1;
+      color: #b5cdc3;
       font-size: 15px;
-      max-width: 460px;
-      line-height: 1.8;
-      margin-bottom: 32px;
+      max-width: 470px;
+      line-height: 1.78;
+      margin-bottom: 30px;
     }
-
+    .partnership-band .button-primary {
+      background: #19d78b;
+      color: #003822;
+    }
     .band-decoration {
       position: absolute;
       right: 4%;
-      top: -50px;
+      top: -38px;
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: clamp(180px, 24vw, 310px);
+      font-size: clamp(160px, 22vw, 290px);
       line-height: 1;
       letter-spacing: -0.08em;
-      color: rgba(25, 215, 139, 0.07);
+      color: rgba(25, 215, 139, 0.08);
       pointer-events: none;
       user-select: none;
       will-change: transform;
     }
-
-    .band-decoration span {
-      color: rgba(39, 182, 193, 0.12);
-    }
+    .band-decoration span { color: rgba(39, 182, 193, 0.14); }
 
     /* ==========================================================================
-       13. SECTION 05 — CONTACT & GLASSMORPHIC FORM
+       13. SECTION 05 — CONTACT (M3 OUTLINED FORM FIELDS)
        ========================================================================== */
     .contact-section {
       display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
-      gap: 72px;
-      padding-top: 130px;
-      padding-bottom: 130px;
+      grid-template-columns: 0.94fr 1.06fr;
+      gap: 56px;
+      padding-bottom: 120px;
       align-items: start;
     }
-
-    .contact-copy .section-title {
-      margin-bottom: 20px;
-    }
-
+    .contact-copy .section-title { margin-bottom: 18px; }
     .contact-copy > p {
-      color: var(--muted);
+      color: var(--md-on-surface-variant);
       font-size: 15px;
-      line-height: 1.8;
-      max-width: 420px;
+      line-height: 1.78;
+      max-width: 430px;
     }
 
+    .contact-detail-stack {
+      display: grid;
+      gap: 12px;
+      margin-top: 28px;
+      max-width: 430px;
+    }
     .contact-detail {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       gap: 14px;
-      margin-top: 34px;
       padding: 14px 18px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--line);
-      background: var(--surface);
-      backdrop-filter: blur(14px);
+      border-radius: var(--md-shape-md);
+      border: 1px solid var(--md-outline-variant);
+      background: var(--md-surface-low);
+      transition: border-color var(--md-dur-short), transform var(--md-dur-short) var(--md-ease-emphasized);
     }
-
+    .contact-detail:hover {
+      border-color: var(--md-primary);
+      transform: translateY(-2px);
+    }
     .contact-icon {
       width: 44px;
       height: 44px;
-      border-radius: 12px;
-      background: var(--accent-soft);
-      color: var(--accent);
+      border-radius: 14px;
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
       display: grid;
       place-items: center;
-      font-size: 18px;
+      flex-shrink: 0;
     }
-
     .contact-detail small {
       display: block;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 1.6px;
-      color: var(--muted);
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      color: var(--md-on-surface-variant);
+      text-transform: uppercase;
     }
-
     .contact-detail b {
       display: block;
       font-size: 13.5px;
-      margin-top: 3px;
+      margin-top: 2px;
+      color: var(--md-on-surface);
     }
 
     .contact-form {
-      padding: 34px;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--line);
-      background: var(--surface);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      box-shadow: var(--shadow-sm);
+      padding: 32px;
+      border-radius: var(--md-shape-xl);
+      border: 1px solid var(--md-outline-variant);
+      background: var(--md-surface-low);
+      box-shadow: var(--md-elev-2);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 15px;
     }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
     .contact-form label {
       font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
+      font-weight: 700;
+      color: var(--md-on-surface-variant);
+      padding-left: 2px;
     }
-
     .contact-form input,
     .contact-form select,
     .contact-form textarea {
       width: 100%;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-sm);
+      border: 1px solid var(--md-outline);
+      border-radius: var(--md-shape-sm);
       padding: 13px 15px;
-      background: var(--bg);
-      color: var(--text);
+      background: var(--md-surface-lowest);
+      color: var(--md-on-surface);
       outline: none;
-      font-size: 13.5px;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      font-size: 14px;
+      transition: border-color var(--md-dur-short), box-shadow var(--md-dur-short);
     }
-
     .contact-form input:focus,
     .contact-form select:focus,
     .contact-form textarea:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
+      border-color: var(--md-primary);
+      box-shadow: 0 0 0 3px var(--md-primary-container);
     }
-
-    .contact-form textarea {
-      resize: vertical;
-      min-height: 96px;
-    }
-
-    .submit-button {
-      margin-top: 6px;
-      width: 100%;
-    }
-
+    .contact-form textarea { resize: vertical; min-height: 98px; }
+    .submit-button { margin-top: 4px; width: 100%; }
     .form-note {
-      font-size: 11px;
-      color: var(--muted);
-      line-height: 1.6;
+      font-size: 11.5px;
+      color: var(--md-on-surface-variant);
+      line-height: 1.55;
       text-align: center;
     }
 
     /* ==========================================================================
-       14. FOOTER
+       14. FOOTER & FLOATING ACTION BUTTONS
        ========================================================================== */
     .site-footer {
-      border-top: 1px solid var(--line);
-      padding: 40px 0 26px;
-      background: var(--bg-elevated);
+      border-top: 1px solid var(--md-outline-variant);
+      padding: 44px 0 30px;
+      background: var(--md-surface-dim);
     }
-
     .footer-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 24px;
-      padding-bottom: 30px;
+      padding-bottom: 28px;
+      flex-wrap: wrap;
     }
-
     .footer-top > p {
       font-size: 13px;
       line-height: 1.7;
-      color: var(--muted);
+      color: var(--md-on-surface-variant);
       margin: 0;
     }
-
     .back-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 12.5px;
-      font-weight: 600;
-      color: var(--accent);
+      font-weight: 700;
+      color: var(--md-on-primary-container);
+      background: var(--md-primary-container);
       padding: 9px 16px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--line);
-      background: var(--surface);
-      transition: border-color 0.2s, transform 0.2s;
+      border-radius: var(--md-shape-full);
+      transition: transform var(--md-dur-short) var(--md-ease-emphasized);
     }
-
-    .back-top:hover {
-      border-color: var(--line-strong);
-      transform: translateY(-2px);
-    }
+    .back-top:hover { transform: translateY(-2px); }
 
     .footer-bottom {
-      border-top: 1px solid var(--line);
+      border-top: 1px solid var(--md-outline-variant);
       padding-top: 20px;
       display: flex;
       justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
       font-size: 12px;
-      color: var(--muted);
+      color: var(--md-on-surface-variant);
+    }
+
+    /* M3 Floating Action Buttons */
+    .fab-group {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 85;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .fab {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      border: 1px solid transparent;
+      display: inline-grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: var(--md-elev-2);
+      transition: transform var(--md-dur-short) var(--md-ease-emphasized),
+                  opacity var(--md-dur-short),
+                  visibility var(--md-dur-short);
+    }
+    .fab:hover { transform: translateY(-2px) scale(1.04); }
+    .fab-top {
+      background: var(--md-surface-highest);
+      color: var(--md-on-surface);
+      border-color: var(--md-outline-variant);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+    }
+    .fab-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+    .fab-wa {
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      box-shadow: var(--md-elev-primary);
     }
 
     /* ==========================================================================
-       15. MODALS (GENERIC, PRUDENTIAL FORM, BRIGHTON 2-ARAH) & TOAST
+       15. M3 DIALOG MODALS (GENERIC, PRUDENTIAL, BRIGHTON 2-ARAH) & SNACKBAR
        ========================================================================== */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      z-index: 150;
-      background: rgba(3, 8, 12, 0.68);
+      z-index: 180;
+      background: var(--md-scrim);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       display: grid;
       place-items: center;
-      padding: 20px;
+      padding: 18px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s var(--ease-out);
+      transition: opacity var(--md-dur-short) var(--md-ease-standard);
     }
-
     .modal-overlay.open {
       opacity: 1;
       pointer-events: auto;
     }
 
     .modal-card {
-      width: min(480px, 100%);
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--line-strong);
-      background: var(--surface-solid);
-      box-shadow: var(--shadow-lg);
-      padding: 30px;
+      width: min(490px, 100%);
+      border-radius: var(--md-shape-xl);
+      border: 1px solid var(--md-outline);
+      background: var(--md-surface-low);
+      box-shadow: var(--md-elev-3);
+      padding: 28px;
       transform: translateY(18px) scale(0.96);
-      transition: transform 0.3s var(--ease-out);
+      transition: transform var(--md-dur-medium) var(--md-ease-emphasized);
     }
-
     .modal-card.modal-lg {
-      width: min(760px, 100%);
+      width: min(780px, 100%);
       max-height: 90vh;
       overflow-y: auto;
-      padding: 28px 30px;
+      padding: 0 28px 28px;
     }
-
-    .modal-card.modal-lg::-webkit-scrollbar {
-      width: 6px;
-    }
-
+    .modal-card.modal-lg::-webkit-scrollbar { width: 6px; }
     .modal-card.modal-lg::-webkit-scrollbar-thumb {
-      background: var(--line-strong);
-      border-radius: var(--radius-pill);
+      background: var(--md-outline);
+      border-radius: var(--md-shape-full);
     }
+    .modal-overlay.open .modal-card { transform: translateY(0) scale(1); }
 
-    .modal-overlay.open .modal-card {
-      transform: translateY(0) scale(1);
+    .modal-sticky-head {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--md-surface-low);
+      padding: 22px 0 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--md-outline-variant);
     }
 
     .modal-header {
@@ -1601,281 +1634,219 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
+    .modal-sticky-head .modal-header { margin-bottom: 8px; }
 
     .modal-tag {
       font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1.8px;
-      color: var(--accent);
-      background: var(--accent-soft);
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--md-on-primary-container);
+      background: var(--md-primary-container);
       padding: 6px 12px;
-      border-radius: var(--radius-pill);
+      border-radius: var(--md-shape-full);
     }
 
     .modal-close {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      border: 1px solid var(--line);
-      background: transparent;
-      color: var(--muted);
+      border: 1px solid var(--md-outline-variant);
+      background: var(--md-surface-container);
+      color: var(--md-on-surface-variant);
       cursor: pointer;
-      font-size: 18px;
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      transition: color 0.2s, border-color 0.2s;
+      transition: background-color var(--md-dur-short), color var(--md-dur-short), border-color var(--md-dur-short);
     }
-
     .modal-close:hover {
-      color: var(--text);
-      border-color: var(--line-strong);
+      background: var(--md-surface-highest);
+      color: var(--md-on-surface);
+      border-color: var(--md-outline);
     }
 
     .modal-title {
       font-family: var(--font-display);
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 700;
-      margin: 0 0 10px;
+      margin: 0 0 8px;
     }
-
-    .modal-title-tight {
-      margin-bottom: 6px;
-    }
-
+    .modal-title-tight { margin-bottom: 4px; font-size: 19px; }
     .modal-desc {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.75;
-      margin: 0 0 26px;
+      font-size: 13.5px;
+      color: var(--md-on-surface-variant);
+      line-height: 1.72;
+      margin: 0 0 24px;
     }
-
-    .modal-desc-sm {
-      margin-bottom: 18px;
-    }
+    .modal-desc-sm { margin-bottom: 0; font-size: 13px; }
 
     .modal-actions-row {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
     }
+    .modal-actions-row .button { flex: 1 1 180px; }
 
-    .modal-actions-row .button {
-      flex: 1 1 180px;
-    }
-
-    /* --- Prudential Form Styles --- */
+    /* --- Prudential Form Styles (M3 Outlined) --- */
     .pru-header-badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.4px;
+      gap: 7px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
       color: var(--pru-red);
-      background: rgba(237, 27, 46, 0.12);
+      background: var(--pru-red-soft);
       padding: 6px 13px;
-      border-radius: var(--radius-pill);
+      border-radius: var(--md-shape-full);
     }
-
     .pru-grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 18px 20px;
+      gap: 16px 18px;
       margin-bottom: 18px;
     }
-
-    .pru-grid-start {
-      align-items: start;
-    }
-
+    .pru-grid-start { align-items: start; }
     .pru-field {
       display: flex;
       flex-direction: column;
       gap: 6px;
       position: relative;
     }
-
     .pru-label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--md-on-surface);
     }
-
-    .pru-label .req {
-      color: var(--pru-red);
-      margin-left: 2px;
-    }
+    .pru-label .req { color: var(--pru-red); margin-left: 2px; }
 
     .pru-input {
       width: 100%;
       padding: 12px 14px;
-      border-radius: 10px;
-      border: 1.5px solid var(--line);
-      background: var(--bg);
-      color: var(--text);
+      border-radius: var(--md-shape-sm);
+      border: 1.5px solid var(--md-outline);
+      background: var(--md-surface-lowest);
+      color: var(--md-on-surface);
       font-size: 13.5px;
       outline: none;
-      transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+      transition: border-color var(--md-dur-short), box-shadow var(--md-dur-short);
     }
-
     .pru-input:focus {
       border-color: var(--pru-red);
-      box-shadow: 0 0 0 3px rgba(237, 27, 46, 0.14);
+      box-shadow: 0 0 0 3px var(--pru-red-soft);
     }
-
     .pru-field.has-error .pru-input {
-      border-color: #c62828;
-      background: rgba(237, 27, 46, 0.08);
+      border-color: #d32f2f;
+      background: rgba(237, 27, 46, 0.06);
     }
-
     .pru-error-msg {
       display: none;
       align-items: center;
       gap: 5px;
       font-size: 11.5px;
-      font-weight: 500;
-      color: #e53935;
-      margin-top: 2px;
+      font-weight: 600;
+      color: #ef5350;
     }
+    .pru-field.has-error .pru-error-msg { display: flex; }
 
-    .pru-field.has-error .pru-error-msg {
-      display: flex;
-    }
-
-    .pru-search-wrap {
-      position: relative;
-    }
-
+    .pru-search-wrap { position: relative; }
     .pru-search-wrap .search-icon {
       position: absolute;
-      left: 13px;
+      left: 12px;
       top: 50%;
       transform: translateY(-50%);
-      color: var(--muted);
+      color: var(--md-on-surface-variant);
       pointer-events: none;
-      display: flex;
     }
-
-    .pru-search-wrap .pru-input {
-      padding-left: 38px;
-    }
+    .pru-search-wrap .pru-input { padding-left: 40px; }
 
     .pru-city-dropdown {
       position: absolute;
-      top: calc(100% + 4px);
+      top: calc(100% + 5px);
       left: 0;
       right: 0;
-      max-height: 190px;
+      max-height: 196px;
       overflow-y: auto;
-      background: var(--surface-solid);
-      border: 1px solid var(--line-strong);
-      border-radius: 10px;
-      box-shadow: var(--shadow-lg);
+      background: var(--md-surface-container);
+      border: 1px solid var(--md-outline);
+      border-radius: var(--md-shape-sm);
+      box-shadow: var(--md-elev-3);
       z-index: 30;
       display: none;
     }
-
-    .pru-city-dropdown.open {
-      display: block;
-    }
-
+    .pru-city-dropdown.open { display: block; }
     .pru-city-option {
-      padding: 9px 14px;
+      padding: 10px 14px;
       font-size: 13px;
       cursor: pointer;
-      color: var(--text);
-      transition: background 0.15s;
+      color: var(--md-on-surface);
+      transition: background-color 150ms;
     }
-
     .pru-city-option:hover {
-      background: rgba(237, 27, 46, 0.12);
+      background: var(--pru-red-soft);
       color: var(--pru-red);
     }
-
-    .pru-city-option-custom {
-      color: var(--muted);
-    }
+    .pru-city-option-custom { color: var(--md-on-surface-variant); font-style: italic; }
 
     .pru-protection-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 6px;
+      gap: 9px;
+      margin-top: 4px;
     }
-
     .pru-prot-card {
-      border: 1.5px solid var(--line);
-      border-radius: 12px;
-      background: var(--bg);
-      padding: 14px 8px;
+      border: 1.5px solid var(--md-outline-variant);
+      border-radius: var(--md-shape-md);
+      background: var(--md-surface-lowest);
+      padding: 13px 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 8px;
+      gap: 7px;
       cursor: pointer;
       font-size: 11.5px;
-      font-weight: 500;
+      font-weight: 600;
       line-height: 1.35;
-      color: var(--text);
-      transition: all 0.2s var(--ease-out);
+      color: var(--md-on-surface);
+      transition: all var(--md-dur-short) var(--md-ease-emphasized);
     }
-
-    .pru-prot-card svg {
-      width: 22px;
-      height: 22px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .pru-prot-card:hover {
-      border-color: rgba(237, 27, 46, 0.5);
-    }
-
+    .pru-prot-card .ms { font-size: 22px; color: var(--md-on-surface-variant); }
+    .pru-prot-card:hover { border-color: rgba(237, 27, 46, 0.5); }
     .pru-prot-card.selected {
       border-color: var(--pru-red);
-      background: rgba(237, 27, 46, 0.1);
+      background: var(--pru-red-soft);
       color: var(--pru-red);
-      font-weight: 600;
       box-shadow: 0 4px 16px rgba(237, 27, 46, 0.14);
     }
+    .pru-prot-card.selected .ms { color: var(--pru-red); }
 
     .pru-time-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-top: 6px;
+      gap: 9px;
+      margin-top: 4px;
     }
-
     .pru-time-pill {
-      border: 1.5px solid var(--line);
-      border-radius: var(--radius-pill);
-      background: var(--bg);
+      border: 1.5px solid var(--md-outline-variant);
+      border-radius: var(--md-shape-full);
+      background: var(--md-surface-lowest);
       padding: 11px 10px;
       text-align: center;
       font-size: 12.5px;
-      font-weight: 500;
-      color: var(--text);
+      font-weight: 600;
+      color: var(--md-on-surface);
       cursor: pointer;
-      transition: all 0.2s var(--ease-out);
+      transition: all var(--md-dur-short) var(--md-ease-emphasized);
     }
-
-    .pru-time-pill:hover {
-      border-color: rgba(237, 27, 46, 0.5);
-    }
-
+    .pru-time-pill:hover { border-color: rgba(237, 27, 46, 0.5); }
     .pru-time-pill.selected {
       border-color: var(--pru-red);
       background: var(--pru-red);
       color: #ffffff;
-      font-weight: 600;
     }
 
     .pru-consent-wrap {
@@ -1885,9 +1856,8 @@
       margin: 18px 0 14px;
       font-size: 12px;
       line-height: 1.65;
-      color: var(--muted);
+      color: var(--md-on-surface-variant);
     }
-
     .pru-consent-wrap input[type="checkbox"] {
       width: 18px;
       height: 18px;
@@ -1896,32 +1866,27 @@
       cursor: pointer;
       flex-shrink: 0;
     }
-
     .pru-privacy-link {
       color: var(--pru-red);
       text-decoration: underline;
-      font-weight: 600;
+      font-weight: 700;
       background: none;
       border: none;
       padding: 0;
       cursor: pointer;
     }
-
     .pru-privacy-box {
       display: none;
-      padding: 12px 14px;
-      border-radius: 10px;
+      padding: 13px 15px;
+      border-radius: var(--md-shape-sm);
       border: 1px solid rgba(237, 27, 46, 0.28);
       background: rgba(237, 27, 46, 0.06);
-      font-size: 11.5px;
-      color: var(--muted);
+      font-size: 12px;
+      color: var(--md-on-surface-variant);
       line-height: 1.65;
       margin-bottom: 14px;
     }
-
-    .pru-privacy-box.open {
-      display: block;
-    }
+    .pru-privacy-box.open { display: block; }
 
     .pru-captcha-box {
       display: inline-flex;
@@ -1929,62 +1894,51 @@
       justify-content: space-between;
       gap: 24px;
       padding: 12px 16px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background: var(--bg);
+      border-radius: var(--md-shape-sm);
+      border: 1.5px solid var(--md-outline-variant);
+      background: var(--md-surface-lowest);
       margin-bottom: 18px;
-      min-width: 268px;
+      min-width: 274px;
       cursor: pointer;
       user-select: none;
-      transition: border-color 0.2s;
+      transition: border-color var(--md-dur-short);
     }
-
-    .pru-captcha-box.error {
-      border-color: #e53935;
-    }
-
+    .pru-captcha-box.error { border-color: #e53935; }
     .pru-captcha-left {
       display: flex;
       align-items: center;
       gap: 12px;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
     }
-
     .pru-captcha-check {
       width: 24px;
       height: 24px;
-      border-radius: 4px;
-      border: 2px solid var(--muted);
+      border-radius: 6px;
+      border: 2px solid var(--md-on-surface-variant);
       display: grid;
       place-items: center;
-      transition: all 0.2s;
+      transition: all var(--md-dur-short);
     }
-
     .pru-captcha-check.loading {
       border-color: var(--pru-red);
       border-top-color: transparent;
       border-radius: 50%;
       animation: spin-captcha 0.7s linear infinite;
     }
-
     .pru-captcha-check.verified {
-      border-color: var(--accent);
-      background: rgba(25, 215, 139, 0.14);
-      color: var(--accent);
+      border-color: var(--md-primary);
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
       font-weight: 800;
     }
-
-    @keyframes spin-captcha {
-      to { transform: rotate(360deg); }
-    }
-
+    @keyframes spin-captcha { to { transform: rotate(360deg); } }
     .pru-captcha-brand {
       display: flex;
       flex-direction: column;
       align-items: center;
       font-size: 9px;
-      color: var(--muted);
+      color: var(--md-on-surface-variant);
       line-height: 1.2;
     }
 
@@ -1992,260 +1946,201 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
-
     .pru-submit-btn {
-      padding: 12px 34px;
-      border-radius: var(--radius-pill);
+      min-height: 44px;
+      padding: 10px 32px;
+      border-radius: var(--md-shape-full);
       border: none;
-      background: #e87b75;
+      background: #dc7873;
       color: #ffffff;
       font-weight: 700;
       font-size: 13.5px;
       cursor: pointer;
-      transition: background-color 0.25s, transform 0.2s, box-shadow 0.25s;
+      transition: background-color var(--md-dur-short), transform var(--md-dur-short), box-shadow var(--md-dur-short);
     }
-
     .pru-submit-btn.ready {
       background: var(--pru-red);
-      box-shadow: 0 10px 26px rgba(237, 27, 46, 0.32);
+      box-shadow: 0 10px 26px rgba(237, 27, 46, 0.30);
     }
+    .pru-submit-btn:hover { transform: translateY(-2px); }
 
-    .pru-submit-btn:hover {
-      transform: translateY(-2px);
-    }
-
-    /* --- Brighton Dual-Direction Modal Styles --- */
+    /* --- Brighton Dual-Direction Modal (M3 Segmented Tabs) --- */
     .br-header-badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.4px;
-      color: #111815;
+      gap: 7px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      color: var(--brighton-ink);
       background: var(--brighton-yellow);
       padding: 6px 13px;
-      border-radius: var(--radius-pill);
+      border-radius: var(--md-shape-full);
     }
 
     .br-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin: 14px 0 22px;
+      gap: 10px;
+      margin: 4px 0 20px;
+      padding: 5px;
+      border-radius: var(--md-shape-md);
+      background: var(--md-surface-container);
+      border: 1px solid var(--md-outline-variant);
     }
-
     .br-tab-btn {
-      padding: 14px 16px;
-      border-radius: 14px;
-      border: 1.5px solid var(--line);
-      background: var(--bg);
-      color: var(--text);
+      padding: 12px 14px;
+      border-radius: var(--md-shape-sm);
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--md-on-surface-variant);
       text-align: left;
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      transition: all 0.22s var(--ease-out);
+      gap: 3px;
+      transition: all var(--md-dur-short) var(--md-ease-emphasized);
     }
-
     .br-tab-btn b {
       font-family: var(--font-display);
-      font-size: 12.5px;
+      font-size: 12px;
+      color: var(--md-on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
-
-    .br-tab-btn span {
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
+    .br-tab-btn span { font-size: 11.5px; color: var(--md-on-surface-variant); }
     .br-tab-btn.active {
       border-color: var(--brighton-yellow);
-      background: rgba(253, 211, 21, 0.12);
-      box-shadow: 0 8px 24px rgba(253, 211, 21, 0.14);
+      background: var(--md-surface-lowest);
+      box-shadow: var(--md-elev-1);
     }
 
-    .br-panel {
-      display: none;
-    }
-
-    .br-panel.active {
-      display: block;
-    }
+    .br-panel { display: none; }
+    .br-panel.active { display: block; animation: card-pop 280ms var(--md-ease-decelerate); }
 
     .br-portal-card {
       padding: 26px;
-      border-radius: 18px;
-      border: 1px solid rgba(253, 211, 21, 0.35);
-      background: linear-gradient(145deg, rgba(253, 211, 21, 0.1), var(--bg));
+      border-radius: var(--md-shape-lg);
+      border: 1px solid rgba(253, 211, 21, 0.36);
+      background: linear-gradient(145deg, var(--brighton-yellow-soft), var(--md-surface-lowest));
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
-
-    .br-portal-title {
-      font-family: var(--font-display);
-      font-size: 17px;
-      margin: 0;
-    }
-
-    .br-portal-desc {
-      font-size: 13.5px;
-      color: var(--muted);
-      margin: 0;
-      line-height: 1.75;
-    }
-
-    .br-portal-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 6px;
-    }
+    .br-portal-title { font-family: var(--font-display); font-size: 17px; margin: 0; }
+    .br-portal-desc { font-size: 13.5px; color: var(--md-on-surface-variant); margin: 0; line-height: 1.75; }
+    .br-portal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
 
     .br-btn-yellow {
       background: var(--brighton-yellow);
-      color: #111815;
-      font-weight: 700;
-      box-shadow: 0 10px 28px rgba(253, 211, 21, 0.25);
+      color: var(--brighton-ink);
+      font-weight: 800;
+      box-shadow: 0 10px 26px rgba(253, 211, 21, 0.26);
     }
-
-    .br-btn-yellow:hover {
-      box-shadow: 0 14px 34px rgba(253, 211, 21, 0.38);
-    }
+    .br-btn-yellow:hover { box-shadow: 0 14px 32px rgba(253, 211, 21, 0.38); }
 
     .br-greeting {
       padding: 15px 18px;
-      border-radius: 14px;
-      border: 1px solid rgba(253, 211, 21, 0.3);
-      background: rgba(253, 211, 21, 0.08);
+      border-radius: var(--md-shape-md);
+      border: 1px solid rgba(253, 211, 21, 0.32);
+      background: var(--brighton-yellow-soft);
       font-size: 12.5px;
       line-height: 1.7;
-      color: var(--text);
-      margin-bottom: 20px;
+      color: var(--md-on-surface);
+      margin-bottom: 18px;
     }
-
     .br-section-box {
       padding: 18px;
-      border-radius: 16px;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      margin-bottom: 16px;
+      border-radius: var(--md-shape-md);
+      border: 1px solid var(--md-outline-variant);
+      background: var(--md-surface-lowest);
+      margin-bottom: 14px;
     }
-
     .br-section-title {
       font-family: var(--font-display);
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.7px;
       margin: 0 0 14px;
-      color: var(--accent);
-    }
-
-    .br-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .br-grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    .br-grid-spaced {
-      margin-top: 10px;
-    }
-
-    .br-field {
+      color: var(--md-primary);
       display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 12px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .br-photo-counter {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--md-shape-full);
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
     }
 
-    .br-field:last-child {
-      margin-bottom: 0;
-    }
+    .br-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .br-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .br-grid-spaced { margin-top: 10px; }
 
-    .br-field label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
+    .br-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .br-field:last-child { margin-bottom: 0; }
+    .br-field label { font-size: 12px; font-weight: 700; color: var(--md-on-surface-variant); }
     .br-field input,
     .br-field select,
     .br-field textarea {
       width: 100%;
       padding: 10px 13px;
       border-radius: 10px;
-      border: 1px solid var(--line);
-      background: var(--surface-solid);
-      color: var(--text);
+      border: 1px solid var(--md-outline);
+      background: var(--md-surface-low);
+      color: var(--md-on-surface);
       font-size: 13px;
       outline: none;
+      transition: border-color var(--md-dur-short), box-shadow var(--md-dur-short);
     }
-
     .br-field input:focus,
     .br-field select:focus,
     .br-field textarea:focus {
       border-color: var(--brighton-yellow);
+      box-shadow: 0 0 0 3px var(--brighton-yellow-soft);
     }
 
-    .br-pill-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .br-pill-option input {
-      display: none;
-    }
-
+    .br-pill-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .br-pill-option input { display: none; }
     .br-pill-option span {
       display: inline-block;
       padding: 8px 14px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--line);
-      background: var(--surface-solid);
+      border-radius: var(--md-shape-full);
+      border: 1px solid var(--md-outline-variant);
+      background: var(--md-surface-low);
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: all var(--md-dur-short);
     }
-
     .br-pill-option input:checked + span {
       background: var(--brighton-yellow);
       border-color: var(--brighton-yellow);
-      color: #111815;
-      font-weight: 700;
+      color: var(--brighton-ink);
+      font-weight: 800;
     }
 
-    .br-chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-
+    .br-chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
     .br-chip-btn {
-      font-size: 11px;
-      padding: 5px 10px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: var(--md-shape-full);
+      border: 1px solid var(--md-outline-variant);
+      background: var(--md-surface-container);
+      color: var(--md-on-surface-variant);
       cursor: pointer;
+      transition: border-color var(--md-dur-short), color var(--md-dur-short);
     }
-
-    .br-chip-btn:hover {
-      border-color: var(--brighton-yellow);
-      color: var(--text);
-    }
+    .br-chip-btn:hover { border-color: var(--brighton-yellow); color: var(--md-on-surface); }
 
     .br-photo-checklist {
       display: grid;
@@ -2253,213 +2148,103 @@
       gap: 8px;
       margin-bottom: 12px;
     }
-
     .br-check-item {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 12px;
-      color: var(--text);
+      font-size: 12.5px;
+      color: var(--md-on-surface);
       cursor: pointer;
     }
-
-    .br-check-item input {
-      accent-color: var(--brighton-yellow);
-      width: 15px;
-      height: 15px;
-    }
-
-    .br-thumb-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-    }
-
+    .br-check-item input { accent-color: var(--brighton-yellow); width: 16px; height: 16px; }
+    .br-thumb-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
     .br-thumb-grid img {
       width: 100%;
-      height: 64px;
+      height: 66px;
       object-fit: cover;
-      border-radius: 8px;
-      border: 1px solid var(--line);
+      border-radius: 10px;
+      border: 1px solid var(--md-outline-variant);
     }
+    .br-helper-note { font-size: 11.5px; color: var(--md-on-surface-variant); margin: 10px 0 0; line-height: 1.6; }
+    .br-banner-desc { font-size: 12.5px; color: var(--md-on-surface-variant); margin: 0 0 10px; }
 
-    .br-helper-note {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin: 10px 0 0;
-      line-height: 1.6;
-    }
-
-    .br-banner-desc {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin: 0 0 10px;
-    }
-
-    /* --- Floating Toast --- */
+    /* M3 Snackbar / Toast */
     .toast {
       position: fixed;
-      bottom: 28px;
+      bottom: 24px;
       left: 50%;
-      transform: translate(-50%, 24px);
+      transform: translate(-50%, 28px);
       opacity: 0;
       pointer-events: none;
-      background: var(--surface-solid);
-      border: 1px solid var(--line-strong);
-      color: var(--text);
-      padding: 13px 22px;
-      border-radius: var(--radius-pill);
+      background: var(--md-inverse-surface);
+      color: var(--md-inverse-on-surface);
+      padding: 13px 20px;
+      border-radius: var(--md-shape-sm);
       font-size: 13px;
       font-weight: 600;
-      box-shadow: var(--shadow-lg);
-      z-index: 200;
+      box-shadow: var(--md-elev-3);
+      z-index: 240;
       display: flex;
       align-items: center;
       gap: 10px;
-      transition: transform 0.3s var(--ease-out), opacity 0.3s;
+      max-width: calc(100vw - 32px);
+      transition: transform var(--md-dur-medium) var(--md-ease-emphasized), opacity var(--md-dur-short);
     }
-
-    .toast::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 10px var(--accent);
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translate(-50%, 0);
-    }
+    .toast .ms { color: var(--md-primary); }
+    [data-theme="dark"] .toast .ms { color: #006d46; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
     /* ==========================================================================
        16. SCROLL REVEAL ANIMATIONS
        ========================================================================== */
     .reveal {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out);
+      transform: translateY(22px);
+      transition: opacity var(--md-dur-long) var(--md-ease-decelerate),
+                  transform var(--md-dur-long) var(--md-ease-decelerate);
     }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
     /* ==========================================================================
-       17. RESPONSIVE BREAKPOINTS (TABLET <= 960px, MOBILE <= 680px)
+       17. RESPONSIVE BREAKPOINTS
        ========================================================================== */
-    @media (max-width: 960px) {
+    @media (max-width: 980px) {
+      .nav-links,
+      .nav-actions .button { display: none; }
+      .menu-toggle { display: inline-grid; }
+
       .hero {
         grid-template-columns: 1fr;
         min-height: auto;
-        padding: 48px 0 76px;
+        padding: 46px 0 76px;
       }
-
-      .hero-art {
-        height: 410px;
-        margin-top: 16px;
-      }
-
+      .hero-art { height: 410px; margin-top: 12px; }
       .about-grid,
-      .contact-section {
-        grid-template-columns: 1fr;
-        gap: 36px;
-      }
-
-      .principles {
-        grid-template-columns: 1fr;
-      }
-
-      .venture-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .solution-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .solution-feature {
-        grid-column: span 2;
-      }
-
-      .metrics {
-        grid-template-columns: repeat(2, 1fr);
-        margin-bottom: 96px;
-      }
+      .contact-section { grid-template-columns: 1fr; gap: 36px; }
+      .principles { grid-template-columns: 1fr; }
+      .venture-grid { grid-template-columns: repeat(2, 1fr); }
+      .solution-grid { grid-template-columns: 1fr 1fr; }
+      .solution-feature { grid-column: span 2; }
+      .metrics { grid-template-columns: repeat(2, 1fr); margin-bottom: 92px; }
+      .partnership-band { padding: 64px 36px; }
     }
 
     @media (max-width: 680px) {
-      .section-shell {
-        width: calc(100% - 32px);
-      }
+      .section-shell { width: calc(100% - 30px); }
+      .site-header { top: 10px; padding: 0 12px; }
+      .nav-wrap { height: 62px; padding: 0 14px; }
+      .site-header.scrolled .nav-wrap { height: 58px; }
 
-      .site-header {
-        top: 10px;
-        padding: 0 12px;
-      }
-
-      .nav-wrap {
-        height: 62px;
-        padding: 0 14px;
-      }
-
-      .site-header.scrolled .nav-wrap {
-        height: 58px;
-      }
-
-      .nav-actions .button {
-        display: none;
-      }
-
-      .menu-toggle {
-        display: flex;
-      }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 74px;
-        left: 12px;
-        right: 12px;
-        padding: 16px;
-        border-radius: var(--radius-md);
-        background: var(--surface-solid);
-        border: 1px solid var(--line);
-        box-shadow: var(--shadow-lg);
-        flex-direction: column;
-        align-items: stretch;
-        gap: 4px;
-      }
-
-      .nav-links.open {
-        display: flex;
-      }
-
-      .nav-links a {
-        padding: 12px 14px;
-        border-radius: var(--radius-sm);
-      }
-
-      .hero-art {
-        height: 350px;
-        transform: scale(0.84);
-      }
-
+      .hero-art { height: 348px; transform: scale(0.84); }
       .orbit-a { width: 350px; height: 220px; }
       .orbit-b { width: 290px; height: 340px; }
       .orbit-c { width: 230px; height: 230px; }
-      .core-card { width: 190px; height: 210px; }
+      .core-card { width: 194px; height: 214px; }
       .chip-one { left: -12px; top: 38px; }
       .chip-two { right: -14px; top: 120px; }
       .chip-three { left: -8px; bottom: 38px; }
 
-      .section-heading-row {
-        flex-direction: column;
-        align-items: flex-start;
-      }
+      .section-heading-row { flex-direction: column; align-items: flex-start; }
 
       .venture-grid,
       .solution-grid,
@@ -2467,54 +2252,20 @@
       .br-tabs,
       .br-grid-2,
       .br-grid-3,
-      .br-photo-checklist {
-        grid-template-columns: 1fr;
-      }
+      .br-photo-checklist { grid-template-columns: 1fr; }
+      .solution-feature { grid-column: auto; }
+      .pru-protection-grid { grid-template-columns: repeat(2, 1fr); }
+      .br-thumb-grid { grid-template-columns: repeat(3, 1fr); }
+      .modal-card.modal-lg { padding: 0 18px 22px; }
 
-      .solution-feature {
-        grid-column: auto;
-      }
-
-      .pru-protection-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .br-thumb-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-
-      .modal-card.modal-lg {
-        padding: 20px 18px;
-      }
-
-      .section {
-        padding-bottom: 90px;
-      }
-
-      .ecosystem-section {
-        padding: 80px 0;
-        margin-bottom: 90px;
-      }
-
-      .partnership-band {
-        padding: 82px 0;
-      }
-
-      .contact-section {
-        padding-top: 86px;
-        padding-bottom: 86px;
-      }
-
-      .contact-form {
-        padding: 24px 20px;
-      }
-
-      .footer-top,
-      .footer-bottom {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 14px;
-      }
+      .section { padding-bottom: 86px; }
+      .ecosystem-section { padding: 76px 0; margin-bottom: 86px; }
+      .partnership-wrap { padding-bottom: 86px; }
+      .partnership-band { padding: 54px 24px; }
+      .contact-section { padding-bottom: 86px; }
+      .contact-form { padding: 24px 20px; }
+      .fab-group { right: 14px; bottom: 16px; }
+      .footer-top, .footer-bottom { flex-direction: column; align-items: flex-start; gap: 14px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -2524,11 +2275,7 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
-
-      .reveal {
-        opacity: 1;
-        transform: none;
-      }
+      .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
@@ -2546,61 +2293,98 @@
     <div class="ambient-orb orb-3" data-parallax="0.09"></div>
   </div>
 
-  <!-- Floating Glass Navbar -->
+  <!-- M3 Floating Top App Bar -->
   <header class="site-header" id="top">
     <div class="nav-wrap">
       <a class="brand" href="#top" aria-label="Han's Corp beranda">
-        <span class="brand-mark">H<span>+</span></span>
+        <span class="brand-mark" aria-hidden="true">H<span>+</span></span>
         <span class="brand-name">HAN'S <b>CORP.</b><small>BUSINESS ECOSYSTEM</small></span>
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
-        <a href="#about">About</a>
-        <a href="#ecosystem">Ecosystem</a>
-        <a href="#solutions">Solutions</a>
-        <a href="#partnership">Partnership</a>
+        <a href="#about" data-spy="about">About</a>
+        <a href="#ecosystem" data-spy="ecosystem">Ecosystem</a>
+        <a href="#solutions" data-spy="solutions">Solutions</a>
+        <a href="#partnership" data-spy="partnership">Partnership</a>
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="icon-btn" id="themeToggle" aria-label="Ganti tema" title="Ganti tema">☼</button>
-        <a class="button button-small button-outline" href="#contact">Let's talk <span>↗</span></a>
-        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Buka navigasi" aria-expanded="false">
-          <span></span>
-          <span></span>
+        <button type="button" class="icon-btn ripple-target" id="themeToggle" aria-label="Ganti tema" title="Ganti tema">
+          <span class="ms" id="themeIcon" aria-hidden="true">light_mode</span>
+        </button>
+        <a class="button button-small button-tonal ripple-target" href="#contact">
+          <span>Let's talk</span>
+          <span class="ms ms-sm" aria-hidden="true">arrow_outward</span>
+        </a>
+        <button type="button" class="icon-btn menu-toggle ripple-target" id="menuToggle" aria-label="Buka navigasi" aria-expanded="false" aria-controls="navDrawer">
+          <span class="ms" aria-hidden="true">menu</span>
         </button>
       </div>
     </div>
   </header>
+
+  <!-- M3 Mobile Navigation Drawer -->
+  <div class="drawer-scrim" id="drawerScrim" aria-hidden="true"></div>
+  <aside class="nav-drawer" id="navDrawer" aria-label="Menu navigasi mobile" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">H<span>+</span></span>
+        <span class="brand-name">HAN'S <b>CORP.</b></span>
+      </div>
+      <button type="button" class="icon-btn ripple-target" id="drawerClose" aria-label="Tutup navigasi">
+        <span class="ms" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <nav class="drawer-links" id="drawerLinks">
+      <a href="#about" data-spy="about"><span class="ms" aria-hidden="true">info</span>About</a>
+      <a href="#ecosystem" data-spy="ecosystem"><span class="ms" aria-hidden="true">hub</span>Ecosystem</a>
+      <a href="#solutions" data-spy="solutions"><span class="ms" aria-hidden="true">auto_awesome</span>Solutions</a>
+      <a href="#partnership" data-spy="partnership"><span class="ms" aria-hidden="true">handshake</span>Partnership</a>
+      <a href="#contact" data-spy="contact"><span class="ms" aria-hidden="true">mail</span>Contact</a>
+    </nav>
+    <div class="drawer-footer">
+      <a class="button button-primary ripple-target" href="#contact" style="width:100%;">
+        <span>Let's talk</span>
+        <span class="ms ms-sm" aria-hidden="true">arrow_outward</span>
+      </a>
+    </div>
+  </aside>
 
   <main>
     <!-- ====================================================================
          HERO SECTION
          ==================================================================== -->
     <section class="hero section-shell">
-      <div class="hero-copy reveal">
-        <div class="eyebrow"><span class="pulse"></span> INDEPENDENT BUSINESS ECOSYSTEM</div>
+      <div class="hero-copy reveal visible">
+        <div class="eyebrow"><span class="pulse" aria-hidden="true"></span> INDEPENDENT BUSINESS ECOSYSTEM</div>
         <h1>One vision.<br><span class="gradient-text">Multiple ventures.</span><br>Connected future.</h1>
         <p class="hero-lead">We connect people, services, technology, and opportunities to build businesses that move forward.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#ecosystem">Explore ecosystem <span>↘</span></a>
-          <a class="text-link" href="#about">Discover Han's Corp <span>→</span></a>
+          <a class="button button-primary ripple-target" href="#ecosystem">
+            <span>Explore ecosystem</span>
+            <span class="ms ms-sm" aria-hidden="true">south_east</span>
+          </a>
+          <a class="text-link ripple-target" href="#about">
+            <span>Discover Han's Corp</span>
+            <span class="ms ms-sm" aria-hidden="true">arrow_forward</span>
+          </a>
         </div>
         <div class="hero-proof">
-          <div class="avatar-stack"><i>H</i><i>A</i><i>+</i></div>
+          <div class="avatar-stack" aria-hidden="true"><i>H</i><i>A</i><i>+</i></div>
           <span>Built around ideas.<br><b>Driven by collaboration.</b></span>
         </div>
       </div>
 
       <!-- Interactive 3D Parallax Orbital Visual -->
-      <div class="hero-art reveal" id="heroArt" aria-label="Ilustrasi jaringan ekosistem bisnis">
+      <div class="hero-art reveal visible" id="heroArt" aria-label="Ilustrasi jaringan ekosistem bisnis">
         <div class="hero-stage" id="heroStage">
           <div class="orbit orbit-a"></div>
           <div class="orbit orbit-b"></div>
           <div class="orbit orbit-c"></div>
 
-          <div class="orbit-label label-top">PEOPLE <span>✳</span></div>
-          <div class="orbit-label label-right">TECHNOLOGY <span>⌘</span></div>
-          <div class="orbit-label label-bottom">OPPORTUNITY <span>↗</span></div>
+          <div class="orbit-label label-top">PEOPLE <span class="ms" aria-hidden="true">groups</span></div>
+          <div class="orbit-label label-right">TECHNOLOGY <span class="ms" aria-hidden="true">hub</span></div>
+          <div class="orbit-label label-bottom">OPPORTUNITY <span class="ms" aria-hidden="true">trending_up</span></div>
 
           <div class="core-card">
             <div class="core-icon">H<span>+</span></div>
@@ -2611,15 +2395,15 @@
           </div>
 
           <div class="float-chip chip-one" data-parallax="-0.08">
-            <span class="chip-icon">◈</span>
+            <span class="chip-icon"><span class="ms ms-sm" aria-hidden="true">business_center</span></span>
             <span><b>Business</b><small>Ideas into action</small></span>
           </div>
           <div class="float-chip chip-two" data-parallax="0.11">
-            <span class="chip-icon">⌘</span>
+            <span class="chip-icon"><span class="ms ms-sm" aria-hidden="true">memory</span></span>
             <span><b>Technology</b><small>Smarter possibilities</small></span>
           </div>
           <div class="float-chip chip-three" data-parallax="-0.06">
-            <span class="chip-icon">↗</span>
+            <span class="chip-icon"><span class="ms ms-sm" aria-hidden="true">rocket_launch</span></span>
             <span><b>Growth</b><small>Built together</small></span>
           </div>
         </div>
@@ -2628,24 +2412,24 @@
       <div class="hero-bottom">
         <span>SCROLL TO EXPLORE</span>
         <div class="scroll-line"></div>
-        <span>01 / 04</span>
+        <span class="tabular">01 / 04</span>
       </div>
     </section>
 
     <!-- ====================================================================
-         METRICS GLASS BENTO STRIP
+         METRICS M3 BENTO STRIP
          ==================================================================== -->
     <section class="metrics section-shell reveal" aria-label="Ringkasan ekosistem">
       <div class="metric-item">
-        <strong><span class="counter" data-target="7" data-pad="true">07</span><span>+</span></strong>
+        <strong class="tabular"><span class="counter" data-target="7" data-pad="true">07</span><span>+</span></strong>
         <small>Business initiatives</small>
       </div>
       <div class="metric-item">
-        <strong><span class="counter" data-target="1" data-pad="true">01</span></strong>
+        <strong class="tabular"><span class="counter" data-target="1" data-pad="true">01</span></strong>
         <small>Connected vision</small>
       </div>
       <div class="metric-item">
-        <strong><span class="counter" data-target="24" data-pad="false">24</span><span>/7</span></strong>
+        <strong class="tabular"><span class="counter" data-target="24" data-pad="false">24</span><span>/7</span></strong>
         <small>Digital mindset</small>
       </div>
       <div class="metric-item">
@@ -2658,31 +2442,34 @@
          SECTION 01 — WHO WE ARE
          ==================================================================== -->
     <section class="section section-shell" id="about">
-      <div class="section-kicker">01 — WHO WE ARE</div>
+      <div class="section-kicker"><span class="ms ms-sm" aria-hidden="true">hub</span> 01 — WHO WE ARE</div>
       <div class="about-grid">
         <h2 class="section-title reveal">A bigger picture.<br><span class="muted">A shared direction.</span></h2>
         <div class="about-copy reveal">
           <p>Han's Corp. is a growing business ecosystem built to bring different capabilities into one connected network. Each venture has its own focus, while sharing one ambition: creating useful value and opening new opportunities.</p>
-          <a class="text-link" href="#partnership">The way we collaborate <span>→</span></a>
+          <a class="text-link ripple-target" href="#partnership">
+            <span>The way we collaborate</span>
+            <span class="ms ms-sm" aria-hidden="true">arrow_forward</span>
+          </a>
         </div>
       </div>
 
       <div class="principles">
         <article class="principle-card spotlight-card reveal">
-          <span class="principle-no">01</span>
-          <div class="principle-icon">◉</div>
+          <span class="principle-no tabular">01</span>
+          <div class="principle-icon"><span class="ms ms-lg" aria-hidden="true">diversity_3</span></div>
           <h3>People first</h3>
           <p>Relationships and trust are at the center of every meaningful business.</p>
         </article>
         <article class="principle-card spotlight-card reveal">
-          <span class="principle-no">02</span>
-          <div class="principle-icon">⌘</div>
+          <span class="principle-no tabular">02</span>
+          <div class="principle-icon"><span class="ms ms-lg" aria-hidden="true">lan</span></div>
           <h3>Think connected</h3>
           <p>We look beyond individual services and find ways to create shared value.</p>
         </article>
         <article class="principle-card spotlight-card reveal">
-          <span class="principle-no">03</span>
-          <div class="principle-icon">↗</div>
+          <span class="principle-no tabular">03</span>
+          <div class="principle-icon"><span class="ms ms-lg" aria-hidden="true">trending_up</span></div>
           <h3>Build forward</h3>
           <p>We keep learning, adapting, and improving for the opportunities ahead.</p>
         </article>
@@ -2694,164 +2481,181 @@
          ==================================================================== -->
     <section class="ecosystem-section" id="ecosystem">
       <div class="section-shell">
-        <div class="section-kicker">02 — OUR ECOSYSTEM</div>
+        <div class="section-kicker"><span class="ms ms-sm" aria-hidden="true">grid_view</span> 02 — OUR ECOSYSTEM</div>
         <div class="section-heading-row">
           <div>
             <h2 class="section-title reveal">Different strengths.<br><span class="muted">One ecosystem.</span></h2>
             <p class="section-sub reveal">Explore the ventures and services connected through Han's Corp.</p>
           </div>
           <div class="ecosystem-count reveal">
-            <b>07</b>
-            <span>VENTURES<br>& INITIATIVES</span>
+            <b class="tabular">07</b>
+            <span>VENTURES<br>&amp; INITIATIVES</span>
           </div>
         </div>
 
-        <div class="filter-row reveal" role="group" aria-label="Filter unit bisnis">
-          <button type="button" class="filter active" data-filter="all">All ventures <span>07</span></button>
-          <button type="button" class="filter" data-filter="service">Services</button>
-          <button type="button" class="filter" data-filter="technology">Technology</button>
-          <button type="button" class="filter" data-filter="lifestyle">Lifestyle</button>
-          <button type="button" class="filter" data-filter="career">Career</button>
+        <div class="filter-row reveal" role="tablist" aria-label="Filter unit bisnis">
+          <button type="button" class="filter ripple-target active" data-filter="all" role="tab" aria-selected="true">
+            <span class="ms ms-sm" aria-hidden="true">apps</span>All ventures <span class="filter-count tabular">07</span>
+          </button>
+          <button type="button" class="filter ripple-target" data-filter="service" role="tab" aria-selected="false">
+            <span class="ms ms-sm" aria-hidden="true">support_agent</span>Services
+          </button>
+          <button type="button" class="filter ripple-target" data-filter="technology" role="tab" aria-selected="false">
+            <span class="ms ms-sm" aria-hidden="true">devices</span>Technology
+          </button>
+          <button type="button" class="filter ripple-target" data-filter="lifestyle" role="tab" aria-selected="false">
+            <span class="ms ms-sm" aria-hidden="true">explore</span>Lifestyle
+          </button>
+          <button type="button" class="filter ripple-target" data-filter="career" role="tab" aria-selected="false">
+            <span class="ms ms-sm" aria-hidden="true">work</span>Career
+          </button>
         </div>
 
         <div class="venture-grid" id="ventureGrid">
           <!-- 01. Prudential -->
-          <article class="venture-card spotlight-card reveal"
+          <article class="venture-card spotlight-card ripple-target reveal"
+                   role="button" tabindex="0"
                    data-venture-id="prudential"
                    data-category="service"
                    data-title="Prudential"
                    data-tag="01 / FINANCIAL"
                    data-desc="Comprehensive financial protection, life insurance, and long-term wealth planning designed to secure families and businesses.">
             <div class="card-top">
-              <span class="venture-index">01 / FINANCIAL</span>
-              <span class="card-arrow">↗</span>
+              <span class="venture-index tabular">01 / FINANCIAL</span>
+              <span class="card-arrow"><span class="ms ms-sm" aria-hidden="true">arrow_outward</span></span>
             </div>
-            <div class="venture-symbol symbol-gold">✳</div>
+            <div class="venture-symbol symbol-red"><span class="ms ms-lg" aria-hidden="true">health_and_safety</span></div>
             <h3>Prudential</h3>
-            <p>Financial protection & planning</p>
+            <p>Financial protection &amp; planning</p>
             <div class="card-footer">
               <span>Protection</span>
-              <span>Isi Form Konsultasi ↗</span>
+              <span class="cta-label">Isi Form Konsultasi <span class="ms ms-sm" aria-hidden="true">north_east</span></span>
             </div>
           </article>
 
           <!-- 02. Brighton -->
-          <article class="venture-card spotlight-card reveal"
+          <article class="venture-card spotlight-card ripple-target reveal"
+                   role="button" tabindex="0"
                    data-venture-id="brighton"
                    data-category="service"
                    data-title="Brighton"
                    data-tag="02 / PROPERTY"
                    data-desc="End-to-end property and real estate advisory for residential, commercial, and strategic investment opportunities.">
             <div class="card-top">
-              <span class="venture-index">02 / PROPERTY</span>
-              <span class="card-arrow">↗</span>
+              <span class="venture-index tabular">02 / PROPERTY</span>
+              <span class="card-arrow"><span class="ms ms-sm" aria-hidden="true">arrow_outward</span></span>
             </div>
-            <div class="venture-symbol symbol-blue">⌂</div>
+            <div class="venture-symbol symbol-gold"><span class="ms ms-lg" aria-hidden="true">apartment</span></div>
             <h3>Brighton</h3>
-            <p>Property & real estate solutions</p>
+            <p>Property &amp; real estate solutions</p>
             <div class="card-footer">
               <span>Real Estate</span>
-              <span>Situs & Titip Properti ↗</span>
+              <span class="cta-label">Situs &amp; Titip Properti <span class="ms ms-sm" aria-hidden="true">north_east</span></span>
             </div>
           </article>
 
           <!-- 03. Generation Academy -->
-          <article class="venture-card spotlight-card reveal"
+          <article class="venture-card spotlight-card ripple-target reveal"
+                   role="button" tabindex="0"
                    data-venture-id="generation-academy"
                    data-category="service"
                    data-title="Generation Academy"
                    data-tag="03 / EDUCATION"
                    data-desc="Structured learning programs and academic development built to equip the next generation with strong foundations.">
             <div class="card-top">
-              <span class="venture-index">03 / EDUCATION</span>
-              <span class="card-arrow">↗</span>
+              <span class="venture-index tabular">03 / EDUCATION</span>
+              <span class="card-arrow"><span class="ms ms-sm" aria-hidden="true">arrow_outward</span></span>
             </div>
-            <div class="venture-symbol symbol-green">✳</div>
+            <div class="venture-symbol symbol-green"><span class="ms ms-lg" aria-hidden="true">school</span></div>
             <h3>Generation Academy</h3>
-            <p>Learning & academic development</p>
+            <p>Learning &amp; academic development</p>
             <div class="card-footer">
               <span>Education</span>
-              <span>Explore ↗</span>
+              <span class="cta-label">Explore <span class="ms ms-sm" aria-hidden="true">north_east</span></span>
             </div>
           </article>
 
           <!-- 04. Tanur Muthmainnah -->
-          <article class="venture-card spotlight-card reveal"
+          <article class="venture-card spotlight-card ripple-target reveal"
+                   role="button" tabindex="0"
                    data-venture-id="tanur-muthmainnah"
                    data-category="service lifestyle"
                    data-title="Tanur Muthmainnah"
                    data-tag="04 / TRAVEL"
                    data-desc="Trusted Hajj, Umrah, and spiritual travel services committed to comfort, guidance, and meaningful journeys.">
             <div class="card-top">
-              <span class="venture-index">04 / TRAVEL</span>
-              <span class="card-arrow">↗</span>
+              <span class="venture-index tabular">04 / TRAVEL</span>
+              <span class="card-arrow"><span class="ms ms-sm" aria-hidden="true">arrow_outward</span></span>
             </div>
-            <div class="venture-symbol symbol-violet">✧</div>
+            <div class="venture-symbol symbol-violet"><span class="ms ms-lg" aria-hidden="true">flight_takeoff</span></div>
             <h3>Tanur Muthmainnah</h3>
-            <p>Hajj, Umrah & spiritual journeys</p>
+            <p>Hajj, Umrah &amp; spiritual journeys</p>
             <div class="card-footer">
               <span>Travel</span>
-              <span>Explore ↗</span>
+              <span class="cta-label">Explore <span class="ms ms-sm" aria-hidden="true">north_east</span></span>
             </div>
           </article>
 
           <!-- 05. Nongkrong Academy -->
-          <article class="venture-card spotlight-card reveal"
+          <article class="venture-card spotlight-card ripple-target reveal"
+                   role="button" tabindex="0"
                    data-venture-id="nongkrong-academy"
                    data-category="lifestyle"
                    data-title="Nongkrong Academy"
                    data-tag="05 / COMMUNITY"
                    data-desc="A collaborative community hub for practical skills, networking, and continuous self-development in a welcoming environment.">
             <div class="card-top">
-              <span class="venture-index">05 / COMMUNITY</span>
-              <span class="card-arrow">↗</span>
+              <span class="venture-index tabular">05 / COMMUNITY</span>
+              <span class="card-arrow"><span class="ms ms-sm" aria-hidden="true">arrow_outward</span></span>
             </div>
-            <div class="venture-symbol symbol-orange">◉</div>
+            <div class="venture-symbol symbol-orange"><span class="ms ms-lg" aria-hidden="true">menu_book</span></div>
             <h3>Nongkrong Academy</h3>
-            <p>Community, skills & self-development</p>
+            <p>Community, skills &amp; self-development</p>
             <div class="card-footer">
               <span>Community</span>
-              <span>Explore ↗</span>
+              <span class="cta-label">Explore <span class="ms ms-sm" aria-hidden="true">north_east</span></span>
             </div>
           </article>
 
           <!-- 06. EXA.ID -->
-          <article class="venture-card spotlight-card reveal"
+          <article class="venture-card spotlight-card ripple-target reveal"
+                   role="button" tabindex="0"
                    data-venture-id="exa.id"
                    data-category="technology"
                    data-title="EXA.ID"
                    data-tag="06 / DIGITAL AGENCY & IT SOLUTION"
                    data-desc="Digital agency, IT solutions, hardware & software services tailored for professionals, students, creators, and business teams.">
             <div class="card-top">
-              <span class="venture-index">06 / HARDWARE & SOFTWARE</span>
-              <span class="card-arrow">↗</span>
+              <span class="venture-index tabular">06 / HARDWARE &amp; SOFTWARE</span>
+              <span class="card-arrow"><span class="ms ms-sm" aria-hidden="true">arrow_outward</span></span>
             </div>
-            <div class="venture-symbol symbol-blue">▣</div>
+            <div class="venture-symbol symbol-blue"><span class="ms ms-lg" aria-hidden="true">devices</span></div>
             <h3>EXA.ID</h3>
-            <p>Digital agency, IT & computing solutions</p>
+            <p>Digital agency, IT &amp; computing solutions</p>
             <div class="card-footer">
               <span>Technology</span>
-              <span>Explore ↗</span>
+              <span class="cta-label">Explore <span class="ms ms-sm" aria-hidden="true">north_east</span></span>
             </div>
           </article>
 
           <!-- 07. Karir -->
-          <article class="venture-card spotlight-card reveal"
+          <article class="venture-card spotlight-card ripple-target reveal"
+                   role="button" tabindex="0"
                    data-venture-id="karir"
                    data-category="career"
                    data-title="Karir"
                    data-tag="07 / CAREER"
                    data-desc="Temukan peluang karir, magang, dan kolaborasi profesional bersama berbagai unit bisnis di dalam ekosistem Han's Corp.">
             <div class="card-top">
-              <span class="venture-index">07 / CAREER</span>
-              <span class="card-arrow">↗</span>
+              <span class="venture-index tabular">07 / CAREER</span>
+              <span class="card-arrow"><span class="ms ms-sm" aria-hidden="true">arrow_outward</span></span>
             </div>
-            <div class="venture-symbol symbol-cyan">▦</div>
+            <div class="venture-symbol symbol-cyan"><span class="ms ms-lg" aria-hidden="true">badge</span></div>
             <h3>Karir</h3>
-            <p>Career opportunities & talent network</p>
+            <p>Career opportunities &amp; talent network</p>
             <div class="card-footer">
               <span>Career</span>
-              <span>Explore ↗</span>
+              <span class="cta-label">Explore <span class="ms ms-sm" aria-hidden="true">north_east</span></span>
             </div>
           </article>
         </div>
@@ -2864,7 +2668,7 @@
          SECTION 03 — HOW WE CREATE VALUE
          ==================================================================== -->
     <section class="section section-shell" id="solutions">
-      <div class="section-kicker">03 — HOW WE CREATE VALUE</div>
+      <div class="section-kicker"><span class="ms ms-sm" aria-hidden="true">auto_awesome</span> 03 — HOW WE CREATE VALUE</div>
       <div class="section-heading-row">
         <div>
           <h2 class="section-title reveal">More than a network.<br><span class="muted">A platform for progress.</span></h2>
@@ -2876,9 +2680,9 @@
         <article class="solution-card solution-feature spotlight-card reveal">
           <div class="solution-visual">
             <svg class="network-svg" viewBox="0 0 340 190" fill="none" aria-hidden="true">
-              <path d="M90 56 Q 170 25 256 70" stroke="rgba(25,215,139,0.45)" stroke-width="1.5" class="net-pulse"/>
-              <path d="M90 56 Q 120 135 178 142" stroke="rgba(39,182,193,0.45)" stroke-width="1.5" class="net-pulse"/>
-              <path d="M256 70 Q 235 130 178 142" stroke="rgba(25,215,139,0.45)" stroke-width="1.5" class="net-pulse"/>
+              <path d="M90 56 Q 170 25 256 70" stroke="rgba(25,215,139,0.5)" stroke-width="1.8" class="net-pulse"/>
+              <path d="M90 56 Q 120 135 178 142" stroke="rgba(39,182,193,0.5)" stroke-width="1.8" class="net-pulse"/>
+              <path d="M256 70 Q 235 130 178 142" stroke="rgba(25,215,139,0.5)" stroke-width="1.8" class="net-pulse"/>
             </svg>
             <span class="node-badge node-a">H</span>
             <span class="node-badge node-b">AI</span>
@@ -2895,7 +2699,7 @@
           <div class="solution-visual">
             <div class="visual-orbit-ring"></div>
             <div class="visual-orbit-ring ring-2"></div>
-            <span class="visual-center-icon">⌘</span>
+            <span class="visual-center-icon"><span class="ms ms-lg" aria-hidden="true">hub</span></span>
           </div>
           <div class="solution-content">
             <span class="solution-label">02 / ENABLE</span>
@@ -2909,14 +2713,14 @@
             <svg class="growth-svg" viewBox="0 0 220 130" fill="none" aria-hidden="true">
               <defs>
                 <linearGradient id="growthGrad" x1="0" y1="130" x2="220" y2="10" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#19d78b" stop-opacity="0.1"/>
+                  <stop stop-color="#19d78b" stop-opacity="0.12"/>
                   <stop offset="1" stop-color="#19d78b"/>
                 </linearGradient>
               </defs>
-              <path d="M18 112 C 70 108, 128 84, 194 24" stroke="url(#growthGrad)" stroke-width="2.5" stroke-linecap="round"/>
-              <circle cx="194" cy="24" r="5" fill="#19d78b"/>
+              <path d="M18 112 C 70 108, 128 84, 194 24" stroke="url(#growthGrad)" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="194" cy="24" r="5.5" fill="#19d78b"/>
             </svg>
-            <span class="visual-center-icon growth-arrow-icon">↗</span>
+            <span class="growth-arrow-badge"><span class="ms" aria-hidden="true">trending_up</span></span>
           </div>
           <div class="solution-content">
             <span class="solution-label">03 / GROW</span>
@@ -2928,43 +2732,58 @@
     </section>
 
     <!-- ====================================================================
-         SECTION 04 — PARTNERSHIP PARALLAX BAND
+         SECTION 04 — PARTNERSHIP EXPRESSIVE BAND
          ==================================================================== -->
-    <section class="partnership-band" id="partnership">
-      <div class="section-shell partnership-inner reveal">
-        <div class="section-kicker">04 — LET'S BUILD TOGETHER</div>
-        <h2>Good things happen<br>when we <span class="gradient-text">connect.</span></h2>
-        <p>Have an idea, a business opportunity, or a collaboration in mind? Let's start a conversation.</p>
-        <a class="button button-primary" href="#contact">Start a conversation <span>↗</span></a>
+    <section class="section-shell partnership-wrap" id="partnership">
+      <div class="partnership-band reveal">
+        <div class="partnership-inner">
+          <div class="section-kicker"><span class="ms ms-sm" aria-hidden="true">handshake</span> 04 — LET'S BUILD TOGETHER</div>
+          <h2>Good things happen<br>when we <span class="gradient-text">connect.</span></h2>
+          <p>Have an idea, a business opportunity, or a collaboration in mind? Let's start a conversation.</p>
+          <a class="button button-primary ripple-target" href="#contact">
+            <span>Start a conversation</span>
+            <span class="ms ms-sm" aria-hidden="true">arrow_outward</span>
+          </a>
+        </div>
+        <div class="band-decoration" data-parallax="0.14" aria-hidden="true">H<span>+</span></div>
       </div>
-      <div class="band-decoration" data-parallax="0.18" aria-hidden="true">H<span>+</span></div>
     </section>
 
     <!-- ====================================================================
          SECTION 05 — CONTACT
          ==================================================================== -->
-    <section class="section section-shell contact-section" id="contact">
+    <section class="section-shell contact-section" id="contact">
       <div class="contact-copy reveal">
-        <div class="section-kicker">05 — CONTACT</div>
+        <div class="section-kicker"><span class="ms ms-sm" aria-hidden="true">mail</span> 05 — CONTACT</div>
         <h2 class="section-title">Let's make<br><span class="muted">something matter.</span></h2>
         <p>Tell us a little about what you're looking to build. Our team can help direct your inquiry to the right place.</p>
-        <div class="contact-detail">
-          <span class="contact-icon">✉</span>
-          <span>
-            <small>WHATSAPP & OFFICIAL WEBSITE</small>
-            <b>0857 2963 7865 · <a class="accent-link" href="https://www.hanscorp.my.id/" target="_blank" rel="noopener noreferrer">hanscorp.my.id ↗</a></b>
-          </span>
+
+        <div class="contact-detail-stack">
+          <a class="contact-detail" href="https://wa.me/6285729637865" target="_blank" rel="noopener noreferrer">
+            <span class="contact-icon"><span class="ms" aria-hidden="true">chat</span></span>
+            <span>
+              <small>WhatsApp Official</small>
+              <b class="tabular">0857 2963 7865</b>
+            </span>
+          </a>
+          <a class="contact-detail" href="https://www.hanscorp.my.id/" target="_blank" rel="noopener noreferrer">
+            <span class="contact-icon"><span class="ms" aria-hidden="true">language</span></span>
+            <span>
+              <small>Official Website</small>
+              <b>www.hanscorp.my.id</b>
+            </span>
+          </a>
         </div>
       </div>
 
       <form class="contact-form reveal" id="contactForm">
         <div class="form-group">
           <label for="name">Your name</label>
-          <input id="name" name="name" placeholder="How should we call you?" required>
+          <input id="name" name="name" placeholder="How should we call you?" required autocomplete="name">
         </div>
         <div class="form-group">
           <label for="email">Email address</label>
-          <input id="email" name="email" type="email" placeholder="you@example.com" required>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required autocomplete="email">
         </div>
         <div class="form-group">
           <label for="interest">I'm interested in</label>
@@ -2980,7 +2799,10 @@
           <label for="message">A little about your idea</label>
           <textarea id="message" name="message" rows="3" placeholder="Tell us what you have in mind..."></textarea>
         </div>
-        <button class="button button-primary submit-button" type="submit">Kirim via WhatsApp <span>↗</span></button>
+        <button class="button button-primary submit-button ripple-target" type="submit">
+          <span class="ms ms-sm" aria-hidden="true">send</span>
+          <span>Kirim via WhatsApp</span>
+        </button>
         <small class="form-note">Pesan akan diarahkan langsung ke WhatsApp resmi Han's Corp. (0857 2963 7865) atau dapat dikirim melalui email.</small>
       </form>
     </section>
@@ -2992,17 +2814,30 @@
   <footer class="site-footer">
     <div class="section-shell footer-top">
       <a class="brand" href="https://www.hanscorp.my.id/">
-        <span class="brand-mark">H<span>+</span></span>
+        <span class="brand-mark" aria-hidden="true">H<span>+</span></span>
         <span class="brand-name">HAN'S <b>CORP.</b><small>BUSINESS ECOSYSTEM</small></span>
       </a>
       <p>One vision. Multiple ventures.<br>Connected future. · <a class="accent-link" href="https://www.hanscorp.my.id/" target="_blank" rel="noopener noreferrer">www.hanscorp.my.id</a></p>
-      <a class="back-top" href="#top">Back to top ↑</a>
+      <a class="back-top ripple-target" href="#top">
+        <span>Back to top</span>
+        <span class="ms ms-sm" aria-hidden="true">arrow_upward</span>
+      </a>
     </div>
     <div class="section-shell footer-bottom">
       <span>© <span id="year"></span> Han's Corp. (<a class="accent-link" href="https://www.hanscorp.my.id/">hanscorp.my.id</a>). All rights reserved.</span>
       <span>Built for what's next.</span>
     </div>
   </footer>
+
+  <!-- Floating Action Buttons -->
+  <div class="fab-group" aria-label="Aksi cepat">
+    <button type="button" class="fab fab-top ripple-target" id="fabTop" aria-label="Kembali ke atas" title="Kembali ke atas">
+      <span class="ms" aria-hidden="true">keyboard_arrow_up</span>
+    </button>
+    <a class="fab fab-wa ripple-target" href="https://wa.me/6285729637865?text=Halo%20Han's%20Corp.%2C%20saya%20ingin%20berdiskusi%20mengenai%20ekosistem%20bisnis." target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp Han's Corp." title="Chat WhatsApp">
+      <span class="ms ms-filled" aria-hidden="true">chat</span>
+    </a>
+  </div>
 
   <!-- ======================================================================
        MODAL 1: GENERIC VENTURE QUICK-VIEW
@@ -3011,16 +2846,20 @@
     <div class="modal-card">
       <div class="modal-header">
         <span class="modal-tag" id="modalTag">03 / EDUCATION</span>
-        <button type="button" class="modal-close" data-close-modal="ventureModal" aria-label="Tutup modal">✕</button>
+        <button type="button" class="modal-close ripple-target" data-close-modal="ventureModal" aria-label="Tutup modal">
+          <span class="ms ms-sm" aria-hidden="true">close</span>
+        </button>
       </div>
       <h3 class="modal-title" id="modalTitle">Venture Title</h3>
       <p class="modal-desc" id="modalDesc">Venture overview description.</p>
       <div class="modal-actions-row">
-        <a class="button button-outline" id="modalExternalLink" href="https://www.hanscorp.my.id/" target="_blank" rel="noopener noreferrer">
-          Kunjungi Situs <span>↗</span>
+        <a class="button button-outline ripple-target" id="modalExternalLink" href="https://www.hanscorp.my.id/" target="_blank" rel="noopener noreferrer">
+          <span>Kunjungi Situs</span>
+          <span class="ms ms-sm" aria-hidden="true">open_in_new</span>
         </a>
-        <button type="button" class="button button-primary" id="modalInquireBtn">
-          Konsultasi WhatsApp <span>↗</span>
+        <button type="button" class="button button-primary ripple-target" id="modalInquireBtn">
+          <span class="ms ms-sm" aria-hidden="true">chat</span>
+          <span>Konsultasi WhatsApp</span>
         </button>
       </div>
     </div>
@@ -3031,12 +2870,16 @@
        ====================================================================== -->
   <div class="modal-overlay" id="prudentialModal" role="dialog" aria-modal="true" aria-labelledby="pruModalTitle">
     <div class="modal-card modal-lg">
-      <div class="modal-header">
-        <span class="pru-header-badge">01 / PRUDENTIAL INDONESIA · KONSULTASI PROTEKSI</span>
-        <button type="button" class="modal-close" data-close-modal="prudentialModal" aria-label="Tutup modal Prudential">✕</button>
+      <div class="modal-sticky-head">
+        <div class="modal-header">
+          <span class="pru-header-badge"><span class="ms ms-sm" aria-hidden="true">health_and_safety</span> 01 / PRUDENTIAL INDONESIA · KONSULTASI PROTEKSI</span>
+          <button type="button" class="modal-close ripple-target" data-close-modal="prudentialModal" aria-label="Tutup modal Prudential">
+            <span class="ms ms-sm" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <h3 class="modal-title modal-title-tight" id="pruModalTitle">Form Konsultasi Prudential</h3>
+        <p class="modal-desc modal-desc-sm">Lengkapi data di bawah ini agar Tenaga Pemasar kami dapat menghubungi Anda sesuai kebutuhan proteksi.</p>
       </div>
-      <h3 class="modal-title modal-title-tight" id="pruModalTitle">Form Konsultasi Prudential</h3>
-      <p class="modal-desc modal-desc-sm">Lengkapi data di bawah ini agar Tenaga Pemasar kami dapat menghubungi Anda sesuai kebutuhan proteksi.</p>
 
       <form id="prudentialForm" novalidate>
         <!-- Row 1: Nama & Email -->
@@ -3044,12 +2887,12 @@
           <div class="pru-field" id="pruFieldNama">
             <label class="pru-label" for="pruNama">Nama <span class="req">*</span></label>
             <input class="pru-input" id="pruNama" name="nama" type="text" placeholder="Masukkan nama" required>
-            <span class="pru-error-msg">ⓘ Nama wajib diisi</span>
+            <span class="pru-error-msg"><span class="ms ms-sm" aria-hidden="true">error</span> Nama wajib diisi</span>
           </div>
           <div class="pru-field" id="pruFieldEmail">
             <label class="pru-label" for="pruEmail">Alamat Email <span class="req">*</span></label>
             <input class="pru-input" id="pruEmail" name="email" type="email" placeholder="Masukkan email" required>
-            <span class="pru-error-msg">ⓘ Alamat email valid wajib diisi</span>
+            <span class="pru-error-msg"><span class="ms ms-sm" aria-hidden="true">error</span> Alamat email valid wajib diisi</span>
           </div>
         </div>
 
@@ -3058,21 +2901,16 @@
           <div class="pru-field" id="pruFieldTelp">
             <label class="pru-label" for="pruTelp">Nomor Telepon (contoh: 0812xxxxxx) <span class="req">*</span></label>
             <input class="pru-input" id="pruTelp" name="telp" type="tel" placeholder="Masukkan nomor telepon" required>
-            <span class="pru-error-msg">ⓘ Nomor telepon wajib diisi</span>
+            <span class="pru-error-msg"><span class="ms ms-sm" aria-hidden="true">error</span> Nomor telepon wajib diisi</span>
           </div>
           <div class="pru-field" id="pruFieldDomisili">
             <label class="pru-label" for="pruDomisili">Domisili <span class="req">*</span></label>
             <div class="pru-search-wrap">
-              <span class="search-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <circle cx="11" cy="11" r="8"/>
-                  <path d="m21 21-4.3-4.3"/>
-                </svg>
-              </span>
+              <span class="search-icon ms ms-sm" aria-hidden="true">search</span>
               <input class="pru-input" id="pruDomisili" name="domisili" type="text" placeholder="Pilih domisili" autocomplete="off" required>
               <div class="pru-city-dropdown" id="pruCityDropdown" role="listbox"></div>
             </div>
-            <span class="pru-error-msg">ⓘ Domisili wajib diisi</span>
+            <span class="pru-error-msg"><span class="ms ms-sm" aria-hidden="true">error</span> Domisili wajib diisi</span>
           </div>
         </div>
 
@@ -3081,24 +2919,24 @@
           <div class="pru-field">
             <label class="pru-label">Jenis Proteksi yang Dibutuhkan?</label>
             <div class="pru-protection-grid" id="pruProtectionGrid">
-              <button type="button" class="pru-prot-card" data-value="Asuransi Kesehatan">
-                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 8v8M8 12h8"/></svg>
+              <button type="button" class="pru-prot-card ripple-target" data-value="Asuransi Kesehatan">
+                <span class="ms" aria-hidden="true">medical_services</span>
                 <span>Asuransi Kesehatan</span>
               </button>
-              <button type="button" class="pru-prot-card" data-value="Asuransi Penyakit Kritis">
-                <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              <button type="button" class="pru-prot-card ripple-target" data-value="Asuransi Penyakit Kritis">
+                <span class="ms" aria-hidden="true">monitor_heart</span>
                 <span>Asuransi Penyakit Kritis</span>
               </button>
-              <button type="button" class="pru-prot-card" data-value="Asuransi Jiwa">
-                <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              <button type="button" class="pru-prot-card ripple-target" data-value="Asuransi Jiwa">
+                <span class="ms" aria-hidden="true">favorite</span>
                 <span>Asuransi Jiwa</span>
               </button>
-              <button type="button" class="pru-prot-card" data-value="Asuransi Dikaitkan Investasi">
-                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m7 15 4-4 3 3 4-5"/></svg>
+              <button type="button" class="pru-prot-card ripple-target" data-value="Asuransi Dikaitkan Investasi">
+                <span class="ms" aria-hidden="true">show_chart</span>
                 <span>Asuransi Dikaitkan Investasi</span>
               </button>
-              <button type="button" class="pru-prot-card" data-value="Belum Yakin, Ingin Konsultasi Dulu">
-                <svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+              <button type="button" class="pru-prot-card ripple-target" data-value="Belum Yakin, Ingin Konsultasi Dulu">
+                <span class="ms" aria-hidden="true">support_agent</span>
                 <span>Belum Yakin, Ingin Konsultasi Dulu</span>
               </button>
             </div>
@@ -3107,10 +2945,10 @@
           <div class="pru-field">
             <label class="pru-label">Waktu Ingin Dihubungi Tenaga Pemasar</label>
             <div class="pru-time-grid" id="pruTimeGrid">
-              <button type="button" class="pru-time-pill" data-value="08.00 - 11.00">08.00 - 11.00</button>
-              <button type="button" class="pru-time-pill" data-value="11.00 - 14.00">11.00 - 14.00</button>
-              <button type="button" class="pru-time-pill" data-value="14.00 - 17.00">14.00 - 17.00</button>
-              <button type="button" class="pru-time-pill" data-value="17.00 - 20.00">17.00 - 20.00</button>
+              <button type="button" class="pru-time-pill ripple-target tabular" data-value="08.00 - 11.00">08.00 - 11.00</button>
+              <button type="button" class="pru-time-pill ripple-target tabular" data-value="11.00 - 14.00">11.00 - 14.00</button>
+              <button type="button" class="pru-time-pill ripple-target tabular" data-value="14.00 - 17.00">14.00 - 17.00</button>
+              <button type="button" class="pru-time-pill ripple-target tabular" data-value="17.00 - 20.00">17.00 - 20.00</button>
             </div>
           </div>
         </div>
@@ -3137,10 +2975,7 @@
               <span>Saya bukan robot</span>
             </div>
             <div class="pru-captcha-brand">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4285F4" stroke-width="2">
-                <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
-                <path d="M21 3v5h-5"/>
-              </svg>
+              <span class="ms" style="color:#4285F4;" aria-hidden="true">sync</span>
               <span>reCAPTCHA</span>
             </div>
           </div>
@@ -3148,9 +2983,13 @@
 
         <!-- Submit, Copy & Official Site Actions -->
         <div class="pru-submit-row">
-          <button type="submit" class="pru-submit-btn" id="pruSubmitBtn">Submit</button>
-          <button type="button" class="button button-outline button-small" id="pruCopyBtn">Salin Ringkasan</button>
-          <a class="button button-outline button-small" href="https://prudential.co.id/" target="_blank" rel="noopener noreferrer">Situs Prudential ↗</a>
+          <button type="submit" class="pru-submit-btn ripple-target" id="pruSubmitBtn">Submit</button>
+          <button type="button" class="button button-outline button-small ripple-target" id="pruCopyBtn">
+            <span class="ms ms-sm" aria-hidden="true">content_copy</span>Salin Ringkasan
+          </button>
+          <a class="button button-outline button-small ripple-target" href="https://prudential.co.id/" target="_blank" rel="noopener noreferrer">
+            <span>Situs Prudential</span><span class="ms ms-sm" aria-hidden="true">open_in_new</span>
+          </a>
         </div>
       </form>
     </div>
@@ -3161,21 +3000,25 @@
        ====================================================================== -->
   <div class="modal-overlay" id="brightonModal" role="dialog" aria-modal="true" aria-labelledby="brModalTitle">
     <div class="modal-card modal-lg">
-      <div class="modal-header">
-        <span class="br-header-badge">02 / BRIGHTON REAL ESTATE · 2 ARAH LAYANAN</span>
-        <button type="button" class="modal-close" data-close-modal="brightonModal" aria-label="Tutup modal Brighton">✕</button>
+      <div class="modal-sticky-head">
+        <div class="modal-header">
+          <span class="br-header-badge"><span class="ms ms-sm" aria-hidden="true">apartment</span> 02 / BRIGHTON REAL ESTATE · 2 ARAH LAYANAN</span>
+          <button type="button" class="modal-close ripple-target" data-close-modal="brightonModal" aria-label="Tutup modal Brighton">
+            <span class="ms ms-sm" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <h3 class="modal-title modal-title-tight" id="brModalTitle">Brighton Property Solutions</h3>
+        <p class="modal-desc modal-desc-sm">Pilih arah layanan yang Anda butuhkan: cari properti di portal resmi Brighton atau titip jual/sewa properti Anda.</p>
       </div>
-      <h3 class="modal-title modal-title-tight" id="brModalTitle">Brighton Property Solutions</h3>
-      <p class="modal-desc modal-desc-sm">Pilih arah layanan yang Anda butuhkan: cari properti di portal resmi Brighton atau titip jual/sewa properti Anda.</p>
 
-      <!-- 2-Direction Selector -->
+      <!-- 2-Direction M3 Segmented Tabs -->
       <div class="br-tabs" role="tablist">
-        <button type="button" class="br-tab-btn active" data-br-tab="portal" role="tab" aria-selected="true">
-          <b>1. Portal Properti Brighton ↗</b>
-          <span>Cari properti dijual/disewa & KPR</span>
+        <button type="button" class="br-tab-btn ripple-target active" data-br-tab="portal" role="tab" aria-selected="true">
+          <b><span class="ms ms-sm" aria-hidden="true">travel_explore</span> 1. Portal Properti Brighton</b>
+          <span>Cari properti dijual/disewa &amp; KPR</span>
         </button>
-        <button type="button" class="br-tab-btn" data-br-tab="listing" role="tab" aria-selected="false">
-          <b>2. Form Titip Jual / Sewa 📝</b>
+        <button type="button" class="br-tab-btn ripple-target" data-br-tab="listing" role="tab" aria-selected="false">
+          <b><span class="ms ms-sm" aria-hidden="true">edit_document</span> 2. Form Titip Jual / Sewa</b>
           <span>Pasarkan properti via Brighton App</span>
         </button>
       </div>
@@ -3188,11 +3031,13 @@
             Jelajahi ribuan listing properti terverifikasi (rumah, ruko, tanah, apartemen, gudang), simulasi KPR, dan konsultasi langsung bersama agen profesional Brighton.
           </p>
           <div class="br-portal-actions">
-            <a class="button br-btn-yellow" href="https://www.brighton.co.id/raihancahtrarizqyprianpratama" target="_blank" rel="noopener noreferrer">
-              Buka Situs Brighton <span>↗</span>
+            <a class="button br-btn-yellow ripple-target" href="https://www.brighton.co.id/raihancahtrarizqyprianpratama" target="_blank" rel="noopener noreferrer">
+              <span>Buka Situs Brighton</span>
+              <span class="ms ms-sm" aria-hidden="true">open_in_new</span>
             </a>
-            <button type="button" class="button button-outline" id="brSwitchToFormBtn">
-              Ingin Titip Jual / Sewa Properti? →
+            <button type="button" class="button button-outline ripple-target" id="brSwitchToFormBtn">
+              <span>Ingin Titip Jual / Sewa Properti?</span>
+              <span class="ms ms-sm" aria-hidden="true">arrow_forward</span>
             </button>
           </div>
         </div>
@@ -3206,9 +3051,9 @@
         </div>
 
         <form id="brightonListingForm">
-          <!-- ✨ DATA PEMILIK -->
+          <!-- DATA PEMILIK -->
           <div class="br-section-box">
-            <h4 class="br-section-title">✨ DATA PEMILIK</h4>
+            <h4 class="br-section-title"><span>✨ DATA PEMILIK</span></h4>
             <div class="br-grid-3">
               <div class="br-field">
                 <label for="brNama">Nama Pemilik *</label>
@@ -3225,15 +3070,15 @@
             </div>
           </div>
 
-          <!-- 🏠 INFORMASI TRANSAKSI -->
+          <!-- INFORMASI TRANSAKSI -->
           <div class="br-section-box">
-            <h4 class="br-section-title">🏠 INFORMASI TRANSAKSI</h4>
+            <h4 class="br-section-title"><span>🏠 INFORMASI TRANSAKSI</span></h4>
             <div class="br-field">
               <label>Tipe Transaksi</label>
               <div class="br-pill-group">
                 <label class="br-pill-option"><input type="radio" name="brTipe" value="Jual" checked><span>Jual</span></label>
                 <label class="br-pill-option"><input type="radio" name="brTipe" value="Sewa"><span>Sewa</span></label>
-                <label class="br-pill-option"><input type="radio" name="brTipe" value="Jual & Sewa"><span>Jual & Sewa</span></label>
+                <label class="br-pill-option"><input type="radio" name="brTipe" value="Jual & Sewa"><span>Jual &amp; Sewa</span></label>
               </div>
             </div>
             <div class="br-grid-3">
@@ -3252,9 +3097,9 @@
             </div>
           </div>
 
-          <!-- 📑 LEGALITAS PROPERTI -->
+          <!-- LEGALITAS PROPERTI -->
           <div class="br-section-box">
-            <h4 class="br-section-title">📑 LEGALITAS PROPERTI</h4>
+            <h4 class="br-section-title"><span>📑 LEGALITAS PROPERTI</span></h4>
             <div class="br-field">
               <label>Status Dokumen</label>
               <div class="br-pill-group">
@@ -3285,9 +3130,9 @@
             </div>
           </div>
 
-          <!-- 📍 DETAIL PROPERTI -->
+          <!-- DETAIL PROPERTI -->
           <div class="br-section-box">
-            <h4 class="br-section-title">📍 DETAIL PROPERTI</h4>
+            <h4 class="br-section-title"><span>📍 DETAIL PROPERTI</span></h4>
             <div class="br-field">
               <label for="brAlamat">Alamat Lengkap</label>
               <textarea id="brAlamat" rows="2" placeholder="Jalan, nomor, perumahan/cluster, kecamatan, kota..."></textarea>
@@ -3361,26 +3206,29 @@
             </div>
           </div>
 
-          <!-- 📌 LOKASI & FASILITAS TERDEKAT -->
+          <!-- LOKASI & FASILITAS TERDEKAT -->
           <div class="br-section-box">
-            <h4 class="br-section-title">📌 LOKASI & FASILITAS TERDEKAT</h4>
+            <h4 class="br-section-title"><span>📌 LOKASI &amp; FASILITAS TERDEKAT</span></h4>
             <div class="br-chip-row" id="brFacilityChips">
-              <button type="button" class="br-chip-btn" data-chip="Sekolah/Kampus">+ Sekolah/Kampus</button>
-              <button type="button" class="br-chip-btn" data-chip="Rumah Sakit">+ Rumah Sakit</button>
-              <button type="button" class="br-chip-btn" data-chip="Pusat Perbelanjaan">+ Pusat Perbelanjaan</button>
-              <button type="button" class="br-chip-btn" data-chip="Jalan Utama">+ Jalan Utama</button>
-              <button type="button" class="br-chip-btn" data-chip="Perkantoran">+ Perkantoran</button>
-              <button type="button" class="br-chip-btn" data-chip="Tempat ibadah">+ Tempat ibadah</button>
-              <button type="button" class="br-chip-btn" data-chip="Fasilitas umum lainnya">+ Fasilitas umum lainnya</button>
+              <button type="button" class="br-chip-btn ripple-target" data-chip="Sekolah/Kampus">+ Sekolah/Kampus</button>
+              <button type="button" class="br-chip-btn ripple-target" data-chip="Rumah Sakit">+ Rumah Sakit</button>
+              <button type="button" class="br-chip-btn ripple-target" data-chip="Pusat Perbelanjaan">+ Pusat Perbelanjaan</button>
+              <button type="button" class="br-chip-btn ripple-target" data-chip="Jalan Utama">+ Jalan Utama</button>
+              <button type="button" class="br-chip-btn ripple-target" data-chip="Perkantoran">+ Perkantoran</button>
+              <button type="button" class="br-chip-btn ripple-target" data-chip="Tempat ibadah">+ Tempat ibadah</button>
+              <button type="button" class="br-chip-btn ripple-target" data-chip="Fasilitas umum lainnya">+ Fasilitas umum lainnya</button>
             </div>
             <div class="br-field">
               <textarea id="brFasilitas" rows="3" placeholder="Sebutkan lokasi/fasilitas terdekat seperti Sekolah/Kampus, Rumah Sakit, Pusat Perbelanjaan, Jalan Utama, Perkantoran, Tempat ibadah, dll."></textarea>
             </div>
           </div>
 
-          <!-- 📸 FOTO PROPERTI -->
+          <!-- FOTO PROPERTI -->
           <div class="br-section-box">
-            <h4 class="br-section-title">📸 FOTO PROPERTI (MINIMAL 8 FOTO TERBAIK)</h4>
+            <h4 class="br-section-title">
+              <span>📸 FOTO PROPERTI (MINIMAL 8 FOTO TERBAIK)</span>
+              <span class="br-photo-counter tabular" id="brPhotoCounter">0 / 8 dipilih</span>
+            </h4>
             <div class="br-photo-checklist" id="brPhotoChecklist">
               <label class="br-check-item"><input type="checkbox" value="Tampak depan"> 1. Tampak depan</label>
               <label class="br-check-item"><input type="checkbox" value="Ruang tamu"> 2. Ruang tamu</label>
@@ -3401,9 +3249,9 @@
             </p>
           </div>
 
-          <!-- 🏷️ PEMASANGAN BANNER -->
+          <!-- PEMASANGAN BANNER -->
           <div class="br-section-box">
-            <h4 class="br-section-title">🏷️ PEMASANGAN BANNER</h4>
+            <h4 class="br-section-title"><span>🏷️ PEMASANGAN BANNER</span></h4>
             <p class="br-banner-desc">
               Apakah Kakak berkenan apabila kami memasangkan banner Brighton di properti untuk membantu meningkatkan visibilitas pemasaran?
             </p>
@@ -3413,9 +3261,9 @@
             </div>
           </div>
 
-          <!-- 📝 CATATAN TAMBAHAN -->
+          <!-- CATATAN TAMBAHAN -->
           <div class="br-section-box">
-            <h4 class="br-section-title">📝 CATATAN TAMBAHAN</h4>
+            <h4 class="br-section-title"><span>📝 CATATAN TAMBAHAN</span></h4>
             <div class="br-field">
               <textarea id="brCatatan" rows="3" placeholder="Informasi khusus mengenai properti, kondisi pembayaran, ketentuan sewa, akses lokasi, atau hal lainnya..."></textarea>
             </div>
@@ -3423,16 +3271,25 @@
 
           <!-- Bottom Actions -->
           <div class="modal-actions-row">
-            <button type="submit" class="button br-btn-yellow">Kirim Data via WhatsApp <span>↗</span></button>
-            <button type="button" class="button button-outline" id="brCopyBtn">Salin Format Teks</button>
+            <button type="submit" class="button br-btn-yellow ripple-target">
+              <span class="ms ms-sm" aria-hidden="true">send</span>
+              <span>Kirim Data via WhatsApp</span>
+            </button>
+            <button type="button" class="button button-outline ripple-target" id="brCopyBtn">
+              <span class="ms ms-sm" aria-hidden="true">content_copy</span>
+              <span>Salin Format Teks</span>
+            </button>
           </div>
         </form>
       </div>
     </div>
   </div>
 
-  <!-- FLOATING GLASS TOAST -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <!-- M3 SNACKBAR / TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="ms ms-sm" id="toastIcon" aria-hidden="true">check_circle</span>
+    <span id="toastText"></span>
+  </div>
 
   <!-- ======================================================================
        MODULAR APPLICATION SCRIPT
@@ -3494,17 +3351,20 @@
 
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const toastEl = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      const toastIcon = document.getElementById('toastIcon');
       let toastTimer = null;
 
       /* ======================================================================
-         2. SHARED UTILITIES
+         2. SHARED UTILITIES & M3 RIPPLE
          ====================================================================== */
-      function showToast(message) {
-        if (!toastEl) return;
-        toastEl.textContent = message;
+      function showToast(message, icon = 'check_circle') {
+        if (!toastEl || !toastText) return;
+        toastText.textContent = message;
+        if (toastIcon) toastIcon.textContent = icon;
         toastEl.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = window.setTimeout(() => toastEl.classList.remove('show'), 3600);
+        toastTimer = window.setTimeout(() => toastEl.classList.remove('show'), 3400);
       }
 
       function openWhatsApp(message) {
@@ -3513,6 +3373,16 @@
       }
 
       function copyTextToClipboard(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast(successMsg || 'Teks berhasil disalin ke clipboard!'))
+            .catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
         const textarea = document.createElement('textarea');
         textarea.value = text;
         textarea.style.position = 'fixed';
@@ -3523,7 +3393,7 @@
           document.execCommand('copy');
           showToast(successMsg || 'Teks berhasil disalin ke clipboard!');
         } catch (_) {
-          showToast('Gagal menyalin teks.');
+          showToast('Gagal menyalin teks.', 'error');
         } finally {
           document.body.removeChild(textarea);
         }
@@ -3534,71 +3404,107 @@
         return el ? el.value : '-';
       }
 
-      /* ======================================================================
-         3. THEME SYSTEM (DARK / LIGHT)
-         ====================================================================== */
-      function initTheme() {
-        const root = document.documentElement;
-        const themeToggle = document.getElementById('themeToggle');
-        if (!themeToggle) return;
-
-        function applyTheme(theme) {
-          root.dataset.theme = theme;
-          themeToggle.textContent = theme === 'dark' ? '☼' : '☾';
-          themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Aktifkan tema terang' : 'Aktifkan tema gelap');
-          const metaTheme = document.querySelector('meta[name="theme-color"]');
-          if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#050a0e' : '#f4f8f6');
-          try { localStorage.setItem('hans-theme', theme); } catch (_) {}
-        }
-
-        let savedTheme = 'dark';
-        try { savedTheme = localStorage.getItem('hans-theme') || 'dark'; } catch (_) {}
-        applyTheme(savedTheme);
-
-        themeToggle.addEventListener('click', () => {
-          applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+      function initRipple() {
+        if (prefersReducedMotion) return;
+        document.addEventListener('pointerdown', e => {
+          const target = e.target.closest('.ripple-target');
+          if (!target) return;
+          const rect = target.getBoundingClientRect();
+          const size = Math.max(rect.width, rect.height);
+          const wave = document.createElement('span');
+          wave.className = 'ripple-wave';
+          wave.style.width = wave.style.height = `${size}px`;
+          wave.style.left = `${e.clientX - rect.left - size / 2}px`;
+          wave.style.top = `${e.clientY - rect.top - size / 2}px`;
+          target.appendChild(wave);
+          wave.addEventListener('animationend', () => wave.remove(), { once: true });
         });
       }
 
       /* ======================================================================
-         4. NAVIGATION DRAWER & ACTIVE SECTION SPY
+         3. THEME SYSTEM (M3 DARK / LIGHT)
+         ====================================================================== */
+      function initTheme() {
+        const root = document.documentElement;
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const metaTheme = document.getElementById('themeColorMeta');
+        if (!themeToggle) return;
+
+        function applyTheme(theme) {
+          root.dataset.theme = theme;
+          if (themeIcon) themeIcon.textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
+          themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Aktifkan tema terang' : 'Aktifkan tema gelap');
+          if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#060d0b' : '#f4faf7');
+          try { localStorage.setItem('hans-theme', theme); } catch (_) {}
+        }
+
+        let savedTheme = 'dark';
+        try {
+          const stored = localStorage.getItem('hans-theme');
+          if (stored === 'light' || stored === 'dark') savedTheme = stored;
+        } catch (_) {}
+        applyTheme(savedTheme);
+
+        themeToggle.addEventListener('click', () => {
+          const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          applyTheme(next);
+          showToast(next === 'dark' ? 'Mode gelap diaktifkan' : 'Mode terang diaktifkan', next === 'dark' ? 'dark_mode' : 'light_mode');
+        });
+      }
+
+      /* ======================================================================
+         4. M3 NAVIGATION DRAWER & ACTIVE SECTION SPY
          ====================================================================== */
       function initNavigation() {
         const menuToggle = document.getElementById('menuToggle');
-        const navLinks = document.getElementById('navLinks');
-        if (!menuToggle || !navLinks) return;
+        const drawerClose = document.getElementById('drawerClose');
+        const navDrawer = document.getElementById('navDrawer');
+        const drawerScrim = document.getElementById('drawerScrim');
 
-        menuToggle.addEventListener('click', () => {
-          const isOpen = navLinks.classList.toggle('open');
-          menuToggle.setAttribute('aria-expanded', String(isOpen));
-          menuToggle.setAttribute('aria-label', isOpen ? 'Tutup navigasi' : 'Buka navigasi');
+        function setDrawer(open) {
+          if (!navDrawer || !drawerScrim) return;
+          navDrawer.classList.toggle('open', open);
+          drawerScrim.classList.toggle('open', open);
+          document.body.classList.toggle('lock-scroll', open);
+          navDrawer.setAttribute('aria-hidden', String(!open));
+          drawerScrim.setAttribute('aria-hidden', String(!open));
+          if (menuToggle) menuToggle.setAttribute('aria-expanded', String(open));
+        }
+
+        if (menuToggle) menuToggle.addEventListener('click', () => setDrawer(true));
+        if (drawerClose) drawerClose.addEventListener('click', () => setDrawer(false));
+        if (drawerScrim) drawerScrim.addEventListener('click', () => setDrawer(false));
+
+        document.querySelectorAll('#drawerLinks a, .drawer-footer a').forEach(link => {
+          link.addEventListener('click', () => setDrawer(false));
         });
 
-        const navAnchors = navLinks.querySelectorAll('a');
-        navAnchors.forEach(link => {
-          link.addEventListener('click', () => {
-            navLinks.classList.remove('open');
-            menuToggle.setAttribute('aria-expanded', 'false');
-          });
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape' && navDrawer && navDrawer.classList.contains('open')) {
+            setDrawer(false);
+          }
         });
 
+        const spyLinks = Array.from(document.querySelectorAll('[data-spy]'));
         const spyObserver = new IntersectionObserver(entries => {
           entries.forEach(entry => {
             if (!entry.isIntersecting) return;
             const id = entry.target.getAttribute('id');
-            navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
+            spyLinks.forEach(a => a.classList.toggle('active', a.getAttribute('data-spy') === id));
           });
-        }, { rootMargin: '-40% 0px -50% 0px' });
+        }, { rootMargin: '-38% 0px -52% 0px' });
 
         document.querySelectorAll('section[id]').forEach(sec => spyObserver.observe(sec));
       }
 
       /* ======================================================================
-         5. SCROLL PROGRESS, HEADER SHRINK & MULTI-LAYER PARALLAX
+         5. SCROLL PROGRESS, HEADER SHRINK, FAB & PARALLAX
          ====================================================================== */
       function initScrollAndParallax() {
         const header = document.getElementById('top');
         const progressBar = document.getElementById('scrollProgressBar');
+        const fabTop = document.getElementById('fabTop');
         const parallaxItems = document.querySelectorAll('[data-parallax]');
         let ticking = false;
 
@@ -3608,6 +3514,7 @@
 
           if (progressBar) progressBar.style.width = `${Math.min((scrollY / maxScroll) * 100, 100)}%`;
           if (header) header.classList.toggle('scrolled', scrollY > 36);
+          if (fabTop) fabTop.classList.toggle('visible', scrollY > 460);
 
           if (!prefersReducedMotion) {
             parallaxItems.forEach(el => {
@@ -3627,6 +3534,12 @@
             requestAnimationFrame(update);
           }
         }, { passive: true });
+
+        if (fabTop) {
+          fabTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+          });
+        }
 
         update();
       }
@@ -3663,7 +3576,7 @@
       }
 
       /* ======================================================================
-         7. ECOSYSTEM FILTER & MODAL ROUTING
+         7. ECOSYSTEM FILTER CHIPS & MODAL ROUTING
          ====================================================================== */
       function initEcosystemAndModals() {
         const ventureCards = document.querySelectorAll('.venture-card');
@@ -3671,8 +3584,12 @@
 
         filterButtons.forEach(button => {
           button.addEventListener('click', () => {
-            filterButtons.forEach(item => item.classList.remove('active'));
+            filterButtons.forEach(item => {
+              item.classList.remove('active');
+              item.setAttribute('aria-selected', 'false');
+            });
             button.classList.add('active');
+            button.setAttribute('aria-selected', 'true');
             const filter = button.dataset.filter;
 
             ventureCards.forEach(card => {
@@ -3680,6 +3597,7 @@
               const shouldHide = filter !== 'all' && !categories.includes(filter);
               card.classList.toggle('hidden', shouldHide);
               if (!shouldHide) {
+                card.classList.add('visible');
                 card.classList.remove('pop-in');
                 void card.offsetWidth;
                 card.classList.add('pop-in');
@@ -3703,12 +3621,12 @@
         function openModal(modalEl) {
           allModals.forEach(m => m.classList.remove('open'));
           modalEl.classList.add('open');
-          document.body.style.overflow = 'hidden';
+          document.body.classList.add('lock-scroll');
         }
 
         function closeAllModals() {
           allModals.forEach(m => m.classList.remove('open'));
-          document.body.style.overflow = '';
+          document.body.classList.remove('lock-scroll');
         }
 
         document.querySelectorAll('[data-close-modal]').forEach(btn => {
@@ -3725,26 +3643,34 @@
           if (e.key === 'Escape') closeAllModals();
         });
 
+        function handleCardActivate(card) {
+          const ventureId = card.dataset.ventureId;
+          const config = ECOSYSTEM_CONFIG.ventures[ventureId];
+
+          if (ventureId === 'prudential') return openModal(prudentialModal);
+          if (ventureId === 'brighton') return openModal(brightonModal);
+
+          activeVentureName = card.dataset.title || '';
+          modalTag.textContent = card.dataset.tag || '';
+          modalTitle.textContent = activeVentureName;
+          modalDesc.textContent = card.dataset.desc || '';
+          modalExternalLink.href = (config && config.url) ? config.url : ECOSYSTEM_CONFIG.baseUrl;
+          openModal(ventureModal);
+        }
+
         ventureCards.forEach(card => {
-          card.addEventListener('click', () => {
-            const ventureId = card.dataset.ventureId;
-            const config = ECOSYSTEM_CONFIG.ventures[ventureId];
-
-            if (ventureId === 'prudential') return openModal(prudentialModal);
-            if (ventureId === 'brighton') return openModal(brightonModal);
-
-            activeVentureName = card.dataset.title || '';
-            modalTag.textContent = card.dataset.tag || '';
-            modalTitle.textContent = activeVentureName;
-            modalDesc.textContent = card.dataset.desc || '';
-            modalExternalLink.href = (config && config.url) ? config.url : ECOSYSTEM_CONFIG.baseUrl;
-            openModal(ventureModal);
+          card.addEventListener('click', () => handleCardActivate(card));
+          card.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              handleCardActivate(card);
+            }
           });
         });
 
         modalInquireBtn.addEventListener('click', () => {
           closeAllModals();
-          showToast(`Membuka WhatsApp untuk ${activeVentureName}…`);
+          showToast(`Membuka WhatsApp untuk ${activeVentureName}…`, 'chat');
           openWhatsApp(`Halo tim Han's Corp., saya tertarik untuk berkonsultasi mengenai *${activeVentureName}* (via ${ECOSYSTEM_CONFIG.baseUrl}).`);
         });
       }
@@ -3795,12 +3721,29 @@
         }
 
         function renderCityOptions(query) {
-          const q = (query || '').trim().toLowerCase();
+          const raw = (query || '').trim();
+          const q = raw.toLowerCase();
           const filtered = INDONESIAN_CITIES.filter(c => c.toLowerCase().includes(q));
-          cityDropdown.innerHTML = filtered.length
-            ? filtered.map(c => `<div class="pru-city-option" role="option">${c}</div>`).join('')
-            : `<div class="pru-city-option pru-city-option-custom">Gunakan "${query}"</div>`;
-          cityDropdown.classList.add('open');
+          cityDropdown.textContent = '';
+
+          if (filtered.length) {
+            filtered.forEach(city => {
+              const opt = document.createElement('div');
+              opt.className = 'pru-city-option';
+              opt.setAttribute('role', 'option');
+              opt.dataset.city = city;
+              opt.textContent = city;
+              cityDropdown.appendChild(opt);
+            });
+          } else if (raw) {
+            const opt = document.createElement('div');
+            opt.className = 'pru-city-option pru-city-option-custom';
+            opt.setAttribute('role', 'option');
+            opt.dataset.city = raw;
+            opt.textContent = `Gunakan "${raw}"`;
+            cityDropdown.appendChild(opt);
+          }
+          cityDropdown.classList.toggle('open', cityDropdown.children.length > 0);
         }
 
         domisili.addEventListener('focus', () => renderCityOptions(domisili.value));
@@ -3813,7 +3756,7 @@
         cityDropdown.addEventListener('click', e => {
           const opt = e.target.closest('.pru-city-option');
           if (!opt) return;
-          domisili.value = opt.textContent.replace(/^Gunakan "|"/g, '');
+          domisili.value = opt.dataset.city || opt.textContent;
           cityDropdown.classList.remove('open');
           validateField(domisili, 'pruFieldDomisili');
           updateReadyState();
@@ -3916,14 +3859,14 @@
             validateField(domisili, 'pruFieldDomisili')
           ].every(Boolean);
 
-          if (!validAll) return showToast('Mohon lengkapi semua kolom wajib (*) terlebih dahulu.');
-          if (!consent.checked) return showToast('Mohon centang persetujuan Pemberitahuan Privasi.');
+          if (!validAll) return showToast('Mohon lengkapi semua kolom wajib (*) terlebih dahulu.', 'error');
+          if (!consent.checked) return showToast('Mohon centang persetujuan Pemberitahuan Privasi.', 'error');
           if (!captchaVerified) {
             captchaBox.classList.add('error');
-            return showToast('Mohon centang verifikasi "Saya bukan robot".');
+            return showToast('Mohon centang verifikasi "Saya bukan robot".', 'error');
           }
 
-          showToast('Membuka WhatsApp untuk konsultasi Prudential…');
+          showToast('Membuka WhatsApp untuk konsultasi Prudential…', 'chat');
           openWhatsApp(buildSummary());
         });
       }
@@ -3939,6 +3882,7 @@
         const dokumenLainnyaWrap = document.getElementById('brDokumenLainnyaWrap');
         const fasilitasInput = document.getElementById('brFasilitas');
         const photoInput = document.getElementById('brPhotoInput');
+        const photoCounter = document.getElementById('brPhotoCounter');
         const thumbGrid = document.getElementById('brThumbGrid');
         const listingForm = document.getElementById('brightonListingForm');
         const copyBtn = document.getElementById('brCopyBtn');
@@ -3972,8 +3916,17 @@
           });
         });
 
+        function updatePhotoCounter() {
+          if (!photoCounter) return;
+          const checkedCount = document.querySelectorAll('#brPhotoChecklist input:checked').length;
+          photoCounter.textContent = `${checkedCount} / 8 dipilih`;
+        }
+        document.querySelectorAll('#brPhotoChecklist input').forEach(cb => {
+          cb.addEventListener('change', updatePhotoCounter);
+        });
+
         photoInput.addEventListener('change', () => {
-          thumbGrid.innerHTML = '';
+          thumbGrid.textContent = '';
           const files = Array.from(photoInput.files || []).slice(0, 12);
           files.forEach(file => {
             const reader = new FileReader();
@@ -3985,7 +3938,7 @@
             };
             reader.readAsDataURL(file);
           });
-          if (files.length) showToast(`${files.length} foto siap dilampirkan di WhatsApp.`);
+          if (files.length) showToast(`${files.length} foto siap dilampirkan di WhatsApp.`, 'photo_library');
         });
 
         function val(id) {
@@ -4062,9 +4015,9 @@
         listingForm.addEventListener('submit', e => {
           e.preventDefault();
           if (val('brNama') === '-' || val('brWa') === '-') {
-            return showToast('Mohon lengkapi Nama Pemilik dan Nomor WhatsApp terlebih dahulu.');
+            return showToast('Mohon lengkapi Nama Pemilik dan Nomor WhatsApp terlebih dahulu.', 'error');
           }
-          showToast('Membuka WhatsApp untuk mengirim data properti Brighton…');
+          showToast('Membuka WhatsApp untuk mengirim data properti Brighton…', 'chat');
           openWhatsApp(buildMessage());
         });
       }
@@ -4114,7 +4067,7 @@
          ====================================================================== */
       function initContactForm() {
         const yearEl = document.getElementById('year');
-        if (yearEl) yearEl.textContent = new Date().getFullYear();
+        if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
         const contactForm = document.getElementById('contactForm');
         if (!contactForm) return;
@@ -4133,7 +4086,7 @@
             `${form.get('message') || '-'}`
           ].join('\n');
 
-          showToast("Membuka WhatsApp resmi Han's Corp.…");
+          showToast("Membuka WhatsApp resmi Han's Corp.…", 'chat');
           openWhatsApp(text);
         });
       }
@@ -4141,6 +4094,7 @@
       /* ======================================================================
          BOOTSTRAP APPLICATION
          ====================================================================== */
+      initRipple();
       initTheme();
       initNavigation();
       initScrollAndParallax();
