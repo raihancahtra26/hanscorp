@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#060a14" id="themeColorMeta">
   <meta name="description" content="Han's Corp. — One vision. Multiple ventures. Connected future.">
   <link rel="canonical" href="https://www.hanscorp.my.id/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='12%25' y1='92%25' x2='88%25' y2='8%25'%3E%3Cstop offset='0%25' stop-color='%231730D1'/%3E%3Cstop offset='52%25' stop-color='%231A7BE4'/%3E%3Cstop offset='100%25' stop-color='%231CE2CF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='96' height='96' rx='28' fill='url(%23g)'/%3E%3Cpath d='M32 28C32 24.7 34.7 22 38 22C41.3 22 44 24.7 44 28V48.5L54.8 43.2C59.4 40.9 64.8 44.3 64.8 49.4V72C64.8 75.3 62.1 78 58.8 78C55.5 78 52.8 75.3 52.8 72V57.2L44 61.6V72C44 75.3 41.3 78 38 78C34.7 78 32 75.3 32 72V28Z' fill='%23fff'/%3E%3Cpath d='M55.2 27.2C55.2 23.6 59.3 21.6 62.1 23.9L79.2 38.4C81.9 40.7 80.7 45.1 77.2 45.6L59.4 36.1C56.8 34.7 55.2 32 55.2 29.1V27.2Z' fill='%23fff'/%3E%3Cpath d='M68.6 50.6C68.6 47.9 71.5 46.2 73.9 47.6L81.4 52C83.7 53.4 83.7 56.8 81.4 58.2L73.9 62.6C71.5 64 68.6 62.3 68.6 59.6V50.6Z' fill='%2329EFE0'/%3E%3C/svg%3E">
   <meta property="og:title" content="Han's Corp. — Connected Business Ecosystem">
   <meta property="og:description" content="One vision. Multiple ventures. Connected future. Connected business ecosystem by Han's Corp.">
   <meta property="og:url" content="https://www.hanscorp.my.id/">
@@ -20,11 +21,9 @@
   <style>
     /* ==========================================================================
        1. GOOGLE MATERIAL DESIGN 3 — HANS CORP BRAND IDENTITY TOKENS
-          Palette extracted from Hans Corp Logo:
-          Deep Cobalt (#1836D6) -> Azure Blue (#1B7CE5) -> Aqua Cyan (#1CE0CE)
+          Cobalt (#1836D6) -> Azure (#1B7CE5) -> Aqua (#1CE0CE)
        ========================================================================== */
     :root {
-      /* Typography */
       --font-display: 'Unbounded', ui-sans-serif, system-ui, sans-serif;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
@@ -36,7 +35,7 @@
       --md-shape-xl: 28px;
       --md-shape-full: 9999px;
 
-      /* M3 Expressive Motion */
+      /* M3 Motion */
       --md-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
       --md-ease-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
       --md-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
@@ -44,12 +43,12 @@
       --md-dur-medium: 360ms;
       --md-dur-long: 700ms;
 
-      /* Hans Corp Core Brand Gradients */
+      /* Hans Corp Core Brand Colors (WCAG-safe button gradient) */
       --brand-cobalt: #1836d6;
       --brand-azure: #1b7ce5;
       --brand-aqua: #1ce0ce;
-      --brand-gradient: linear-gradient(45deg, #1836d6 0%, #1b7ce5 52%, #1ce0ce 100%);
-      --brand-gradient-hover: linear-gradient(45deg, #2144ea 0%, #248cf5 52%, #33ede0 100%);
+      --brand-btn-gradient: linear-gradient(135deg, #1836d6 0%, #1565d8 58%, #0a97ad 100%);
+      --brand-btn-gradient-hover: linear-gradient(135deg, #2144ea 0%, #1d76ee 58%, #0eaac2 100%);
 
       /* Partner Brand Accents */
       --pru-red: #ed1b2e;
@@ -59,7 +58,7 @@
       --brighton-ink: #111827;
     }
 
-    /* Dark Theme (Default — M3 Midnight Navy, Azure & Aqua Tonal Palette) */
+    /* Dark Theme (Default — M3 Midnight Navy, Azure & Aqua) */
     :root,
     [data-theme="dark"] {
       --md-primary: #38b6ff;
@@ -79,8 +78,8 @@
       --md-surface-container: #111c33;
       --md-surface-high: #172542;
       --md-surface-highest: #1f3054;
-      --md-surface-glass: rgba(12, 20, 38, 0.78);
-      --md-header-glass: rgba(8, 13, 26, 0.82);
+      --md-surface-glass: rgba(12, 20, 38, 0.80);
+      --md-header-glass: rgba(8, 13, 26, 0.84);
 
       --md-on-surface: #eef4ff;
       --md-on-surface-variant: #93a6c8;
@@ -89,8 +88,12 @@
 
       --md-inverse-surface: #e6eefc;
       --md-inverse-on-surface: #0b1528;
+      --md-toast-icon: #175cd3;
+      --md-toast-error: #c62828;
       --md-scrim: rgba(3, 7, 18, 0.74);
       --md-state-hover: rgba(138, 188, 255, 0.08);
+      --md-error: #ff8a80;
+      --md-error-soft: rgba(255, 138, 128, 0.14);
 
       --accent-soft: rgba(56, 182, 255, 0.13);
       --accent-glow: rgba(27, 124, 229, 0.34);
@@ -101,9 +104,11 @@
       --md-elev-2: 0 10px 28px rgba(0, 4, 16, 0.38), 0 2px 6px rgba(0, 4, 16, 0.24);
       --md-elev-3: 0 24px 64px rgba(0, 4, 16, 0.54), 0 6px 16px rgba(0, 4, 16, 0.30);
       --md-elev-primary: 0 10px 28px rgba(27, 124, 229, 0.36);
+
+      --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2338b6ff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
     }
 
-    /* Light Theme (Crisp Cool-Ice White & Royal Cobalt M3 Tonal Palette) */
+    /* Light Theme (Crisp Cool-Ice White & Royal Cobalt) */
     [data-theme="light"] {
       --md-primary: #175cd3;
       --md-primary-hover: #1348aa;
@@ -122,8 +127,8 @@
       --md-surface-container: #e4ecf8;
       --md-surface-high: #d9e5f6;
       --md-surface-highest: #cddcf2;
-      --md-surface-glass: rgba(255, 255, 255, 0.86);
-      --md-header-glass: rgba(244, 247, 252, 0.86);
+      --md-surface-glass: rgba(255, 255, 255, 0.88);
+      --md-header-glass: rgba(244, 247, 252, 0.88);
 
       --md-on-surface: #0d182e;
       --md-on-surface-variant: #485b7b;
@@ -132,8 +137,12 @@
 
       --md-inverse-surface: #131f38;
       --md-inverse-on-surface: #eef4ff;
+      --md-toast-icon: #38b6ff;
+      --md-toast-error: #ff8a80;
       --md-scrim: rgba(8, 16, 36, 0.48);
       --md-state-hover: rgba(23, 92, 211, 0.06);
+      --md-error: #c62828;
+      --md-error-soft: rgba(198, 40, 40, 0.10);
 
       --accent-soft: rgba(23, 92, 211, 0.10);
       --accent-glow: rgba(23, 92, 211, 0.24);
@@ -144,6 +153,8 @@
       --md-elev-2: 0 8px 24px rgba(12, 28, 64, 0.09), 0 2px 6px rgba(12, 28, 64, 0.05);
       --md-elev-3: 0 22px 56px rgba(12, 28, 64, 0.14), 0 4px 14px rgba(12, 28, 64, 0.06);
       --md-elev-primary: 0 10px 26px rgba(23, 92, 211, 0.26);
+
+      --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23175cd3' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
     }
 
     /* ==========================================================================
@@ -184,7 +195,6 @@
 
     .tabular { font-variant-numeric: tabular-nums; }
     .is-hidden { display: none !important; }
-    .svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
 
     .section-shell {
       width: min(1180px, calc(100% - 48px));
@@ -221,21 +231,21 @@
     .ms-sm { font-size: 17px; }
     .ms-lg { font-size: 24px; }
 
-    /* M3 Ripple Interaction */
+    /* M3 Ripple Interaction (Isolated so it never disrupts flex/grid layout) */
     .ripple-target {
       position: relative;
       overflow: hidden;
       isolation: isolate;
     }
     .ripple-wave {
-      position: absolute;
+      position: absolute !important;
       border-radius: 50%;
       transform: scale(0);
       background: currentColor;
       opacity: 0.16;
       pointer-events: none;
       animation: md-ripple 560ms var(--md-ease-decelerate) forwards;
-      z-index: 0;
+      z-index: 0 !important;
     }
     @keyframes md-ripple {
       to { transform: scale(4); opacity: 0; }
@@ -272,12 +282,12 @@
     }
     .bg-grid {
       position: absolute;
-      inset: -120px 0;
+      inset: 0;
       background-image: radial-gradient(var(--grid-dot) 1.25px, transparent 1.25px);
       background-size: 32px 32px;
-      mask-image: radial-gradient(ellipse 82% 72% at 50% 26%, #000 38%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 82% 72% at 50% 26%, #000 38%, transparent 100%);
-      will-change: transform;
+      background-position: 0 0;
+      mask-image: radial-gradient(ellipse 84% 74% at 50% 26%, #000 38%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 84% 74% at 50% 26%, #000 38%, transparent 100%);
     }
     .ambient-orb {
       position: absolute;
@@ -288,7 +298,7 @@
     }
     [data-theme="light"] .ambient-orb { opacity: 0.18; }
     .orb-1 {
-      width: 580px; height: 580px; top: -180px; left: -180px;
+      width: 560px; height: 560px; top: -180px; left: -180px;
       background: radial-gradient(circle, var(--brand-cobalt), transparent 70%);
     }
     .orb-2 {
@@ -478,6 +488,7 @@
       flex-direction: column;
       gap: 4px;
       flex: 1;
+      overflow-y: auto;
     }
     .drawer-links a {
       display: flex;
@@ -501,7 +512,7 @@
     }
 
     /* ==========================================================================
-       5. M3 BUTTONS & TEXT LINKS (HANS CORP BLUE-TO-AQUA SIGNATURE)
+       5. M3 BUTTONS & TEXT LINKS
        ========================================================================== */
     .button {
       display: inline-flex;
@@ -526,13 +537,13 @@
     .button:active { transform: scale(0.975); }
 
     .button-primary {
-      background: var(--brand-gradient);
+      background: var(--brand-btn-gradient);
       color: #ffffff;
-      box-shadow: var(--md-elev-primary), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      box-shadow: var(--md-elev-primary), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
     .button-primary:hover {
-      background: var(--brand-gradient-hover);
-      box-shadow: 0 14px 34px rgba(27, 124, 229, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+      background: var(--brand-btn-gradient-hover);
+      box-shadow: 0 14px 34px rgba(27, 124, 229, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.34);
     }
 
     .button-tonal {
@@ -589,9 +600,9 @@
       display: grid;
       grid-template-columns: 1.06fr 0.94fr;
       align-items: center;
-      gap: 44px;
+      gap: 36px 44px;
       position: relative;
-      padding: 66px 0 92px;
+      padding: 58px 0 42px;
     }
 
     .eyebrow,
@@ -640,10 +651,10 @@
     .hero h1 {
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: clamp(35px, 4.6vw, 60px);
+      font-size: clamp(34px, 4.5vw, 58px);
       line-height: 1.1;
       letter-spacing: -0.04em;
-      margin: 24px 0 22px;
+      margin: 22px 0 20px;
     }
 
     .gradient-text {
@@ -676,14 +687,14 @@
       align-items: center;
       gap: 16px;
       flex-wrap: wrap;
-      margin-top: 32px;
+      margin-top: 30px;
     }
 
     .hero-proof {
       display: inline-flex;
       align-items: center;
       gap: 14px;
-      margin-top: 44px;
+      margin-top: 38px;
       padding: 10px 16px 10px 12px;
       border-radius: var(--md-shape-full);
       background: var(--md-surface-low);
@@ -716,7 +727,7 @@
 
     /* 3D Spatial Hero Visual */
     .hero-art {
-      height: 490px;
+      height: 460px;
       position: relative;
       display: grid;
       place-items: center;
@@ -725,6 +736,7 @@
     .hero-stage {
       position: relative;
       width: 100%;
+      max-width: 480px;
       height: 100%;
       display: grid;
       place-items: center;
@@ -740,17 +752,17 @@
     }
     [data-theme="light"] .orbit { border-color: rgba(23, 92, 211, 0.20); }
 
-    .orbit-a { width: 440px; height: 270px; transform: rotate(-24deg); animation: orbit-spin-a 26s linear infinite; }
-    .orbit-b { width: 360px; height: 430px; border-color: rgba(28, 224, 206, 0.24); transform: rotate(38deg); animation: orbit-spin-b 34s linear infinite reverse; }
-    .orbit-c { width: 300px; height: 300px; border-style: dashed; border-color: rgba(56, 182, 255, 0.34); animation: orbit-spin-c 42s linear infinite; }
+    .orbit-a { width: 420px; height: 260px; transform: rotate(-24deg); animation: orbit-spin-a 26s linear infinite; }
+    .orbit-b { width: 350px; height: 410px; border-color: rgba(28, 224, 206, 0.24); transform: rotate(38deg); animation: orbit-spin-b 34s linear infinite reverse; }
+    .orbit-c { width: 290px; height: 290px; border-style: dashed; border-color: rgba(56, 182, 255, 0.34); animation: orbit-spin-c 42s linear infinite; }
 
     @keyframes orbit-spin-a { 0%, 100% { transform: rotate(-24deg) scale(1); } 50% { transform: rotate(-18deg) scale(1.03); } }
     @keyframes orbit-spin-b { 0%, 100% { transform: rotate(38deg) scale(1); } 50% { transform: rotate(45deg) scale(0.97); } }
     @keyframes orbit-spin-c { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
     .core-card {
-      width: 232px;
-      height: 254px;
+      width: 224px;
+      height: 244px;
       position: relative;
       z-index: 3;
       border-radius: var(--md-shape-xl);
@@ -758,7 +770,7 @@
       background: linear-gradient(155deg, rgba(16, 36, 76, 0.90), rgba(8, 14, 30, 0.95));
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
-      box-shadow: 0 0 90px rgba(27, 124, 229, 0.24), var(--md-elev-3), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      box-shadow: 0 0 85px rgba(27, 124, 229, 0.24), var(--md-elev-3), inset 0 1px 0 rgba(255, 255, 255, 0.16);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -773,15 +785,15 @@
     }
 
     .core-logo-svg {
-      width: 72px;
-      height: 72px;
+      width: 70px;
+      height: 70px;
       display: block;
       margin-bottom: 4px;
       filter: drop-shadow(0 12px 24px rgba(24, 54, 214, 0.42));
     }
     .core-card strong { font-family: var(--font-display); font-size: 12.5px; letter-spacing: 1px; }
     .core-card small { font-size: 8.5px; font-weight: 700; letter-spacing: 2px; color: var(--md-on-surface-variant); }
-    .core-line { height: 1px; width: 70%; background: linear-gradient(90deg, transparent, var(--md-primary), var(--md-secondary), transparent); margin: 8px 0; }
+    .core-line { height: 1px; width: 70%; background: linear-gradient(90deg, transparent, var(--md-primary), var(--md-secondary), transparent); margin: 7px 0; }
     .core-status {
       display: inline-flex;
       align-items: center;
@@ -810,7 +822,7 @@
       gap: 6px;
       font-size: 9px;
       font-weight: 800;
-      letter-spacing: 1.8px;
+      letter-spacing: 1.6px;
       color: var(--md-on-surface-variant);
       background: var(--md-surface-glass);
       backdrop-filter: blur(14px);
@@ -821,17 +833,17 @@
       transform: translateZ(18px);
     }
     .orbit-label .ms { font-size: 14px; color: var(--md-secondary); }
-    .label-top { top: 30px; left: 41%; }
-    .label-right { right: -8px; top: 48%; }
-    .label-bottom { bottom: 30px; left: 34%; }
+    .label-top { top: 20px; left: 50%; transform: translateX(-50%) translateZ(18px); }
+    .label-right { right: 0; top: 50%; transform: translateY(-50%) translateZ(18px); }
+    .label-bottom { bottom: 18px; left: 50%; transform: translateX(-50%) translateZ(18px); }
 
     .float-chip {
       position: absolute;
       z-index: 4;
       display: flex;
       align-items: center;
-      gap: 11px;
-      padding: 11px 15px 11px 12px;
+      gap: 10px;
+      padding: 10px 14px 10px 11px;
       border-radius: var(--md-shape-md);
       border: 1px solid var(--md-outline-variant);
       background: var(--md-surface-glass);
@@ -852,18 +864,17 @@
       background: var(--md-primary-container);
       color: var(--md-on-primary-container);
     }
-    .chip-one { top: 72px; left: -6px; }
-    .chip-two { right: -12px; top: 146px; }
-    .chip-three { bottom: 68px; left: 10px; }
+    .chip-one { top: 68px; left: 0; }
+    .chip-two { right: 0; top: 138px; }
+    .chip-three { bottom: 64px; left: 12px; }
 
+    /* Non-overlapping grid-flow hero footer bar */
     .hero-bottom {
-      position: absolute;
-      bottom: 22px;
-      left: 0;
-      right: 0;
+      grid-column: 1 / -1;
       display: flex;
       align-items: center;
       gap: 14px;
+      padding-top: 12px;
       color: var(--md-on-surface-variant);
       font-size: 9.5px;
       font-weight: 700;
@@ -879,7 +890,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 12px;
-      margin-bottom: 124px;
+      margin-bottom: 120px;
     }
     .metric-item {
       background: var(--md-surface-low);
@@ -910,7 +921,7 @@
     /* ==========================================================================
        8. SHARED SECTIONS & M3 SPOTLIGHT CARDS
        ========================================================================== */
-    .section { padding-bottom: 128px; }
+    .section { padding-bottom: 124px; }
     .section-kicker { margin-bottom: 18px; }
     .section-title {
       font-family: var(--font-display);
@@ -956,7 +967,7 @@
       transform: translateY(-4px);
       box-shadow: var(--md-elev-2);
     }
-    .spotlight-card > * { position: relative; z-index: 1; }
+    .spotlight-card > :not(.ripple-wave) { position: relative; z-index: 1; }
 
     /* ==========================================================================
        9. SECTION 01 — ABOUT & PRINCIPLES
@@ -1030,7 +1041,7 @@
       padding: 104px 0 112px;
       background: var(--md-surface-low);
       border-block: 1px solid var(--md-outline-variant);
-      margin-bottom: 128px;
+      margin-bottom: 124px;
     }
     .ecosystem-section .spotlight-card {
       background: var(--md-surface-lowest);
@@ -1070,7 +1081,6 @@
       line-height: 1.45;
     }
 
-    /* M3 Filter Chips */
     .filter-row {
       display: flex;
       gap: 8px;
@@ -1331,7 +1341,7 @@
     }
 
     /* ==========================================================================
-       12. SECTION 04 — PARTNERSHIP EXPRESSIVE BAND (COBALT TO AQUA)
+       12. SECTION 04 — PARTNERSHIP EXPRESSIVE BAND
        ========================================================================== */
     .partnership-wrap { padding-bottom: 120px; }
     .partnership-band {
@@ -1378,10 +1388,11 @@
     .band-decoration {
       position: absolute;
       right: 4%;
-      top: -38px;
+      top: 50%;
+      margin-top: -0.52em;
       font-family: var(--font-display);
       font-weight: 800;
-      font-size: clamp(160px, 22vw, 290px);
+      font-size: clamp(160px, 22vw, 280px);
       line-height: 1;
       letter-spacing: -0.08em;
       color: rgba(56, 182, 255, 0.09);
@@ -1478,17 +1489,38 @@
       border: 1px solid var(--md-outline);
       border-radius: var(--md-shape-sm);
       padding: 13px 15px;
-      background: var(--md-surface-lowest);
+      background-color: var(--md-surface-lowest);
       color: var(--md-on-surface);
       outline: none;
       font-size: 14px;
       transition: border-color var(--md-dur-short), box-shadow var(--md-dur-short);
+    }
+    .contact-form select,
+    .br-field select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: var(--select-chevron);
+      background-repeat: no-repeat;
+      background-position: right 13px center;
+      background-size: 16px;
+      padding-right: 38px;
+      cursor: pointer;
+    }
+    .contact-form select option,
+    .br-field select option {
+      background-color: var(--md-surface-container);
+      color: var(--md-on-surface);
     }
     .contact-form input:focus,
     .contact-form select:focus,
     .contact-form textarea:focus {
       border-color: var(--md-primary);
       box-shadow: 0 0 0 3px var(--md-primary-container);
+    }
+    .contact-form input.is-invalid,
+    .br-field input.is-invalid {
+      border-color: var(--md-error) !important;
+      box-shadow: 0 0 0 3px var(--md-error-soft) !important;
     }
     .contact-form textarea { resize: vertical; min-height: 98px; }
     .submit-button { margin-top: 4px; width: 100%; }
@@ -1580,7 +1612,7 @@
     }
     .fab-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
     .fab-wa {
-      background: var(--brand-gradient);
+      background: var(--brand-btn-gradient);
       color: #ffffff;
       box-shadow: var(--md-elev-primary);
     }
@@ -1599,11 +1631,14 @@
       place-items: center;
       padding: 18px;
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transition: opacity var(--md-dur-short) var(--md-ease-standard);
+      transition: opacity var(--md-dur-short) var(--md-ease-standard),
+                  visibility var(--md-dur-short) var(--md-ease-standard);
     }
     .modal-overlay.open {
       opacity: 1;
+      visibility: visible;
       pointer-events: auto;
     }
 
@@ -1621,6 +1656,7 @@
       width: min(780px, 100%);
       max-height: 90vh;
       overflow-y: auto;
+      overscroll-behavior: contain;
       padding: 0 28px 28px;
     }
     .modal-card.modal-lg::-webkit-scrollbar { width: 6px; }
@@ -1633,7 +1669,7 @@
     .modal-sticky-head {
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 40;
       background: var(--md-surface-low);
       padding: 22px 0 14px;
       margin-bottom: 16px;
@@ -1700,7 +1736,7 @@
     }
     .modal-actions-row .button { flex: 1 1 180px; }
 
-    /* --- Prudential Form Styles (M3 Outlined) --- */
+    /* --- Prudential Form Styles --- */
     .pru-header-badge {
       display: inline-flex;
       align-items: center;
@@ -1964,7 +2000,7 @@
       padding: 10px 32px;
       border-radius: var(--md-shape-full);
       border: none;
-      background: #dc7873;
+      background: #c96864;
       color: #ffffff;
       font-weight: 700;
       font-size: 13.5px;
@@ -1977,7 +2013,7 @@
     }
     .pru-submit-btn:hover { transform: translateY(-2px); }
 
-    /* --- Brighton Dual-Direction Modal (M3 Segmented Tabs) --- */
+    /* --- Brighton Dual-Direction Modal --- */
     .br-header-badge {
       display: inline-flex;
       align-items: center;
@@ -2081,6 +2117,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
     .br-photo-counter {
       font-family: var(--font-sans);
@@ -2106,7 +2143,7 @@
       padding: 10px 13px;
       border-radius: 10px;
       border: 1px solid var(--md-outline);
-      background: var(--md-surface-low);
+      background-color: var(--md-surface-low);
       color: var(--md-on-surface);
       font-size: 13px;
       outline: none;
@@ -2201,8 +2238,8 @@
       max-width: calc(100vw - 32px);
       transition: transform var(--md-dur-medium) var(--md-ease-emphasized), opacity var(--md-dur-short);
     }
-    .toast .ms { color: var(--md-primary); }
-    [data-theme="dark"] .toast .ms { color: #175cd3; }
+    .toast .ms { color: var(--md-toast-icon); }
+    .toast.is-error .ms { color: var(--md-toast-error); }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
     /* ==========================================================================
@@ -2227,16 +2264,17 @@
       .hero {
         grid-template-columns: 1fr;
         min-height: auto;
-        padding: 46px 0 76px;
+        padding: 40px 0 56px;
+        gap: 28px;
       }
-      .hero-art { height: 410px; margin-top: 12px; }
+      .hero-art { height: 400px; }
       .about-grid,
       .contact-section { grid-template-columns: 1fr; gap: 36px; }
       .principles { grid-template-columns: 1fr; }
       .venture-grid { grid-template-columns: repeat(2, 1fr); }
       .solution-grid { grid-template-columns: 1fr 1fr; }
       .solution-feature { grid-column: span 2; }
-      .metrics { grid-template-columns: repeat(2, 1fr); margin-bottom: 92px; }
+      .metrics { grid-template-columns: repeat(2, 1fr); margin-bottom: 88px; }
       .partnership-band { padding: 64px 36px; }
     }
 
@@ -2246,14 +2284,15 @@
       .nav-wrap { height: 62px; padding: 0 14px; }
       .site-header.scrolled .nav-wrap { height: 58px; }
 
-      .hero-art { height: 348px; transform: scale(0.84); }
-      .orbit-a { width: 350px; height: 220px; }
-      .orbit-b { width: 290px; height: 340px; }
-      .orbit-c { width: 230px; height: 230px; }
-      .core-card { width: 198px; height: 218px; }
-      .chip-one { left: -12px; top: 38px; }
-      .chip-two { right: -14px; top: 120px; }
-      .chip-three { left: -8px; bottom: 38px; }
+      .hero-art { height: 340px; overflow: hidden; }
+      .hero-stage { transform: scale(0.80); transform-origin: center center; }
+      .orbit-a { width: 340px; height: 215px; }
+      .orbit-b { width: 280px; height: 330px; }
+      .orbit-c { width: 226px; height: 226px; }
+      .core-card { width: 196px; height: 216px; }
+      .chip-one { left: 4px; top: 36px; }
+      .chip-two { right: 4px; top: 120px; }
+      .chip-three { left: 4px; bottom: 36px; }
 
       .section-heading-row { flex-direction: column; align-items: flex-start; }
 
@@ -2269,11 +2308,11 @@
       .br-thumb-grid { grid-template-columns: repeat(3, 1fr); }
       .modal-card.modal-lg { padding: 0 18px 22px; }
 
-      .section { padding-bottom: 86px; }
-      .ecosystem-section { padding: 76px 0; margin-bottom: 86px; }
-      .partnership-wrap { padding-bottom: 86px; }
+      .section { padding-bottom: 84px; }
+      .ecosystem-section { padding: 74px 0; margin-bottom: 84px; }
+      .partnership-wrap { padding-bottom: 84px; }
       .partnership-band { padding: 54px 24px; }
-      .contact-section { padding-bottom: 86px; }
+      .contact-section { padding-bottom: 84px; }
       .contact-form { padding: 24px 20px; }
       .fab-group { right: 14px; bottom: 16px; }
       .footer-top, .footer-bottom { flex-direction: column; align-items: flex-start; gap: 14px; }
@@ -2291,32 +2330,6 @@
   </style>
 </head>
 <body>
-  <!-- Reusable Hans Corp Brand Logo Symbol (Cobalt -> Azure -> Aqua) -->
-  <svg class="svg-defs" aria-hidden="true">
-    <defs>
-      <linearGradient id="hcBgGrad" x1="12%" y1="92%" x2="88%" y2="8%">
-        <stop offset="0%" stop-color="#1730D1"/>
-        <stop offset="52%" stop-color="#1A7BE4"/>
-        <stop offset="100%" stop-color="#1CE2CF"/>
-      </linearGradient>
-      <linearGradient id="hcMarkGrad" x1="22%" y1="25%" x2="82%" y2="85%">
-        <stop offset="0%" stop-color="#FFFFFF"/>
-        <stop offset="62%" stop-color="#F2FFFE"/>
-        <stop offset="100%" stop-color="#3EF3E2"/>
-      </linearGradient>
-      <linearGradient id="hcWingGrad" x1="10%" y1="15%" x2="90%" y2="88%">
-        <stop offset="0%" stop-color="#FFFFFF"/>
-        <stop offset="100%" stop-color="#2CEBD9"/>
-      </linearGradient>
-      <symbol id="hans-logo-mark" viewBox="0 0 100 100">
-        <rect x="2" y="2" width="96" height="96" rx="28" fill="url(#hcBgGrad)"/>
-        <path d="M32 28C32 24.7 34.7 22 38 22C41.3 22 44 24.7 44 28V48.5L54.8 43.2C59.4 40.9 64.8 44.3 64.8 49.4V72C64.8 75.3 62.1 78 58.8 78C55.5 78 52.8 75.3 52.8 72V57.2L44 61.6V72C44 75.3 41.3 78 38 78C34.7 78 32 75.3 32 72V28Z" fill="url(#hcMarkGrad)"/>
-        <path d="M55.2 27.2C55.2 23.6 59.3 21.6 62.1 23.9L79.2 38.4C81.9 40.7 80.7 45.1 77.2 45.6L59.4 36.1C56.8 34.7 55.2 32 55.2 29.1V27.2Z" fill="url(#hcWingGrad)"/>
-        <path d="M68.6 50.6C68.6 47.9 71.5 46.2 73.9 47.6L81.4 52C83.7 53.4 83.7 56.8 81.4 58.2L73.9 62.6C71.5 64 68.6 62.3 68.6 59.6V50.6Z" fill="#29EFE0"/>
-      </symbol>
-    </defs>
-  </svg>
-
   <!-- Top Reading Progress Indicator -->
   <div class="scroll-progress" aria-hidden="true">
     <div class="scroll-progress-bar" id="scrollProgressBar"></div>
@@ -2324,17 +2337,34 @@
 
   <!-- Multi-Layer Parallax Ambient Backdrop -->
   <div class="backdrop-layer" aria-hidden="true">
-    <div class="bg-grid" data-parallax="0.06"></div>
-    <div class="ambient-orb orb-1" data-parallax="0.14"></div>
-    <div class="ambient-orb orb-2" data-parallax="-0.12"></div>
-    <div class="ambient-orb orb-3" data-parallax="0.09"></div>
+    <div class="bg-grid" id="bgGrid"></div>
+    <div class="ambient-orb orb-1" data-orb-speed="0.06"></div>
+    <div class="ambient-orb orb-2" data-orb-speed="-0.05"></div>
+    <div class="ambient-orb orb-3" data-orb-speed="0.04"></div>
   </div>
 
   <!-- M3 Floating Top App Bar -->
   <header class="site-header" id="top">
     <div class="nav-wrap">
-      <a class="brand" href="#top" aria-label="Han's Corp beranda">
-        <svg class="brand-logo-svg" aria-hidden="true"><use href="#hans-logo-mark"/></svg>
+      <a class="brand" href="#home" aria-label="Han's Corp beranda">
+        <svg class="brand-logo-svg" viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <linearGradient id="hcBg1" x1="12%" y1="92%" x2="88%" y2="8%">
+              <stop offset="0%" stop-color="#1730D1"/>
+              <stop offset="52%" stop-color="#1A7BE4"/>
+              <stop offset="100%" stop-color="#1CE2CF"/>
+            </linearGradient>
+            <linearGradient id="hcMark1" x1="22%" y1="25%" x2="82%" y2="85%">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="62%" stop-color="#F2FFFE"/>
+              <stop offset="100%" stop-color="#3EF3E2"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="96" height="96" rx="28" fill="url(#hcBg1)"/>
+          <path d="M32 28C32 24.7 34.7 22 38 22C41.3 22 44 24.7 44 28V48.5L54.8 43.2C59.4 40.9 64.8 44.3 64.8 49.4V72C64.8 75.3 62.1 78 58.8 78C55.5 78 52.8 75.3 52.8 72V57.2L44 61.6V72C44 75.3 41.3 78 38 78C34.7 78 32 75.3 32 72V28Z" fill="url(#hcMark1)"/>
+          <path d="M55.2 27.2C55.2 23.6 59.3 21.6 62.1 23.9L79.2 38.4C81.9 40.7 80.7 45.1 77.2 45.6L59.4 36.1C56.8 34.7 55.2 32 55.2 29.1V27.2Z" fill="url(#hcMark1)"/>
+          <path d="M68.6 50.6C68.6 47.9 71.5 46.2 73.9 47.6L81.4 52C83.7 53.4 83.7 56.8 81.4 58.2L73.9 62.6C71.5 64 68.6 62.3 68.6 59.6V50.6Z" fill="#29EFE0"/>
+        </svg>
         <span class="brand-name">HAN'S <b>CORP.</b><small>BUSINESS ECOSYSTEM</small></span>
       </a>
 
@@ -2365,7 +2395,24 @@
   <aside class="nav-drawer" id="navDrawer" aria-label="Menu navigasi mobile" aria-hidden="true">
     <div class="drawer-header">
       <div class="brand">
-        <svg class="brand-logo-svg" style="width:36px;height:36px;" aria-hidden="true"><use href="#hans-logo-mark"/></svg>
+        <svg class="brand-logo-svg" style="width:36px;height:36px;" viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <linearGradient id="hcBg2" x1="12%" y1="92%" x2="88%" y2="8%">
+              <stop offset="0%" stop-color="#1730D1"/>
+              <stop offset="52%" stop-color="#1A7BE4"/>
+              <stop offset="100%" stop-color="#1CE2CF"/>
+            </linearGradient>
+            <linearGradient id="hcMark2" x1="22%" y1="25%" x2="82%" y2="85%">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="62%" stop-color="#F2FFFE"/>
+              <stop offset="100%" stop-color="#3EF3E2"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="96" height="96" rx="28" fill="url(#hcBg2)"/>
+          <path d="M32 28C32 24.7 34.7 22 38 22C41.3 22 44 24.7 44 28V48.5L54.8 43.2C59.4 40.9 64.8 44.3 64.8 49.4V72C64.8 75.3 62.1 78 58.8 78C55.5 78 52.8 75.3 52.8 72V57.2L44 61.6V72C44 75.3 41.3 78 38 78C34.7 78 32 75.3 32 72V28Z" fill="url(#hcMark2)"/>
+          <path d="M55.2 27.2C55.2 23.6 59.3 21.6 62.1 23.9L79.2 38.4C81.9 40.7 80.7 45.1 77.2 45.6L59.4 36.1C56.8 34.7 55.2 32 55.2 29.1V27.2Z" fill="url(#hcMark2)"/>
+          <path d="M68.6 50.6C68.6 47.9 71.5 46.2 73.9 47.6L81.4 52C83.7 53.4 83.7 56.8 81.4 58.2L73.9 62.6C71.5 64 68.6 62.3 68.6 59.6V50.6Z" fill="#29EFE0"/>
+        </svg>
         <span class="brand-name">HAN'S <b>CORP.</b></span>
       </div>
       <button type="button" class="icon-btn ripple-target" id="drawerClose" aria-label="Tutup navigasi">
@@ -2391,7 +2438,7 @@
     <!-- ====================================================================
          HERO SECTION
          ==================================================================== -->
-    <section class="hero section-shell">
+    <section class="hero section-shell" id="home">
       <div class="hero-copy reveal visible">
         <div class="eyebrow"><span class="pulse" aria-hidden="true"></span> INDEPENDENT BUSINESS ECOSYSTEM</div>
         <h1>One vision.<br><span class="gradient-text">Multiple ventures.</span><br>Connected future.</h1>
@@ -2424,22 +2471,39 @@
           <div class="orbit-label label-bottom">OPPORTUNITY <span class="ms" aria-hidden="true">trending_up</span></div>
 
           <div class="core-card">
-            <svg class="core-logo-svg" aria-hidden="true"><use href="#hans-logo-mark"/></svg>
+            <svg class="core-logo-svg" viewBox="0 0 100 100" aria-hidden="true">
+              <defs>
+                <linearGradient id="hcBg3" x1="12%" y1="92%" x2="88%" y2="8%">
+                  <stop offset="0%" stop-color="#1730D1"/>
+                  <stop offset="52%" stop-color="#1A7BE4"/>
+                  <stop offset="100%" stop-color="#1CE2CF"/>
+                </linearGradient>
+                <linearGradient id="hcMark3" x1="22%" y1="25%" x2="82%" y2="85%">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="62%" stop-color="#F2FFFE"/>
+                  <stop offset="100%" stop-color="#3EF3E2"/>
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="96" height="96" rx="28" fill="url(#hcBg3)"/>
+              <path d="M32 28C32 24.7 34.7 22 38 22C41.3 22 44 24.7 44 28V48.5L54.8 43.2C59.4 40.9 64.8 44.3 64.8 49.4V72C64.8 75.3 62.1 78 58.8 78C55.5 78 52.8 75.3 52.8 72V57.2L44 61.6V72C44 75.3 41.3 78 38 78C34.7 78 32 75.3 32 72V28Z" fill="url(#hcMark3)"/>
+              <path d="M55.2 27.2C55.2 23.6 59.3 21.6 62.1 23.9L79.2 38.4C81.9 40.7 80.7 45.1 77.2 45.6L59.4 36.1C56.8 34.7 55.2 32 55.2 29.1V27.2Z" fill="url(#hcMark3)"/>
+              <path d="M68.6 50.6C68.6 47.9 71.5 46.2 73.9 47.6L81.4 52C83.7 53.4 83.7 56.8 81.4 58.2L73.9 62.6C71.5 64 68.6 62.3 68.6 59.6V50.6Z" fill="#29EFE0"/>
+            </svg>
             <strong>HAN'S CORP.</strong>
             <small>CONNECTED BY PURPOSE</small>
             <div class="core-line"></div>
             <span class="core-status"><i></i> ECOSYSTEM ACTIVE</span>
           </div>
 
-          <div class="float-chip chip-one" data-parallax="-0.08">
+          <div class="float-chip chip-one" data-hero-parallax="-0.06">
             <span class="chip-icon"><span class="ms ms-sm" aria-hidden="true">business_center</span></span>
             <span><b>Business</b><small>Ideas into action</small></span>
           </div>
-          <div class="float-chip chip-two" data-parallax="0.11">
+          <div class="float-chip chip-two" data-hero-parallax="0.08">
             <span class="chip-icon"><span class="ms ms-sm" aria-hidden="true">memory</span></span>
             <span><b>Technology</b><small>Smarter possibilities</small></span>
           </div>
-          <div class="float-chip chip-three" data-parallax="-0.06">
+          <div class="float-chip chip-three" data-hero-parallax="-0.05">
             <span class="chip-icon"><span class="ms ms-sm" aria-hidden="true">rocket_launch</span></span>
             <span><b>Growth</b><small>Built together</small></span>
           </div>
@@ -2773,7 +2837,7 @@
          SECTION 04 — PARTNERSHIP EXPRESSIVE BAND
          ==================================================================== -->
     <section class="section-shell partnership-wrap" id="partnership">
-      <div class="partnership-band reveal">
+      <div class="partnership-band reveal" id="partnershipBand">
         <div class="partnership-inner">
           <div class="section-kicker"><span class="ms ms-sm" aria-hidden="true">handshake</span> 04 — LET'S BUILD TOGETHER</div>
           <h2>Good things happen<br>when we <span class="gradient-text">connect.</span></h2>
@@ -2783,7 +2847,7 @@
             <span class="ms ms-sm" aria-hidden="true">arrow_outward</span>
           </a>
         </div>
-        <div class="band-decoration" data-parallax="0.14" aria-hidden="true">H<span>▸</span></div>
+        <div class="band-decoration" id="bandDecoration" aria-hidden="true">H<span>▸</span></div>
       </div>
     </section>
 
@@ -2814,13 +2878,13 @@
         </div>
       </div>
 
-      <form class="contact-form reveal" id="contactForm">
+      <form class="contact-form reveal" id="contactForm" novalidate>
         <div class="form-group">
-          <label for="name">Your name</label>
+          <label for="name">Your name *</label>
           <input id="name" name="name" placeholder="How should we call you?" required autocomplete="name">
         </div>
         <div class="form-group">
-          <label for="email">Email address</label>
+          <label for="email">Email address *</label>
           <input id="email" name="email" type="email" placeholder="you@example.com" required autocomplete="email">
         </div>
         <div class="form-group">
@@ -2852,11 +2916,28 @@
   <footer class="site-footer">
     <div class="section-shell footer-top">
       <a class="brand" href="https://www.hanscorp.my.id/">
-        <svg class="brand-logo-svg" aria-hidden="true"><use href="#hans-logo-mark"/></svg>
+        <svg class="brand-logo-svg" viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <linearGradient id="hcBg4" x1="12%" y1="92%" x2="88%" y2="8%">
+              <stop offset="0%" stop-color="#1730D1"/>
+              <stop offset="52%" stop-color="#1A7BE4"/>
+              <stop offset="100%" stop-color="#1CE2CF"/>
+            </linearGradient>
+            <linearGradient id="hcMark4" x1="22%" y1="25%" x2="82%" y2="85%">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="62%" stop-color="#F2FFFE"/>
+              <stop offset="100%" stop-color="#3EF3E2"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="96" height="96" rx="28" fill="url(#hcBg4)"/>
+          <path d="M32 28C32 24.7 34.7 22 38 22C41.3 22 44 24.7 44 28V48.5L54.8 43.2C59.4 40.9 64.8 44.3 64.8 49.4V72C64.8 75.3 62.1 78 58.8 78C55.5 78 52.8 75.3 52.8 72V57.2L44 61.6V72C44 75.3 41.3 78 38 78C34.7 78 32 75.3 32 72V28Z" fill="url(#hcMark4)"/>
+          <path d="M55.2 27.2C55.2 23.6 59.3 21.6 62.1 23.9L79.2 38.4C81.9 40.7 80.7 45.1 77.2 45.6L59.4 36.1C56.8 34.7 55.2 32 55.2 29.1V27.2Z" fill="url(#hcMark4)"/>
+          <path d="M68.6 50.6C68.6 47.9 71.5 46.2 73.9 47.6L81.4 52C83.7 53.4 83.7 56.8 81.4 58.2L73.9 62.6C71.5 64 68.6 62.3 68.6 59.6V50.6Z" fill="#29EFE0"/>
+        </svg>
         <span class="brand-name">HAN'S <b>CORP.</b><small>BUSINESS ECOSYSTEM</small></span>
       </a>
       <p>One vision. Multiple ventures.<br>Connected future. · <a class="accent-link" href="https://www.hanscorp.my.id/" target="_blank" rel="noopener noreferrer">www.hanscorp.my.id</a></p>
-      <a class="back-top ripple-target" href="#top">
+      <a class="back-top ripple-target" href="#home">
         <span>Back to top</span>
         <span class="ms ms-sm" aria-hidden="true">arrow_upward</span>
       </a>
@@ -2880,7 +2961,7 @@
   <!-- ======================================================================
        MODAL 1: GENERIC VENTURE QUICK-VIEW
        ====================================================================== -->
-  <div class="modal-overlay" id="ventureModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-overlay" id="ventureModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
     <div class="modal-card">
       <div class="modal-header">
         <span class="modal-tag" id="modalTag">03 / EDUCATION</span>
@@ -2906,7 +2987,7 @@
   <!-- ======================================================================
        MODAL 2: PRUDENTIAL CONSULTATION FORM
        ====================================================================== -->
-  <div class="modal-overlay" id="prudentialModal" role="dialog" aria-modal="true" aria-labelledby="pruModalTitle">
+  <div class="modal-overlay" id="prudentialModal" role="dialog" aria-modal="true" aria-labelledby="pruModalTitle" aria-hidden="true">
     <div class="modal-card modal-lg">
       <div class="modal-sticky-head">
         <div class="modal-header">
@@ -2920,26 +3001,24 @@
       </div>
 
       <form id="prudentialForm" novalidate>
-        <!-- Row 1: Nama & Email -->
         <div class="pru-grid-2">
           <div class="pru-field" id="pruFieldNama">
             <label class="pru-label" for="pruNama">Nama <span class="req">*</span></label>
-            <input class="pru-input" id="pruNama" name="nama" type="text" placeholder="Masukkan nama" required>
+            <input class="pru-input" id="pruNama" name="nama" type="text" placeholder="Masukkan nama" required autocomplete="name">
             <span class="pru-error-msg"><span class="ms ms-sm" aria-hidden="true">error</span> Nama wajib diisi</span>
           </div>
           <div class="pru-field" id="pruFieldEmail">
             <label class="pru-label" for="pruEmail">Alamat Email <span class="req">*</span></label>
-            <input class="pru-input" id="pruEmail" name="email" type="email" placeholder="Masukkan email" required>
+            <input class="pru-input" id="pruEmail" name="email" type="email" placeholder="Masukkan email" required autocomplete="email">
             <span class="pru-error-msg"><span class="ms ms-sm" aria-hidden="true">error</span> Alamat email valid wajib diisi</span>
           </div>
         </div>
 
-        <!-- Row 2: Nomor Telepon & Domisili -->
         <div class="pru-grid-2">
           <div class="pru-field" id="pruFieldTelp">
             <label class="pru-label" for="pruTelp">Nomor Telepon (contoh: 0812xxxxxx) <span class="req">*</span></label>
-            <input class="pru-input" id="pruTelp" name="telp" type="tel" placeholder="Masukkan nomor telepon" required>
-            <span class="pru-error-msg"><span class="ms ms-sm" aria-hidden="true">error</span> Nomor telepon wajib diisi</span>
+            <input class="pru-input" id="pruTelp" name="telp" type="tel" placeholder="Masukkan nomor telepon" required autocomplete="tel">
+            <span class="pru-error-msg"><span class="ms ms-sm" aria-hidden="true">error</span> Masukkan nomor telepon valid (min. 9 digit)</span>
           </div>
           <div class="pru-field" id="pruFieldDomisili">
             <label class="pru-label" for="pruDomisili">Domisili <span class="req">*</span></label>
@@ -2952,28 +3031,27 @@
           </div>
         </div>
 
-        <!-- Row 3: Jenis Proteksi & Waktu Dihubungi -->
         <div class="pru-grid-2 pru-grid-start">
           <div class="pru-field">
             <label class="pru-label">Jenis Proteksi yang Dibutuhkan?</label>
             <div class="pru-protection-grid" id="pruProtectionGrid">
-              <button type="button" class="pru-prot-card ripple-target" data-value="Asuransi Kesehatan">
+              <button type="button" class="pru-prot-card ripple-target" data-value="Asuransi Kesehatan" aria-pressed="false">
                 <span class="ms" aria-hidden="true">medical_services</span>
                 <span>Asuransi Kesehatan</span>
               </button>
-              <button type="button" class="pru-prot-card ripple-target" data-value="Asuransi Penyakit Kritis">
+              <button type="button" class="pru-prot-card ripple-target" data-value="Asuransi Penyakit Kritis" aria-pressed="false">
                 <span class="ms" aria-hidden="true">monitor_heart</span>
                 <span>Asuransi Penyakit Kritis</span>
               </button>
-              <button type="button" class="pru-prot-card ripple-target" data-value="Asuransi Jiwa">
+              <button type="button" class="pru-prot-card ripple-target" data-value="Asuransi Jiwa" aria-pressed="false">
                 <span class="ms" aria-hidden="true">favorite</span>
                 <span>Asuransi Jiwa</span>
               </button>
-              <button type="button" class="pru-prot-card ripple-target" data-value="Asuransi Dikaitkan Investasi">
+              <button type="button" class="pru-prot-card ripple-target" data-value="Asuransi Dikaitkan Investasi" aria-pressed="false">
                 <span class="ms" aria-hidden="true">show_chart</span>
                 <span>Asuransi Dikaitkan Investasi</span>
               </button>
-              <button type="button" class="pru-prot-card ripple-target" data-value="Belum Yakin, Ingin Konsultasi Dulu">
+              <button type="button" class="pru-prot-card ripple-target" data-value="Belum Yakin, Ingin Konsultasi Dulu" aria-pressed="false">
                 <span class="ms" aria-hidden="true">support_agent</span>
                 <span>Belum Yakin, Ingin Konsultasi Dulu</span>
               </button>
@@ -2983,15 +3061,14 @@
           <div class="pru-field">
             <label class="pru-label">Waktu Ingin Dihubungi Tenaga Pemasar</label>
             <div class="pru-time-grid" id="pruTimeGrid">
-              <button type="button" class="pru-time-pill ripple-target tabular" data-value="08.00 - 11.00">08.00 - 11.00</button>
-              <button type="button" class="pru-time-pill ripple-target tabular" data-value="11.00 - 14.00">11.00 - 14.00</button>
-              <button type="button" class="pru-time-pill ripple-target tabular" data-value="14.00 - 17.00">14.00 - 17.00</button>
-              <button type="button" class="pru-time-pill ripple-target tabular" data-value="17.00 - 20.00">17.00 - 20.00</button>
+              <button type="button" class="pru-time-pill ripple-target tabular" data-value="08.00 - 11.00" aria-pressed="false">08.00 - 11.00</button>
+              <button type="button" class="pru-time-pill ripple-target tabular" data-value="11.00 - 14.00" aria-pressed="false">11.00 - 14.00</button>
+              <button type="button" class="pru-time-pill ripple-target tabular" data-value="14.00 - 17.00" aria-pressed="false">14.00 - 17.00</button>
+              <button type="button" class="pru-time-pill ripple-target tabular" data-value="17.00 - 20.00" aria-pressed="false">17.00 - 20.00</button>
             </div>
           </div>
         </div>
 
-        <!-- Privacy Consent -->
         <label class="pru-consent-wrap">
           <input type="checkbox" id="pruConsent">
           <span>
@@ -3005,7 +3082,6 @@
           <strong>Ringkasan Pemberitahuan Privasi:</strong> Data pribadi yang Anda kirimkan (Nama, Email, Nomor Telepon, Domisili, dan preferensi proteksi) hanya digunakan untuk keperluan konsultasi asuransi dan tindak lanjut oleh Tenaga Pemasar resmi Prudential melalui ekosistem Han's Corp. sesuai ketentuan Pelindungan Data Pribadi.
         </div>
 
-        <!-- Interactive Verification Box -->
         <div>
           <div class="pru-captcha-box" id="pruCaptchaBox" role="checkbox" aria-checked="false" tabindex="0">
             <div class="pru-captcha-left">
@@ -3019,7 +3095,6 @@
           </div>
         </div>
 
-        <!-- Submit, Copy & Official Site Actions -->
         <div class="pru-submit-row">
           <button type="submit" class="pru-submit-btn ripple-target" id="pruSubmitBtn">Submit</button>
           <button type="button" class="button button-outline button-small ripple-target" id="pruCopyBtn">
@@ -3036,7 +3111,7 @@
   <!-- ======================================================================
        MODAL 3: BRIGHTON 2-ARAH (PORTAL & FORM TITIP JUAL / SEWA)
        ====================================================================== -->
-  <div class="modal-overlay" id="brightonModal" role="dialog" aria-modal="true" aria-labelledby="brModalTitle">
+  <div class="modal-overlay" id="brightonModal" role="dialog" aria-modal="true" aria-labelledby="brModalTitle" aria-hidden="true">
     <div class="modal-card modal-lg">
       <div class="modal-sticky-head">
         <div class="modal-header">
@@ -3049,7 +3124,6 @@
         <p class="modal-desc modal-desc-sm">Pilih arah layanan yang Anda butuhkan: cari properti di portal resmi Brighton atau titip jual/sewa properti Anda.</p>
       </div>
 
-      <!-- 2-Direction M3 Segmented Tabs -->
       <div class="br-tabs" role="tablist">
         <button type="button" class="br-tab-btn ripple-target active" data-br-tab="portal" role="tab" aria-selected="true">
           <b><span class="ms ms-sm" aria-hidden="true">travel_explore</span> 1. Portal Properti Brighton</b>
@@ -3088,27 +3162,25 @@
           Data ini diperlukan agar kami dapat membantu memasarkan properti kakak melalui <strong>Brighton App</strong> dan menyampaikan informasi properti secara lebih lengkap kepada calon buyer/tenant.
         </div>
 
-        <form id="brightonListingForm">
-          <!-- DATA PEMILIK -->
+        <form id="brightonListingForm" novalidate>
           <div class="br-section-box">
             <h4 class="br-section-title"><span>✨ DATA PEMILIK</span></h4>
             <div class="br-grid-3">
               <div class="br-field">
                 <label for="brNama">Nama Pemilik *</label>
-                <input id="brNama" name="nama" placeholder="Nama lengkap" required>
+                <input id="brNama" name="nama" placeholder="Nama lengkap" required autocomplete="name">
               </div>
               <div class="br-field">
                 <label for="brWa">Nomor WhatsApp *</label>
-                <input id="brWa" name="wa" type="tel" placeholder="0812xxxxxxxx" required>
+                <input id="brWa" name="wa" type="tel" placeholder="0812xxxxxxxx" required autocomplete="tel">
               </div>
               <div class="br-field">
                 <label for="brEmail">Email</label>
-                <input id="brEmail" name="email" type="email" placeholder="email@contoh.com">
+                <input id="brEmail" name="email" type="email" placeholder="email@contoh.com" autocomplete="email">
               </div>
             </div>
           </div>
 
-          <!-- INFORMASI TRANSAKSI -->
           <div class="br-section-box">
             <h4 class="br-section-title"><span>🏠 INFORMASI TRANSAKSI</span></h4>
             <div class="br-field">
@@ -3135,7 +3207,6 @@
             </div>
           </div>
 
-          <!-- LEGALITAS PROPERTI -->
           <div class="br-section-box">
             <h4 class="br-section-title"><span>📑 LEGALITAS PROPERTI</span></h4>
             <div class="br-field">
@@ -3168,7 +3239,6 @@
             </div>
           </div>
 
-          <!-- DETAIL PROPERTI -->
           <div class="br-section-box">
             <h4 class="br-section-title"><span>📍 DETAIL PROPERTI</span></h4>
             <div class="br-field">
@@ -3244,7 +3314,6 @@
             </div>
           </div>
 
-          <!-- LOKASI & FASILITAS TERDEKAT -->
           <div class="br-section-box">
             <h4 class="br-section-title"><span>📌 LOKASI &amp; FASILITAS TERDEKAT</span></h4>
             <div class="br-chip-row" id="brFacilityChips">
@@ -3261,7 +3330,6 @@
             </div>
           </div>
 
-          <!-- FOTO PROPERTI -->
           <div class="br-section-box">
             <h4 class="br-section-title">
               <span>📸 FOTO PROPERTI (MINIMAL 8 FOTO TERBAIK)</span>
@@ -3287,7 +3355,6 @@
             </p>
           </div>
 
-          <!-- PEMASANGAN BANNER -->
           <div class="br-section-box">
             <h4 class="br-section-title"><span>🏷️ PEMASANGAN BANNER</span></h4>
             <p class="br-banner-desc">
@@ -3299,7 +3366,6 @@
             </div>
           </div>
 
-          <!-- CATATAN TAMBAHAN -->
           <div class="br-section-box">
             <h4 class="br-section-title"><span>📝 CATATAN TAMBAHAN</span></h4>
             <div class="br-field">
@@ -3307,7 +3373,6 @@
             </div>
           </div>
 
-          <!-- Bottom Actions -->
           <div class="modal-actions-row">
             <button type="submit" class="button br-btn-yellow ripple-target">
               <span class="ms ms-sm" aria-hidden="true">send</span>
@@ -3400,6 +3465,7 @@
         if (!toastEl || !toastText) return;
         toastText.textContent = message;
         if (toastIcon) toastIcon.textContent = icon;
+        toastEl.classList.toggle('is-error', icon === 'error');
         toastEl.classList.add('show');
         clearTimeout(toastTimer);
         toastTimer = window.setTimeout(() => toastEl.classList.remove('show'), 3400);
@@ -3407,7 +3473,8 @@
 
       function openWhatsApp(message) {
         const url = `https://wa.me/${ECOSYSTEM_CONFIG.whatsapp}?text=${encodeURIComponent(message)}`;
-        window.open(url, '_blank', 'noopener,noreferrer');
+        const popup = window.open(url, '_blank', 'noopener,noreferrer');
+        if (!popup) window.location.href = url;
       }
 
       function copyTextToClipboard(text, successMsg) {
@@ -3440,6 +3507,12 @@
       function getCheckedRadioValue(name) {
         const el = document.querySelector(`input[name="${name}"]:checked`);
         return el ? el.value : '-';
+      }
+
+      function syncBodyScrollLock() {
+        const drawerOpen = document.getElementById('navDrawer')?.classList.contains('open');
+        const modalOpen = Boolean(document.querySelector('.modal-overlay.open'));
+        document.body.classList.toggle('lock-scroll', Boolean(drawerOpen || modalOpen));
       }
 
       function initRipple() {
@@ -3504,10 +3577,10 @@
           if (!navDrawer || !drawerScrim) return;
           navDrawer.classList.toggle('open', open);
           drawerScrim.classList.toggle('open', open);
-          document.body.classList.toggle('lock-scroll', open);
           navDrawer.setAttribute('aria-hidden', String(!open));
           drawerScrim.setAttribute('aria-hidden', String(!open));
           if (menuToggle) menuToggle.setAttribute('aria-expanded', String(open));
+          syncBodyScrollLock();
         }
 
         if (menuToggle) menuToggle.addEventListener('click', () => setDrawer(true));
@@ -3525,42 +3598,78 @@
         });
 
         const spyLinks = Array.from(document.querySelectorAll('[data-spy]'));
-        const spyObserver = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            const id = entry.target.getAttribute('id');
-            spyLinks.forEach(a => a.classList.toggle('active', a.getAttribute('data-spy') === id));
-          });
-        }, { rootMargin: '-38% 0px -52% 0px' });
+        if ('IntersectionObserver' in window) {
+          const spyObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+              if (!entry.isIntersecting) return;
+              const id = entry.target.getAttribute('id');
+              if (id === 'home') {
+                spyLinks.forEach(a => a.classList.remove('active'));
+                return;
+              }
+              spyLinks.forEach(a => a.classList.toggle('active', a.getAttribute('data-spy') === id));
+            });
+          }, { rootMargin: '-36% 0px -54% 0px' });
 
-        document.querySelectorAll('section[id]').forEach(sec => spyObserver.observe(sec));
+          document.querySelectorAll('section[id]').forEach(sec => spyObserver.observe(sec));
+        }
       }
 
       /* ======================================================================
-         5. SCROLL PROGRESS, HEADER SHRINK, FAB & PARALLAX
+         5. SCROLL PROGRESS, HEADER SHRINK, FAB & BOUNDED PARALLAX
          ====================================================================== */
       function initScrollAndParallax() {
         const header = document.getElementById('top');
         const progressBar = document.getElementById('scrollProgressBar');
         const fabTop = document.getElementById('fabTop');
-        const parallaxItems = document.querySelectorAll('[data-parallax]');
+        const bgGrid = document.getElementById('bgGrid');
+        const orbs = document.querySelectorAll('[data-orb-speed]');
+        const heroChips = document.querySelectorAll('[data-hero-parallax]');
+        const partnershipBand = document.getElementById('partnershipBand');
+        const bandDecoration = document.getElementById('bandDecoration');
         let ticking = false;
+
+        function clamp(val, min, max) {
+          return Math.min(max, Math.max(min, val));
+        }
 
         function update() {
           const scrollY = window.scrollY || window.pageYOffset;
           const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
 
-          if (progressBar) progressBar.style.width = `${Math.min((scrollY / maxScroll) * 100, 100)}%`;
+          if (progressBar) progressBar.style.width = `${clamp((scrollY / maxScroll) * 100, 0, 100)}%`;
           if (header) header.classList.toggle('scrolled', scrollY > 36);
           if (fabTop) fabTop.classList.toggle('visible', scrollY > 460);
 
           if (!prefersReducedMotion) {
-            parallaxItems.forEach(el => {
-              const speed = parseFloat(el.dataset.parallax) || 0;
-              const offset = Math.round(scrollY * speed * 100) / 100;
-              const zDepth = el.classList.contains('float-chip') ? '55px' : '0';
-              el.style.transform = `translate3d(0, ${offset}px, ${zDepth})`;
+            /* Seamless infinite grid shift (never leaves empty gap at top) */
+            if (bgGrid) {
+              const gridOffset = (scrollY * 0.12) % 32;
+              bgGrid.style.backgroundPosition = `0px ${gridOffset.toFixed(1)}px`;
+            }
+
+            /* Bounded ambient orb drift */
+            orbs.forEach(orb => {
+              const speed = parseFloat(orb.dataset.orbSpeed) || 0;
+              const shift = clamp(scrollY * speed, -140, 140);
+              orb.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
             });
+
+            /* Hero chips bounded to hero scroll range */
+            const heroScroll = clamp(scrollY, 0, 680);
+            heroChips.forEach(chip => {
+              const speed = parseFloat(chip.dataset.heroParallax) || 0;
+              const offset = clamp(heroScroll * speed, -45, 45);
+              chip.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 55px)`;
+            });
+
+            /* Viewport-relative bounded parallax for partnership watermark */
+            if (partnershipBand && bandDecoration) {
+              const rect = partnershipBand.getBoundingClientRect();
+              const centerOffset = rect.top + rect.height / 2 - window.innerHeight / 2;
+              const shift = clamp(centerOffset * -0.10, -48, 48);
+              bandDecoration.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
+            }
           }
 
           ticking = false;
@@ -3583,7 +3692,7 @@
       }
 
       /* ======================================================================
-         6. 3D HERO MOUSE TILT & SPOTLIGHT CARDS
+         6. 3D HERO MOUSE TILT & SPOTLIGHT CARDS (MOUSE-ONLY SAFE)
          ====================================================================== */
       function initInteractiveVisuals() {
         const heroArt = document.getElementById('heroArt');
@@ -3591,21 +3700,23 @@
 
         if (heroArt && heroStage && !prefersReducedMotion) {
           heroArt.addEventListener('pointermove', e => {
+            if (e.pointerType !== 'mouse') return;
             const rect = heroArt.getBoundingClientRect();
             const x = (e.clientX - rect.left) / rect.width - 0.5;
             const y = (e.clientY - rect.top) / rect.height - 0.5;
-            heroStage.style.transform = `rotateY(${(x * 16).toFixed(2)}deg) rotateX(${(-y * 16).toFixed(2)}deg)`;
+            heroStage.style.transform = `rotateY(${(x * 14).toFixed(2)}deg) rotateX(${(-y * 14).toFixed(2)}deg)`;
           });
 
           heroArt.addEventListener('pointerleave', () => {
             heroStage.style.transition = 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)';
-            heroStage.style.transform = 'rotateY(0deg) rotateX(0deg)';
+            heroStage.style.transform = '';
             window.setTimeout(() => { heroStage.style.transition = ''; }, 500);
           });
         }
 
         document.querySelectorAll('.spotlight-card').forEach(card => {
           card.addEventListener('pointermove', e => {
+            if (e.pointerType !== 'mouse') return;
             const rect = card.getBoundingClientRect();
             card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
             card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
@@ -3647,7 +3758,7 @@
         const ventureModal = document.getElementById('ventureModal');
         const prudentialModal = document.getElementById('prudentialModal');
         const brightonModal = document.getElementById('brightonModal');
-        const allModals = [ventureModal, prudentialModal, brightonModal];
+        const allModals = [ventureModal, prudentialModal, brightonModal].filter(Boolean);
 
         const modalTag = document.getElementById('modalTag');
         const modalTitle = document.getElementById('modalTitle');
@@ -3657,14 +3768,26 @@
         let activeVentureName = '';
 
         function openModal(modalEl) {
-          allModals.forEach(m => m.classList.remove('open'));
+          if (!modalEl) return;
+          allModals.forEach(m => {
+            m.classList.remove('open');
+            m.setAttribute('aria-hidden', 'true');
+          });
           modalEl.classList.add('open');
-          document.body.classList.add('lock-scroll');
+          modalEl.setAttribute('aria-hidden', 'false');
+          const scrollableCard = modalEl.querySelector('.modal-card');
+          if (scrollableCard) scrollableCard.scrollTop = 0;
+          syncBodyScrollLock();
         }
 
         function closeAllModals() {
-          allModals.forEach(m => m.classList.remove('open'));
-          document.body.classList.remove('lock-scroll');
+          const hadOpen = allModals.some(m => m.classList.contains('open'));
+          if (!hadOpen) return;
+          allModals.forEach(m => {
+            m.classList.remove('open');
+            m.setAttribute('aria-hidden', 'true');
+          });
+          syncBodyScrollLock();
         }
 
         document.querySelectorAll('[data-close-modal]').forEach(btn => {
@@ -3706,11 +3829,13 @@
           });
         });
 
-        modalInquireBtn.addEventListener('click', () => {
-          closeAllModals();
-          showToast(`Membuka WhatsApp untuk ${activeVentureName}…`, 'chat');
-          openWhatsApp(`Halo tim Han's Corp., saya tertarik untuk berkonsultasi mengenai *${activeVentureName}* (via ${ECOSYSTEM_CONFIG.baseUrl}).`);
-        });
+        if (modalInquireBtn) {
+          modalInquireBtn.addEventListener('click', () => {
+            closeAllModals();
+            showToast(`Membuka WhatsApp untuk ${activeVentureName}…`, 'chat');
+            openWhatsApp(`Halo tim Han's Corp., saya tertarik untuk berkonsultasi mengenai *${activeVentureName}* (via ${ECOSYSTEM_CONFIG.baseUrl}).`);
+          });
+        }
       }
 
       /* ======================================================================
@@ -3732,16 +3857,24 @@
         const captchaCheck = document.getElementById('pruCaptchaCheck');
         const submitBtn = document.getElementById('pruSubmitBtn');
         const copyBtn = document.getElementById('pruCopyBtn');
+        const pruModalCard = document.querySelector('#prudentialModal .modal-card');
 
         let selectedProteksi = [];
         let selectedWaktu = '';
         let captchaVerified = false;
 
+        function isValidPhone(str) {
+          return str.replace(/\D/g, '').length >= 9;
+        }
+
         function validateField(inputEl, wrapperId) {
           const wrap = document.getElementById(wrapperId);
-          let valid = inputEl.value.trim().length > 0;
+          const trimmed = inputEl.value.trim();
+          let valid = trimmed.length > 0;
           if (inputEl.type === 'email' && valid) {
-            valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inputEl.value.trim());
+            valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed);
+          } else if (inputEl.type === 'tel' && valid) {
+            valid = isValidPhone(trimmed);
           }
           wrap.classList.toggle('has-error', !valid);
           return valid;
@@ -3751,7 +3884,7 @@
           const isReady =
             nama.value.trim() &&
             /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()) &&
-            telp.value.trim() &&
+            isValidPhone(telp.value.trim()) &&
             domisili.value.trim() &&
             consent.checked &&
             captchaVerified;
@@ -3804,11 +3937,16 @@
           if (!e.target.closest('#pruFieldDomisili')) cityDropdown.classList.remove('open');
         });
 
+        if (pruModalCard) {
+          pruModalCard.addEventListener('scroll', () => cityDropdown.classList.remove('open'), { passive: true });
+        }
+
         document.querySelectorAll('#pruProtectionGrid .pru-prot-card').forEach(btn => {
           btn.addEventListener('click', () => {
-            btn.classList.toggle('selected');
+            const nowSelected = btn.classList.toggle('selected');
+            btn.setAttribute('aria-pressed', String(nowSelected));
             const val = btn.dataset.value;
-            if (btn.classList.contains('selected')) {
+            if (nowSelected) {
               if (!selectedProteksi.includes(val)) selectedProteksi.push(val);
             } else {
               selectedProteksi = selectedProteksi.filter(v => v !== val);
@@ -3818,8 +3956,12 @@
 
         document.querySelectorAll('#pruTimeGrid .pru-time-pill').forEach(btn => {
           btn.addEventListener('click', () => {
-            document.querySelectorAll('#pruTimeGrid .pru-time-pill').forEach(b => b.classList.remove('selected'));
+            document.querySelectorAll('#pruTimeGrid .pru-time-pill').forEach(b => {
+              b.classList.remove('selected');
+              b.setAttribute('aria-pressed', 'false');
+            });
             btn.classList.add('selected');
+            btn.setAttribute('aria-pressed', 'true');
             selectedWaktu = btn.dataset.value;
           });
         });
@@ -3897,7 +4039,7 @@
             validateField(domisili, 'pruFieldDomisili')
           ].every(Boolean);
 
-          if (!validAll) return showToast('Mohon lengkapi semua kolom wajib (*) terlebih dahulu.', 'error');
+          if (!validAll) return showToast('Mohon lengkapi semua kolom wajib (*) dengan format valid.', 'error');
           if (!consent.checked) return showToast('Mohon centang persetujuan Pemberitahuan Privasi.', 'error');
           if (!captchaVerified) {
             captchaBox.classList.add('error');
@@ -3924,7 +4066,11 @@
         const thumbGrid = document.getElementById('brThumbGrid');
         const listingForm = document.getElementById('brightonListingForm');
         const copyBtn = document.getElementById('brCopyBtn');
+        const brNamaInput = document.getElementById('brNama');
+        const brWaInput = document.getElementById('brWa');
         if (!listingForm) return;
+
+        let photoRenderToken = 0;
 
         function switchTab(tab) {
           tabBtns.forEach(b => {
@@ -3937,11 +4083,11 @@
         }
 
         tabBtns.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.brTab)));
-        switchToFormBtn.addEventListener('click', () => switchTab('listing'));
+        if (switchToFormBtn) switchToFormBtn.addEventListener('click', () => switchTab('listing'));
 
         document.querySelectorAll('input[name="brDokumen"]').forEach(radio => {
           radio.addEventListener('change', () => {
-            dokumenLainnyaWrap.classList.toggle('is-hidden', !(radio.value === 'Lainnya' && radio.checked));
+            dokumenLainnyaWrap.classList.toggle('is-hidden', getCheckedRadioValue('brDokumen') !== 'Lainnya');
           });
         });
 
@@ -3964,11 +4110,13 @@
         });
 
         photoInput.addEventListener('change', () => {
+          const currentToken = ++photoRenderToken;
           thumbGrid.textContent = '';
           const files = Array.from(photoInput.files || []).slice(0, 12);
           files.forEach(file => {
             const reader = new FileReader();
             reader.onload = ev => {
+              if (currentToken !== photoRenderToken) return;
               const img = document.createElement('img');
               img.src = ev.target.result;
               img.alt = file.name;
@@ -3977,6 +4125,10 @@
             reader.readAsDataURL(file);
           });
           if (files.length) showToast(`${files.length} foto siap dilampirkan di WhatsApp.`, 'photo_library');
+        });
+
+        [brNamaInput, brWaInput].forEach(el => {
+          if (el) el.addEventListener('input', () => el.classList.remove('is-invalid'));
         });
 
         function val(id) {
@@ -4052,9 +4204,25 @@
 
         listingForm.addEventListener('submit', e => {
           e.preventDefault();
-          if (val('brNama') === '-' || val('brWa') === '-') {
-            return showToast('Mohon lengkapi Nama Pemilik dan Nomor WhatsApp terlebih dahulu.', 'error');
+          const nameVal = val('brNama');
+          const waVal = val('brWa');
+          const waDigits = waVal.replace(/\D/g, '');
+          let valid = true;
+
+          if (nameVal === '-') {
+            brNamaInput.classList.add('is-invalid');
+            valid = false;
           }
+          if (waDigits.length < 9) {
+            brWaInput.classList.add('is-invalid');
+            valid = false;
+          }
+          if (!valid) {
+            const firstInvalid = listingForm.querySelector('.is-invalid');
+            if (firstInvalid) firstInvalid.focus();
+            return showToast('Mohon isi Nama Pemilik dan Nomor WhatsApp valid (min. 9 digit).', 'error');
+          }
+
           showToast('Membuka WhatsApp untuk mengirim data properti Brighton…', 'chat');
           openWhatsApp(buildMessage());
         });
@@ -4064,6 +4232,14 @@
          10. SCROLL REVEALS & ANIMATED METRIC COUNTERS
          ====================================================================== */
       function initScrollReveals() {
+        const revealEls = document.querySelectorAll('.reveal');
+        const counterEls = document.querySelectorAll('.counter');
+
+        if (!('IntersectionObserver' in window) || prefersReducedMotion) {
+          revealEls.forEach(el => el.classList.add('visible'));
+          return;
+        }
+
         const revealObserver = new IntersectionObserver(entries => {
           entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -4071,9 +4247,9 @@
               revealObserver.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.12 });
+        }, { threshold: 0.04 });
 
-        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+        revealEls.forEach(el => revealObserver.observe(el));
 
         const counterObserver = new IntersectionObserver(entries => {
           entries.forEach(entry => {
@@ -4092,12 +4268,12 @@
               if (progress < 1) requestAnimationFrame(step);
             }
 
-            if (!prefersReducedMotion) requestAnimationFrame(step);
+            requestAnimationFrame(step);
             counterObserver.unobserve(el);
           });
-        }, { threshold: 0.4 });
+        }, { threshold: 0.3 });
 
-        document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+        counterEls.forEach(el => counterObserver.observe(el));
       }
 
       /* ======================================================================
@@ -4110,18 +4286,41 @@
         const contactForm = document.getElementById('contactForm');
         if (!contactForm) return;
 
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+
+        [nameInput, emailInput].forEach(el => {
+          if (el) el.addEventListener('input', () => el.classList.remove('is-invalid'));
+        });
+
         contactForm.addEventListener('submit', event => {
           event.preventDefault();
           const form = new FormData(event.currentTarget);
+          const nameVal = String(form.get('name') || '').trim();
+          const emailVal = String(form.get('email') || '').trim();
+          let valid = true;
+
+          if (!nameVal) {
+            if (nameInput) nameInput.classList.add('is-invalid');
+            valid = false;
+          }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+            if (emailInput) emailInput.classList.add('is-invalid');
+            valid = false;
+          }
+          if (!valid) {
+            return showToast('Mohon lengkapi nama dan alamat email yang valid.', 'error');
+          }
+
           const text = [
             `Halo Han's Corp. (${ECOSYSTEM_CONFIG.baseUrl}),`,
             ``,
-            `Nama: ${form.get('name')}`,
-            `Email: ${form.get('email')}`,
+            `Nama: ${nameVal}`,
+            `Email: ${emailVal}`,
             `Minat: ${form.get('interest')}`,
             ``,
             `Pesan:`,
-            `${form.get('message') || '-'}`
+            `${String(form.get('message') || '').trim() || '-'}`
           ].join('\n');
 
           showToast("Membuka WhatsApp resmi Han's Corp.…", 'chat');
