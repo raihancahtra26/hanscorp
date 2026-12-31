@@ -1,0 +1,2178 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Han's Corp. — Connected Business Ecosystem</title>
+  <meta name="description" content="Han's Corp. — One vision. Multiple ventures. Connected future. Ekosistem bisnis terhubung dengan standar korporat modern." />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & Material Symbols Rounded (Material 3 Icons) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Material 3 Red & White Brand Token Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          colors: {
+            // Google Material Design 3 Tonal Palette — Seed: Crimson Red (#D11A2A)
+            m3: {
+              primary: '#C81928',
+              'primary-hover': '#A9121F',
+              'on-primary': '#FFFFFF',
+              'primary-container': '#FFDAD7',
+              'on-primary-container': '#410005',
+              secondary: '#775654',
+              'secondary-container': '#FCECEB',
+              'on-secondary-container': '#2C1514',
+              surface: '#FFFDFD',
+              'surface-dim': '#F7EFEF',
+              'surface-container-low': '#FFF6F6',
+              'surface-container': '#FAF0F0',
+              'surface-container-high': '#F3E6E6',
+              'surface-container-highest': '#ECE0E0',
+              'on-surface': '#201A1A',
+              'on-surface-variant': '#534342',
+              outline: '#857372',
+              'outline-variant': '#E2CECD',
+              'inverse-surface': '#2A1D1D',
+              'inverse-on-surface': '#FCEEEE',
+            },
+          },
+          boxShadow: {
+            'm3-1': '0 1px 2px rgba(32, 26, 26, 0.06), 0 1px 3px 1px rgba(32, 26, 26, 0.04)',
+            'm3-2': '0 2px 6px 2px rgba(32, 26, 26, 0.06), 0 1px 2px rgba(32, 26, 26, 0.05)',
+            'm3-3': '0 4px 12px 3px rgba(200, 25, 40, 0.08), 0 2px 4px rgba(32, 26, 26, 0.05)',
+            'm3-fab': '0 6px 18px rgba(200, 25, 40, 0.28)',
+          },
+          transitionTimingFunction: {
+            'm3-emphasized': 'cubic-bezier(0.2, 0.0, 0.0, 1.0)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Material Symbols configuration */
+    .material-symbols-rounded {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+      user-select: none;
+    }
+    .material-symbols-rounded.filled {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+
+    /* Hide scrollbar for horizontal pill rails while preserving swipe */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Material 3 State Layer ripple feel & subtle entrance animations */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.55s cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+
+    @keyframes progressFill {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    .hero-progress-active {
+      animation: progressFill 6s linear forwards;
+    }
+
+    /* Custom subtle architectural grid pattern */
+    .bg-corp-grid {
+      background-image:
+        radial-gradient(rgba(200, 25, 40, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+
+<body class="bg-m3-surface text-m3-on-surface font-sans antialiased selection:bg-m3-primary-container selection:text-m3-on-primary-container overflow-x-hidden">
+
+  <!-- ===================================================================== -->
+  <!-- TOP CORPORATE HEADER (Telkom Structure + Material 3 Elevated Top Bar) -->
+  <!-- ===================================================================== -->
+  <header id="main-header" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 ease-m3-emphasized bg-white/90 backdrop-blur-md border-b border-m3-outline-variant/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+
+        <!-- Brand Mark: Han's Corp. Red & White Identity -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <div class="relative w-10 h-10 md:w-11 md:h-11 rounded-2xl bg-m3-primary text-white flex items-center justify-center shadow-m3-2 group-hover:scale-105 transition-transform duration-300 ease-m3-emphasized">
+            <span class="font-display font-extrabold text-lg tracking-tight">H<sup class="text-xs font-bold">+</sup></span>
+            <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-white border-2 border-m3-primary"></span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-extrabold text-lg md:text-xl leading-none tracking-tight text-m3-on-surface">
+              HAN'S <span class="text-m3-primary">CORP.</span>
+            </span>
+            <span class="text-[10px] md:text-[11px] font-semibold tracking-[0.16em] text-m3-on-surface-variant uppercase mt-0.5">
+              Business Ecosystem
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation (Telkom-inspired Structured Dropdowns) -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Main Navigation">
+          <!-- Dropdown: Profil -->
+          <div class="relative group">
+            <a href="#tentang" class="inline-flex items-center gap-1 px-4 py-2.5 rounded-full text-sm font-semibold text-m3-on-surface hover:bg-m3-secondary-container hover:text-m3-primary transition-colors">
+              <span data-i18n="nav_profile">Profil Han's Corp</span>
+              <span class="material-symbols-rounded text-[18px] transition-transform group-hover:rotate-180">expand_more</span>
+            </a>
+            <!-- Mega Dropdown Surface -->
+            <div class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 ease-m3-emphasized absolute left-0 top-full pt-2 w-80">
+              <div class="bg-white rounded-[24px] shadow-m3-3 border border-m3-outline-variant/70 p-3 space-y-1">
+                <a href="#tentang" class="flex items-start gap-3 p-3 rounded-2xl hover:bg-m3-surface-container transition-colors">
+                  <span class="material-symbols-rounded text-m3-primary bg-m3-primary-container/70 p-2 rounded-xl text-[20px]">apartment</span>
+                  <div>
+                    <p class="text-sm font-bold text-m3-on-surface" data-i18n="nav_who">Siapa Kami</p>
+                    <p class="text-xs text-m3-on-surface-variant mt-0.5">Visi besar & jaringan bisnis terhubung</p>
+                  </div>
+                </a>
+                <a href="#dampak" class="flex items-start gap-3 p-3 rounded-2xl hover:bg-m3-surface-container transition-colors">
+                  <span class="material-symbols-rounded text-m3-primary bg-m3-primary-container/70 p-2 rounded-xl text-[20px]">insights</span>
+                  <div>
+                    <p class="text-sm font-bold text-m3-on-surface" data-i18n="nav_impact">Pencapaian & Skala</p>
+                    <p class="text-xs text-m3-on-surface-variant mt-0.5">Metrik kolaborasi lintas industri</p>
+                  </div>
+                </a>
+                <a href="#nilai" class="flex items-start gap-3 p-3 rounded-2xl hover:bg-m3-surface-container transition-colors">
+                  <span class="material-symbols-rounded text-m3-primary bg-m3-primary-container/70 p-2 rounded-xl text-[20px]">hub</span>
+                  <div>
+                    <p class="text-sm font-bold text-m3-on-surface" data-i18n="nav_pillars">Pilar Penciptaan Nilai</p>
+                    <p class="text-xs text-m3-on-surface-variant mt-0.5">Connect, Enable & Grow</p>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dropdown: Ekosistem Bisnis -->
+          <div class="relative group">
+            <a href="#ekosistem" class="inline-flex items-center gap-1 px-4 py-2.5 rounded-full text-sm font-semibold text-m3-on-surface hover:bg-m3-secondary-container hover:text-m3-primary transition-colors">
+              <span data-i18n="nav_ecosystem">Ekosistem Bisnis</span>
+              <span class="material-symbols-rounded text-[18px] transition-transform group-hover:rotate-180">expand_more</span>
+            </a>
+            <div class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 ease-m3-emphasized absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[480px]">
+              <div class="bg-white rounded-[28px] shadow-m3-3 border border-m3-outline-variant/70 p-4">
+                <div class="flex items-center justify-between px-2 pb-2 mb-2 border-b border-m3-outline-variant/50">
+                  <span class="text-xs font-bold uppercase tracking-wider text-m3-primary">07 Unit & Inisiatif Terhubung</span>
+                  <a href="#ekosistem" class="text-xs font-semibold text-m3-on-surface-variant hover:text-m3-primary flex items-center gap-1">
+                    Lihat Semua <span class="material-symbols-rounded text-[14px]">arrow_forward</span>
+                  </a>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button type="button" onclick="openPrudentialModal()" class="text-left flex items-center gap-3 p-2.5 rounded-2xl hover:bg-m3-surface-container transition-colors">
+                    <span class="material-symbols-rounded text-m3-primary text-[20px]">shield_with_heart</span>
+                    <div>
+                      <p class="text-sm font-bold text-m3-on-surface">Prudential</p>
+                      <p class="text-[11px] text-m3-on-surface-variant">Form Konsultasi Proteksi</p>
+                    </div>
+                  </button>
+                  <a href="https://www.brighton.co.id/raihancahtrarizqyprianpratama" target="_blank" rel="noopener noreferrer" class="text-left flex items-center gap-3 p-2.5 rounded-2xl hover:bg-m3-surface-container transition-colors">
+                    <span class="material-symbols-rounded text-m3-primary text-[20px]">real_estate_agent</span>
+                    <div>
+                      <p class="text-sm font-bold text-m3-on-surface">Brighton</p>
+                      <p class="text-[11px] text-m3-on-surface-variant">Solusi Properti</p>
+                    </div>
+                  </a>
+                  <a href="https://getwestra.com/generationacademy" target="_blank" rel="noopener noreferrer" class="text-left flex items-center gap-3 p-2.5 rounded-2xl hover:bg-m3-surface-container transition-colors">
+                    <span class="material-symbols-rounded text-m3-primary text-[20px]">school</span>
+                    <div>
+                      <p class="text-sm font-bold text-m3-on-surface">Generation Academy</p>
+                      <p class="text-[11px] text-m3-on-surface-variant">Edukasi & Akademik</p>
+                    </div>
+                  </a>
+                  <a href="https://tanurmuthmainnah.com" target="_blank" rel="noopener noreferrer" class="text-left flex items-center gap-3 p-2.5 rounded-2xl hover:bg-m3-surface-container transition-colors">
+                    <span class="material-symbols-rounded text-m3-primary text-[20px]">flight_takeoff</span>
+                    <div>
+                      <p class="text-sm font-bold text-m3-on-surface">Tanur Muthmainnah</p>
+                      <p class="text-[11px] text-m3-on-surface-variant">Haji & Umrah</p>
+                    </div>
+                  </a>
+                  <a href="https://nongkrongacademy.tujuhub.id/level-1-entrepreneur" target="_blank" rel="noopener noreferrer" class="text-left flex items-center gap-3 p-2.5 rounded-2xl hover:bg-m3-surface-container transition-colors">
+                    <span class="material-symbols-rounded text-m3-primary text-[20px]">groups</span>
+                    <div>
+                      <p class="text-sm font-bold text-m3-on-surface">Nongkrong Academy</p>
+                      <p class="text-[11px] text-m3-on-surface-variant">Komunitas & Skill</p>
+                    </div>
+                  </a>
+                  <a href="https://raihancahtra26.github.io/simservice/" target="_blank" rel="noopener noreferrer" class="text-left flex items-center gap-3 p-2.5 rounded-2xl hover:bg-m3-surface-container transition-colors">
+                    <span class="material-symbols-rounded text-m3-primary text-[20px]">developer_board</span>
+                    <div>
+                      <p class="text-sm font-bold text-m3-on-surface">EXA.ID</p>
+                      <p class="text-[11px] text-m3-on-surface-variant">Digital Agency & IT</p>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a href="#nilai" class="px-4 py-2.5 rounded-full text-sm font-semibold text-m3-on-surface hover:bg-m3-secondary-container hover:text-m3-primary transition-colors" data-i18n="nav_solutions">Solusi & Nilai</a>
+          <a href="#kemitraan" class="px-4 py-2.5 rounded-full text-sm font-semibold text-m3-on-surface hover:bg-m3-secondary-container hover:text-m3-primary transition-colors" data-i18n="nav_partnership">Kemitraan</a>
+          <a href="https://indokerja.id/companies/hanscorp" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-full text-sm font-semibold text-m3-on-surface hover:bg-m3-secondary-container hover:text-m3-primary transition-colors" data-i18n="nav_career">Karir</a>
+        </nav>
+
+        <!-- Right Controls: Search, Language Toggle (ID/EN), Primary CTA, Mobile Menu -->
+        <div class="flex items-center gap-2">
+          <!-- Material 3 Icon Button: Search -->
+          <button type="button" onclick="openSearchModal()" aria-label="Cari informasi" class="w-10 h-10 rounded-full flex items-center justify-center text-m3-on-surface-variant hover:bg-m3-surface-container-high hover:text-m3-primary transition-colors">
+            <span class="material-symbols-rounded text-[22px]">search</span>
+          </button>
+
+          <!-- Language Segmented Pill (Telkom ID/EN style in Material 3) -->
+          <div class="hidden sm:flex items-center bg-m3-surface-container rounded-full p-1 border border-m3-outline-variant/60">
+            <button id="lang-id" type="button" onclick="setLanguage('id')" class="px-3 py-1 rounded-full text-xs font-bold transition-all bg-m3-primary text-white shadow-sm">ID</button>
+            <button id="lang-en" type="button" onclick="setLanguage('en')" class="px-3 py-1 rounded-full text-xs font-bold transition-all text-m3-on-surface-variant hover:text-m3-on-surface">EN</button>
+          </div>
+
+          <!-- Primary M3 Filled Pill Button -->
+          <a href="#kontak" class="hidden md:inline-flex items-center gap-1.5 bg-m3-primary hover:bg-m3-primary-hover text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-m3-2 hover:shadow-m3-3 transition-all duration-200">
+            <span data-i18n="nav_cta">Hubungi Kami</span>
+            <span class="material-symbols-rounded text-[18px]">north_east</span>
+          </a>
+
+          <!-- Mobile Drawer Trigger -->
+          <button type="button" onclick="toggleMobileMenu()" aria-label="Buka menu navigasi" class="lg:hidden w-10 h-10 rounded-full flex items-center justify-center text-m3-on-surface hover:bg-m3-surface-container-high transition-colors">
+            <span id="mobile-menu-icon" class="material-symbols-rounded text-[24px]">menu</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer (Material 3 Navigation Sheet) -->
+  <div id="mobile-drawer" class="fixed inset-0 z-40 hidden lg:hidden">
+    <div onclick="toggleMobileMenu()" class="absolute inset-0 bg-m3-inverse-surface/40 backdrop-blur-xs"></div>
+    <aside class="absolute right-0 top-0 bottom-0 w-[85%] max-w-sm bg-white shadow-2xl rounded-l-[28px] pt-20 pb-8 px-5 flex flex-col justify-between overflow-y-auto">
+      <div class="space-y-2">
+        <p class="px-3 text-xs font-bold uppercase tracking-wider text-m3-primary mb-2">Navigasi Utama</p>
+        <a href="#tentang" onclick="toggleMobileMenu()" class="flex items-center gap-3 px-4 py-3.5 rounded-full text-sm font-semibold text-m3-on-surface hover:bg-m3-secondary-container">
+          <span class="material-symbols-rounded text-m3-primary">apartment</span> Profil Han's Corp
+        </a>
+        <a href="#ekosistem" onclick="toggleMobileMenu()" class="flex items-center gap-3 px-4 py-3.5 rounded-full text-sm font-semibold text-m3-on-surface hover:bg-m3-secondary-container">
+          <span class="material-symbols-rounded text-m3-primary">apps</span> Ekosistem Bisnis (07)
+        </a>
+        <a href="#nilai" onclick="toggleMobileMenu()" class="flex items-center gap-3 px-4 py-3.5 rounded-full text-sm font-semibold text-m3-on-surface hover:bg-m3-secondary-container">
+          <span class="material-symbols-rounded text-m3-primary">hub</span> Solusi & Pilar Nilai
+        </a>
+        <a href="#kemitraan" onclick="toggleMobileMenu()" class="flex items-center gap-3 px-4 py-3.5 rounded-full text-sm font-semibold text-m3-on-surface hover:bg-m3-secondary-container">
+          <span class="material-symbols-rounded text-m3-primary">handshake</span> Kemitraan
+        </a>
+        <a href="https://indokerja.id/companies/hanscorp" target="_blank" rel="noopener noreferrer" onclick="toggleMobileMenu()" class="w-full text-left flex items-center gap-3 px-4 py-3.5 rounded-full text-sm font-semibold text-m3-on-surface hover:bg-m3-secondary-container">
+          <span class="material-symbols-rounded text-m3-primary">work</span> Karir & Talenta
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- HERO SECTION (Telkom "Elevating Your Future" Dynamic Banner + M3)     -->
+  <!-- ===================================================================== -->
+  <main id="top" class="pt-16 md:pt-20">
+    <section class="relative overflow-hidden bg-gradient-to-br from-white via-m3-surface-container-low to-m3-primary-container/45 border-b border-m3-outline-variant/50">
+      <!-- Architectural Red Geometric Accents (Subtle Corporate Aesthetic) -->
+      <div class="absolute inset-0 bg-corp-grid opacity-70 pointer-events-none"></div>
+      <div class="absolute -top-24 -right-24 w-[440px] h-[440px] rounded-full bg-m3-primary/10 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-32 -left-24 w-[380px] h-[380px] rounded-full bg-m3-primary/10 blur-3xl pointer-events-none"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-24">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- Left Column: Dynamic Corporate Headline & Pill CTAs -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Status / Hashtag Pill (Telkom #ElevatingYourFuture Inspired) -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-m3-primary/20 shadow-m3-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-m3-primary animate-pulse"></span>
+              <span class="text-xs sm:text-sm font-bold tracking-wide text-m3-primary">#ConnectedBusinessEcosystem</span>
+              <span class="text-xs text-m3-on-surface-variant font-medium hidden sm:inline">• 01 / 04</span>
+            </div>
+
+            <!-- Dynamic Headline -->
+            <div class="space-y-2">
+              <p id="hero-kicker" class="text-sm sm:text-base font-bold uppercase tracking-[0.16em] text-m3-on-surface-variant">
+                One Vision. Multiple Ventures.
+              </p>
+              <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[60px] leading-[1.08] tracking-tight text-m3-on-surface">
+                <span data-i18n="hero_prefix">Membangun</span>
+                <span id="hero-dynamic-word" class="block text-m3-primary mt-1 transition-all duration-300">Masa Depan Terhubung.</span>
+              </h1>
+            </div>
+
+            <!-- Dynamic Subtitle -->
+            <p id="hero-desc" class="text-base sm:text-lg text-m3-on-surface-variant max-w-xl leading-relaxed">
+              Han's Corp. menghubungkan manusia, layanan, teknologi, dan peluang lintas industri untuk mendorong pertumbuhan bisnis yang berkelanjutan.
+            </p>
+
+            <!-- Action Buttons (Material 3 Filled & Tonal Pill Buttons) -->
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="#ekosistem" class="inline-flex items-center gap-2 bg-m3-primary hover:bg-m3-primary-hover text-white font-semibold px-7 py-3.5 rounded-full shadow-m3-2 hover:shadow-m3-3 transition-all duration-200">
+                <span data-i18n="hero_btn_explore">Jelajahi Ekosistem</span>
+                <span class="material-symbols-rounded text-[20px]">arrow_downward</span>
+              </a>
+              <a href="#tentang" class="inline-flex items-center gap-2 bg-white hover:bg-m3-secondary-container text-m3-on-surface border border-m3-outline-variant font-semibold px-6 py-3.5 rounded-full transition-all duration-200">
+                <span data-i18n="hero_btn_discover">Kenali Han's Corp.</span>
+                <span class="material-symbols-rounded text-[20px] text-m3-primary">arrow_forward</span>
+              </a>
+            </div>
+
+            <!-- Interactive Slide Pillar Switcher (Telkom 1/4 Business / Venture / Technology / Growth Tabs) -->
+            <div class="pt-6">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <button type="button" onclick="selectHeroSlide(0)" data-hero-tab="0" class="hero-tab group text-left p-3 rounded-2xl bg-white border border-m3-primary shadow-m3-1 transition-all">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[11px] font-bold text-m3-primary">01</span>
+                    <span class="material-symbols-rounded text-[16px] text-m3-primary">domain</span>
+                  </div>
+                  <p class="text-xs sm:text-sm font-bold text-m3-on-surface">Business</p>
+                  <div class="w-full h-1 bg-m3-surface-container-high rounded-full mt-2 overflow-hidden">
+                    <div class="hero-bar h-full bg-m3-primary rounded-full w-full"></div>
+                  </div>
+                </button>
+
+                <button type="button" onclick="selectHeroSlide(1)" data-hero-tab="1" class="hero-tab group text-left p-3 rounded-2xl bg-white/70 hover:bg-white border border-m3-outline-variant/70 transition-all">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[11px] font-bold text-m3-on-surface-variant">02</span>
+                    <span class="material-symbols-rounded text-[16px] text-m3-on-surface-variant">layers</span>
+                  </div>
+                  <p class="text-xs sm:text-sm font-bold text-m3-on-surface">Ventures</p>
+                  <div class="w-full h-1 bg-m3-surface-container-high rounded-full mt-2 overflow-hidden">
+                    <div class="hero-bar h-full bg-m3-primary rounded-full w-0"></div>
+                  </div>
+                </button>
+
+                <button type="button" onclick="selectHeroSlide(2)" data-hero-tab="2" class="hero-tab group text-left p-3 rounded-2xl bg-white/70 hover:bg-white border border-m3-outline-variant/70 transition-all">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[11px] font-bold text-m3-on-surface-variant">03</span>
+                    <span class="material-symbols-rounded text-[16px] text-m3-on-surface-variant">memory</span>
+                  </div>
+                  <p class="text-xs sm:text-sm font-bold text-m3-on-surface">Technology</p>
+                  <div class="w-full h-1 bg-m3-surface-container-high rounded-full mt-2 overflow-hidden">
+                    <div class="hero-bar h-full bg-m3-primary rounded-full w-0"></div>
+                  </div>
+                </button>
+
+                <button type="button" onclick="selectHeroSlide(3)" data-hero-tab="3" class="hero-tab group text-left p-3 rounded-2xl bg-white/70 hover:bg-white border border-m3-outline-variant/70 transition-all">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[11px] font-bold text-m3-on-surface-variant">04</span>
+                    <span class="material-symbols-rounded text-[16px] text-m3-on-surface-variant">trending_up</span>
+                  </div>
+                  <p class="text-xs sm:text-sm font-bold text-m3-on-surface">Growth</p>
+                  <div class="w-full h-1 bg-m3-surface-container-high rounded-full mt-2 overflow-hidden">
+                    <div class="hero-bar h-full bg-m3-primary rounded-full w-0"></div>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Material 3 Expressive Ecosystem Visual Hub -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-[32px] bg-m3-primary text-white p-6 sm:p-8 shadow-m3-3 overflow-hidden">
+              <!-- Subtle Red-on-Red SVG Concentric Network Graphic -->
+              <svg class="absolute -right-12 -top-12 w-72 h-72 text-white/10 pointer-events-none" viewBox="0 0 200 200" fill="none">
+                <circle cx="100" cy="100" r="90" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 6"/>
+                <circle cx="100" cy="100" r="64" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="100" cy="100" r="36" stroke="currentColor" stroke-width="2"/>
+              </svg>
+
+              <div class="relative z-10 space-y-6">
+                <!-- Card Top Header -->
+                <div class="flex items-center justify-between">
+                  <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm px-3.5 py-1.5 rounded-full text-xs font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-emerald-300"></span>
+                    <span>ECOSYSTEM ACTIVE</span>
+                  </div>
+                  <span class="font-display font-extrabold text-xl tracking-tight">H<sup class="text-xs">+</sup></span>
+                </div>
+
+                <!-- Dynamic Featured Card Title -->
+                <div>
+                  <p id="hero-card-badge" class="text-xs font-semibold uppercase tracking-widest text-white/80">CONNECTED BY PURPOSE</p>
+                  <h2 id="hero-card-title" class="font-display font-bold text-2xl sm:text-3xl mt-1 leading-snug">
+                    Built around ideas.<br />Driven by collaboration.
+                  </h2>
+                </div>
+
+                <!-- 3 Pillars Mini M3 Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-3">
+                  <div class="flex items-center gap-3.5 bg-white text-m3-on-surface p-3.5 rounded-[20px] shadow-sm">
+                    <div class="w-10 h-10 rounded-2xl bg-m3-primary-container text-m3-primary flex items-center justify-center shrink-0">
+                      <span class="material-symbols-rounded text-[22px]">diversity_3</span>
+                    </div>
+                    <div>
+                      <p class="text-xs font-bold uppercase tracking-wider text-m3-primary">People</p>
+                      <p class="text-sm font-semibold text-m3-on-surface">Ide menjadi aksi nyata</p>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-3.5 bg-white/95 text-m3-on-surface p-3.5 rounded-[20px] shadow-sm">
+                    <div class="w-10 h-10 rounded-2xl bg-m3-primary-container text-m3-primary flex items-center justify-center shrink-0">
+                      <span class="material-symbols-rounded text-[22px]">hub</span>
+                    </div>
+                    <div>
+                      <p class="text-xs font-bold uppercase tracking-wider text-m3-primary">Technology</p>
+                      <p class="text-sm font-semibold text-m3-on-surface">Solusi digital yang lebih cerdas</p>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-3.5 bg-white/95 text-m3-on-surface p-3.5 rounded-[20px] shadow-sm">
+                    <div class="w-10 h-10 rounded-2xl bg-m3-primary-container text-m3-primary flex items-center justify-center shrink-0">
+                      <span class="material-symbols-rounded text-[22px]">rocket_launch</span>
+                    </div>
+                    <div>
+                      <p class="text-xs font-bold uppercase tracking-wider text-m3-primary">Opportunity</p>
+                      <p class="text-sm font-semibold text-m3-on-surface">Pertumbuhan dibangun bersama</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Quick Direct Links -->
+                <div class="pt-2 flex items-center justify-between text-xs font-medium text-white/90 border-t border-white/20">
+                  <span>www.hanscorp.my.id</span>
+                  <button type="button" onclick="openPrudentialModal()" class="inline-flex items-center gap-1 font-bold hover:underline">
+                    Konsultasi Cepat <span class="material-symbols-rounded text-[16px]">arrow_forward</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- STICKY DISCOVERY RAIL (Telkom "Discover Our Company" Anchor Bar)      -->
+    <!-- ===================================================================== -->
+    <div class="sticky top-16 md:top-20 z-30 bg-white/95 backdrop-blur-md border-b border-m3-outline-variant/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center gap-3 py-3 overflow-x-auto no-scrollbar">
+          <span class="text-xs font-bold uppercase tracking-wider text-m3-on-surface-variant shrink-0 hidden sm:inline pr-2 border-r border-m3-outline-variant">
+            Discover Han's Corp.
+          </span>
+          <a href="#tentang" class="shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-m3-secondary-container text-m3-primary hover:bg-m3-primary hover:text-white transition-colors">
+            Tentang Kami
+          </a>
+          <a href="#dampak" class="shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-m3-on-surface-variant hover:bg-m3-surface-container-high hover:text-m3-on-surface transition-colors">
+            Han's Corp. dalam Angka
+          </a>
+          <a href="#ekosistem" class="shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-m3-on-surface-variant hover:bg-m3-surface-container-high hover:text-m3-on-surface transition-colors">
+            Ekosistem (07 Unit)
+          </a>
+          <a href="#nilai" class="shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-m3-on-surface-variant hover:bg-m3-surface-container-high hover:text-m3-on-surface transition-colors">
+            Pilar Nilai
+          </a>
+          <a href="#kemitraan" class="shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-m3-on-surface-variant hover:bg-m3-surface-container-high hover:text-m3-on-surface transition-colors">
+            Kemitraan
+          </a>
+          <a href="#kontak" class="shrink-0 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-m3-on-surface-variant hover:bg-m3-surface-container-high hover:text-m3-on-surface transition-colors">
+            Kontak & WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 01: WHO WE ARE & IMPACT METRICS (Telkom Corporate Intro)      -->
+    <!-- ===================================================================== -->
+    <section id="tentang" class="py-16 sm:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-14">
+          <div class="lg:col-span-6 space-y-3">
+            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-m3-primary bg-m3-primary-container/60 px-3.5 py-1.5 rounded-full">
+              01 — WHO WE ARE
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] leading-tight text-m3-on-surface">
+              Gambaran Lebih Besar.<br />
+              <span class="text-m3-primary">Satu Arah Bersama.</span>
+            </h2>
+          </div>
+          <div class="lg:col-span-6">
+            <p class="text-base sm:text-lg text-m3-on-surface-variant leading-relaxed">
+              <strong>Han's Corp.</strong> adalah ekosistem bisnis bertumbuh yang menyatukan berbagai kapabilitas ke dalam satu jaringan terhubung. Setiap unit usaha memiliki fokus spesialisnya masing-masing, dengan satu ambisi bersama: menciptakan nilai guna nyata dan membuka peluang baru bagi masyarakat dan mitra.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3 Core Cultural Values (Material 3 Elevated Tonal Cards) -->
+        <div class="grid md:grid-cols-3 gap-6">
+          <article class="group rounded-[28px] bg-m3-surface-container-low hover:bg-white border border-m3-outline-variant/60 hover:border-m3-primary/40 p-7 transition-all duration-300 hover:shadow-m3-2">
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-m3-primary text-white flex items-center justify-center shadow-m3-1 group-hover:scale-105 transition-transform">
+                <span class="material-symbols-rounded text-[28px]">volunteer_activism</span>
+              </div>
+              <span class="font-display font-extrabold text-3xl text-m3-primary/15 group-hover:text-m3-primary/30 transition-colors">01</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-m3-on-surface mb-2.5">People First</h3>
+            <p class="text-sm sm:text-base text-m3-on-surface-variant leading-relaxed">
+              Hubungan baik dan kepercayaan menjadi fondasi utama dari setiap kolaborasi bisnis yang bermakna dan tahan lama.
+            </p>
+          </article>
+
+          <article class="group rounded-[28px] bg-m3-surface-container-low hover:bg-white border border-m3-outline-variant/60 hover:border-m3-primary/40 p-7 transition-all duration-300 hover:shadow-m3-2">
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-m3-primary text-white flex items-center justify-center shadow-m3-1 group-hover:scale-105 transition-transform">
+                <span class="material-symbols-rounded text-[28px]">device_hub</span>
+              </div>
+              <span class="font-display font-extrabold text-3xl text-m3-primary/15 group-hover:text-m3-primary/30 transition-colors">02</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-m3-on-surface mb-2.5">Think Connected</h3>
+            <p class="text-sm sm:text-base text-m3-on-surface-variant leading-relaxed">
+              Kami melihat melampaui layanan tunggal—menghubungkan proteksi, properti, edukasi, hingga teknologi untuk menciptakan nilai tambah bersama.
+            </p>
+          </article>
+
+          <article class="group rounded-[28px] bg-m3-surface-container-low hover:bg-white border border-m3-outline-variant/60 hover:border-m3-primary/40 p-7 transition-all duration-300 hover:shadow-m3-2">
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-m3-primary text-white flex items-center justify-center shadow-m3-1 group-hover:scale-105 transition-transform">
+                <span class="material-symbols-rounded text-[28px]">moving</span>
+              </div>
+              <span class="font-display font-extrabold text-3xl text-m3-primary/15 group-hover:text-m3-primary/30 transition-colors">03</span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-m3-on-surface mb-2.5">Build Forward</h3>
+            <p class="text-sm sm:text-base text-m3-on-surface-variant leading-relaxed">
+              Kami terus belajar, beradaptasi dengan transformasi digital, dan meningkatkan kualitas layanan demi menyambut peluang masa depan.
+            </p>
+          </article>
+        </div>
+
+        <!-- Impact Numbers Band (Inspired by Telkom's Signature Highlight Metrics) -->
+        <div id="dampak" class="mt-14 rounded-[32px] bg-m3-primary text-white p-8 sm:p-10 lg:p-12 shadow-m3-3 relative overflow-hidden">
+          <div class="absolute right-0 top-0 bottom-0 w-1/2 bg-gradient-to-l from-black/15 to-transparent pointer-events-none"></div>
+          <div class="relative z-10 grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-4 space-y-2">
+              <p class="text-xs font-bold uppercase tracking-[0.18em] text-white/80">HAN'S CORP. UNTUK INDONESIA</p>
+              <h3 class="font-display font-extrabold text-2xl sm:text-3xl leading-tight">
+                Sinergi Nyata Lintas Sektor Strategis
+              </h3>
+            </div>
+            <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
+              <div class="bg-white/12 backdrop-blur-xs rounded-[24px] p-5 border border-white/15">
+                <p class="font-display font-extrabold text-3xl sm:text-4xl">07<span class="text-white/80">+</span></p>
+                <p class="text-xs sm:text-sm font-medium text-white/85 mt-1">Unit & Inisiatif Bisnis</p>
+              </div>
+              <div class="bg-white/12 backdrop-blur-xs rounded-[24px] p-5 border border-white/15">
+                <p class="font-display font-extrabold text-3xl sm:text-4xl">01</p>
+                <p class="text-xs sm:text-sm font-medium text-white/85 mt-1">Visi Ekosistem Terhubung</p>
+              </div>
+              <div class="bg-white/12 backdrop-blur-xs rounded-[24px] p-5 border border-white/15">
+                <p class="font-display font-extrabold text-3xl sm:text-4xl">7/7</p>
+                <p class="text-xs sm:text-sm font-medium text-white/85 mt-1">Pola Pikir Digital</p>
+              </div>
+              <div class="bg-white/12 backdrop-blur-xs rounded-[24px] p-5 border border-white/15">
+                <p class="font-display font-extrabold text-3xl sm:text-4xl">&infin;</p>
+                <p class="text-xs sm:text-sm font-medium text-white/85 mt-1">Ruang Kolaborasi</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 02: OUR ECOSYSTEM (TelkomGroup Portfolio + Material 3 Chips)  -->
+    <!-- ===================================================================== -->
+    <section id="ekosistem" class="py-16 sm:py-24 bg-m3-surface-container-low border-y border-m3-outline-variant/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header + Filter Chips -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="space-y-3 max-w-2xl">
+            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-m3-primary bg-m3-primary-container/80 px-3.5 py-1.5 rounded-full">
+              02 — OUR ECOSYSTEM
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] leading-tight text-m3-on-surface">
+              Kekuatan Berbeda.<br />
+              <span class="text-m3-primary">Satu Ekosistem Terpadu.</span>
+            </h2>
+            <p class="text-sm sm:text-base text-m3-on-surface-variant">
+              Jelajahi 7 lini usaha, layanan proteksi, properti, edukasi, perjalanan ibadah, komunitas, hingga teknologi yang terhubung dalam Han's Corp.
+            </p>
+          </div>
+
+          <!-- Material 3 Filter Chips -->
+          <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter kategori ekosistem">
+            <button type="button" onclick="filterEcosystem('all')" data-filter="all" class="eco-chip inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-m3-primary text-white shadow-m3-1 transition-all">
+              <span class="material-symbols-rounded text-[16px]">check</span>
+              Semua (07)
+            </button>
+            <button type="button" onclick="filterEcosystem('services')" data-filter="services" class="eco-chip inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-m3-on-surface-variant border border-m3-outline-variant hover:bg-m3-secondary-container transition-all">
+              Services
+            </button>
+            <button type="button" onclick="filterEcosystem('technology')" data-filter="technology" class="eco-chip inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-m3-on-surface-variant border border-m3-outline-variant hover:bg-m3-secondary-container transition-all">
+              Technology
+            </button>
+            <button type="button" onclick="filterEcosystem('lifestyle')" data-filter="lifestyle" class="eco-chip inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-m3-on-surface-variant border border-m3-outline-variant hover:bg-m3-secondary-container transition-all">
+              Lifestyle
+            </button>
+            <button type="button" onclick="filterEcosystem('career')" data-filter="career" class="eco-chip inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-m3-on-surface-variant border border-m3-outline-variant hover:bg-m3-secondary-container transition-all">
+              Career
+            </button>
+          </div>
+        </div>
+
+        <!-- Ecosystem Cards Grid -->
+        <div id="ecosystem-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- 01 / PRUDENTIAL (Featured Flagship Card) -->
+          <article data-category="services" class="eco-card group relative flex flex-col justify-between rounded-[28px] bg-white border border-m3-outline-variant/70 hover:border-m3-primary p-7 shadow-m3-1 hover:shadow-m3-3 transition-all duration-300">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="text-xs font-bold tracking-wider uppercase text-m3-primary bg-m3-primary-container/70 px-3 py-1 rounded-full">01 / Financial</span>
+                <div class="w-12 h-12 rounded-2xl bg-m3-surface-container-low text-m3-primary flex items-center justify-center group-hover:bg-m3-primary group-hover:text-white transition-colors">
+                  <span class="material-symbols-rounded text-[26px]">shield_with_heart</span>
+                </div>
+              </div>
+              <h3 class="font-display font-extrabold text-2xl text-m3-on-surface group-hover:text-m3-primary transition-colors">Prudential</h3>
+              <p class="text-xs font-semibold uppercase tracking-wider text-m3-on-surface-variant mt-1">Protection & Financial Planning</p>
+              <p class="text-sm text-m3-on-surface-variant mt-3 leading-relaxed">
+                Layanan proteksi kesehatan, penyakit kritis, asuransi jiwa, dan perencanaan finansial terpercaya bersama tenaga pemasar resmi.
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-m3-outline-variant/50 flex items-center justify-between">
+              <button type="button" onclick="openPrudentialModal()" class="w-full inline-flex items-center justify-center gap-2 bg-m3-primary hover:bg-m3-primary-hover text-white text-sm font-semibold py-3 px-5 rounded-full transition-colors shadow-m3-1">
+                <span>Isi Form Konsultasi</span>
+                <span class="material-symbols-rounded text-[18px]">north_east</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 02 / BRIGHTON (Featured Flagship Card) -->
+          <article data-category="services" class="eco-card group relative flex flex-col justify-between rounded-[28px] bg-white border border-m3-outline-variant/70 hover:border-m3-primary p-7 shadow-m3-1 hover:shadow-m3-3 transition-all duration-300">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="text-xs font-bold tracking-wider uppercase text-m3-primary bg-m3-primary-container/70 px-3 py-1 rounded-full">02 / Property</span>
+                <div class="w-12 h-12 rounded-2xl bg-m3-surface-container-low text-m3-primary flex items-center justify-center group-hover:bg-m3-primary group-hover:text-white transition-colors">
+                  <span class="material-symbols-rounded text-[26px]">real_estate_agent</span>
+                </div>
+              </div>
+              <h3 class="font-display font-extrabold text-2xl text-m3-on-surface group-hover:text-m3-primary transition-colors">Brighton</h3>
+              <p class="text-xs font-semibold uppercase tracking-wider text-m3-on-surface-variant mt-1">Real Estate Solutions</p>
+              <p class="text-sm text-m3-on-surface-variant mt-3 leading-relaxed">
+                Solusi properti 2 arah: jelajahi ribuan listing terverifikasi beserta simulasi KPR, atau titip jual/sewa properti Anda via Brighton App.
+              </p>
+              <a href="https://www.brighton.co.id/raihancahtrarizqyprianpratama" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-m3-primary hover:underline mt-3 break-all">
+                <span class="material-symbols-rounded text-[15px] shrink-0">link</span>
+                <span>brighton.co.id/raihancahtrarizqyprianpratama</span>
+              </a>
+            </div>
+            <div class="mt-6 pt-5 border-t border-m3-outline-variant/50 flex items-center gap-2">
+              <a href="https://www.brighton.co.id/raihancahtrarizqyprianpratama" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-m3-primary hover:bg-m3-primary-hover text-white text-sm font-semibold py-3 px-4 rounded-full transition-colors shadow-m3-1">
+                <span>Kunjungi Situs</span>
+                <span class="material-symbols-rounded text-[18px]">north_east</span>
+              </a>
+              <button type="button" onclick="openBrightonModal('titip')" class="inline-flex items-center justify-center gap-1 bg-m3-secondary-container hover:bg-m3-primary-container text-m3-primary text-xs sm:text-sm font-semibold py-3 px-4 rounded-full transition-colors" title="Form Titip Jual / Sewa">
+                <span>Titip</span>
+                <span class="material-symbols-rounded text-[17px]">edit_note</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 03 / GENERATION ACADEMY -->
+          <article data-category="services lifestyle" class="eco-card group relative flex flex-col justify-between rounded-[28px] bg-white border border-m3-outline-variant/70 hover:border-m3-primary p-7 shadow-m3-1 hover:shadow-m3-3 transition-all duration-300">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="text-xs font-bold tracking-wider uppercase text-m3-on-surface-variant bg-m3-surface-container px-3 py-1 rounded-full">03 / Education</span>
+                <div class="w-12 h-12 rounded-2xl bg-m3-surface-container-low text-m3-primary flex items-center justify-center group-hover:bg-m3-primary group-hover:text-white transition-colors">
+                  <span class="material-symbols-rounded text-[26px]">school</span>
+                </div>
+              </div>
+              <h3 class="font-display font-extrabold text-2xl text-m3-on-surface group-hover:text-m3-primary transition-colors">Generation Academy</h3>
+              <p class="text-xs font-semibold uppercase tracking-wider text-m3-on-surface-variant mt-1">Education & Academic Development</p>
+              <p class="text-sm text-m3-on-surface-variant mt-3 leading-relaxed">
+                Program pembelajaran terstruktur dan pengembangan akademik untuk mempersiapkan generasi unggul yang adaptif di era modern.
+              </p>
+              <a href="https://getwestra.com/generationacademy" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-m3-primary hover:underline mt-3 break-all">
+                <span class="material-symbols-rounded text-[15px] shrink-0">link</span>
+                <span>getwestra.com/generationacademy</span>
+              </a>
+            </div>
+            <div class="mt-6 pt-5 border-t border-m3-outline-variant/50 flex items-center gap-2">
+              <a href="https://getwestra.com/generationacademy" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-m3-secondary-container hover:bg-m3-primary text-m3-primary hover:text-white text-sm font-semibold py-3 px-4 rounded-full transition-colors">
+                <span>Kunjungi Situs</span>
+                <span class="material-symbols-rounded text-[18px]">north_east</span>
+              </a>
+              <button type="button" onclick="openVentureModal('generation')" aria-label="Detail Generation Academy" class="w-11 h-11 rounded-full bg-m3-surface-container hover:bg-m3-surface-container-high text-m3-on-surface-variant flex items-center justify-center shrink-0 transition-colors">
+                <span class="material-symbols-rounded text-[20px]">info</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 04 / TANUR MUTHMAINNAH -->
+          <article data-category="lifestyle services" class="eco-card group relative flex flex-col justify-between rounded-[28px] bg-white border border-m3-outline-variant/70 hover:border-m3-primary p-7 shadow-m3-1 hover:shadow-m3-3 transition-all duration-300">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="text-xs font-bold tracking-wider uppercase text-m3-on-surface-variant bg-m3-surface-container px-3 py-1 rounded-full">04 / Travel</span>
+                <div class="w-12 h-12 rounded-2xl bg-m3-surface-container-low text-m3-primary flex items-center justify-center group-hover:bg-m3-primary group-hover:text-white transition-colors">
+                  <span class="material-symbols-rounded text-[26px]">flight_takeoff</span>
+                </div>
+              </div>
+              <h3 class="font-display font-extrabold text-2xl text-m3-on-surface group-hover:text-m3-primary transition-colors">Tanur Muthmainnah</h3>
+              <p class="text-xs font-semibold uppercase tracking-wider text-m3-on-surface-variant mt-1">Hajj, Umrah & Spiritual Journeys</p>
+              <p class="text-sm text-m3-on-surface-variant mt-3 leading-relaxed">
+                Pendampingan perjalanan ibadah Haji, Umrah, dan wisata religi yang amanah, nyaman, serta terorganisir secara profesional.
+              </p>
+              <a href="https://tanurmuthmainnah.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-m3-primary hover:underline mt-3 break-all">
+                <span class="material-symbols-rounded text-[15px] shrink-0">link</span>
+                <span>tanurmuthmainnah.com</span>
+              </a>
+            </div>
+            <div class="mt-6 pt-5 border-t border-m3-outline-variant/50 flex items-center gap-2">
+              <a href="https://tanurmuthmainnah.com" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-m3-secondary-container hover:bg-m3-primary text-m3-primary hover:text-white text-sm font-semibold py-3 px-4 rounded-full transition-colors">
+                <span>Kunjungi Situs</span>
+                <span class="material-symbols-rounded text-[18px]">north_east</span>
+              </a>
+              <button type="button" onclick="openVentureModal('tanur')" aria-label="Detail Tanur Muthmainnah" class="w-11 h-11 rounded-full bg-m3-surface-container hover:bg-m3-surface-container-high text-m3-on-surface-variant flex items-center justify-center shrink-0 transition-colors">
+                <span class="material-symbols-rounded text-[20px]">info</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 05 / NONGKRONG ACADEMY -->
+          <article data-category="lifestyle" class="eco-card group relative flex flex-col justify-between rounded-[28px] bg-white border border-m3-outline-variant/70 hover:border-m3-primary p-7 shadow-m3-1 hover:shadow-m3-3 transition-all duration-300">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="text-xs font-bold tracking-wider uppercase text-m3-on-surface-variant bg-m3-surface-container px-3 py-1 rounded-full">05 / Community</span>
+                <div class="w-12 h-12 rounded-2xl bg-m3-surface-container-low text-m3-primary flex items-center justify-center group-hover:bg-m3-primary group-hover:text-white transition-colors">
+                  <span class="material-symbols-rounded text-[26px]">groups</span>
+                </div>
+              </div>
+              <h3 class="font-display font-extrabold text-2xl text-m3-on-surface group-hover:text-m3-primary transition-colors">Nongkrong Academy</h3>
+              <p class="text-xs font-semibold uppercase tracking-wider text-m3-on-surface-variant mt-1">Community & Self-Development</p>
+              <p class="text-sm text-m3-on-surface-variant mt-3 leading-relaxed">
+                Ruang komunitas kolaboratif untuk bertukar wawasan, mengasah keterampilan praktis, dan membangun jejaring produktif.
+              </p>
+              <a href="https://nongkrongacademy.tujuhub.id/level-1-entrepreneur" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-m3-primary hover:underline mt-3 break-all">
+                <span class="material-symbols-rounded text-[15px] shrink-0">link</span>
+                <span>nongkrongacademy.tujuhub.id/level-1-entrepreneur</span>
+              </a>
+            </div>
+            <div class="mt-6 pt-5 border-t border-m3-outline-variant/50 flex items-center gap-2">
+              <a href="https://nongkrongacademy.tujuhub.id/level-1-entrepreneur" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-m3-secondary-container hover:bg-m3-primary text-m3-primary hover:text-white text-sm font-semibold py-3 px-4 rounded-full transition-colors">
+                <span>Kunjungi Situs</span>
+                <span class="material-symbols-rounded text-[18px]">north_east</span>
+              </a>
+              <button type="button" onclick="openVentureModal('nongkrong')" aria-label="Detail Nongkrong Academy" class="w-11 h-11 rounded-full bg-m3-surface-container hover:bg-m3-surface-container-high text-m3-on-surface-variant flex items-center justify-center shrink-0 transition-colors">
+                <span class="material-symbols-rounded text-[20px]">info</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 06 / EXA.ID -->
+          <article data-category="technology" class="eco-card group relative flex flex-col justify-between rounded-[28px] bg-white border border-m3-outline-variant/70 hover:border-m3-primary p-7 shadow-m3-1 hover:shadow-m3-3 transition-all duration-300">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="text-xs font-bold tracking-wider uppercase text-m3-primary bg-m3-primary-container/70 px-3 py-1 rounded-full">06 / Tech & IT</span>
+                <div class="w-12 h-12 rounded-2xl bg-m3-surface-container-low text-m3-primary flex items-center justify-center group-hover:bg-m3-primary group-hover:text-white transition-colors">
+                  <span class="material-symbols-rounded text-[26px]">developer_board</span>
+                </div>
+              </div>
+              <h3 class="font-display font-extrabold text-2xl text-m3-on-surface group-hover:text-m3-primary transition-colors">EXA.ID</h3>
+              <p class="text-xs font-semibold uppercase tracking-wider text-m3-on-surface-variant mt-1">Hardware, Software & Digital Agency</p>
+              <p class="text-sm text-m3-on-surface-variant mt-3 leading-relaxed">
+                Solusi agensi digital, pengembangan perangkat lunak, infrastruktur IT, serta pengadaan perangkat komputasi modern untuk bisnis.
+              </p>
+              <a href="https://raihancahtra26.github.io/simservice/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-m3-primary hover:underline mt-3 break-all">
+                <span class="material-symbols-rounded text-[15px] shrink-0">link</span>
+                <span>raihancahtra26.github.io/simservice</span>
+              </a>
+            </div>
+            <div class="mt-6 pt-5 border-t border-m3-outline-variant/50 flex items-center gap-2">
+              <a href="https://raihancahtra26.github.io/simservice/" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-m3-secondary-container hover:bg-m3-primary text-m3-primary hover:text-white text-sm font-semibold py-3 px-4 rounded-full transition-colors">
+                <span>Kunjungi Situs</span>
+                <span class="material-symbols-rounded text-[18px]">north_east</span>
+              </a>
+              <button type="button" onclick="openVentureModal('exa')" aria-label="Detail EXA.ID" class="w-11 h-11 rounded-full bg-m3-surface-container hover:bg-m3-surface-container-high text-m3-on-surface-variant flex items-center justify-center shrink-0 transition-colors">
+                <span class="material-symbols-rounded text-[20px]">info</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 07 / KARIR (Wide Banner Card spanning cleanly on desktop) -->
+          <article data-category="career" class="eco-card sm:col-span-2 lg:col-span-3 group rounded-[28px] bg-white border border-m3-outline-variant/70 hover:border-m3-primary p-7 sm:p-8 shadow-m3-1 hover:shadow-m3-2 transition-all duration-300">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div class="flex items-start sm:items-center gap-5">
+                <div class="w-16 h-16 rounded-[22px] bg-m3-primary-container text-m3-primary flex items-center justify-center shrink-0 group-hover:bg-m3-primary group-hover:text-white transition-colors">
+                  <span class="material-symbols-rounded text-[32px]">work_history</span>
+                </div>
+                <div>
+                  <span class="text-xs font-bold tracking-wider uppercase text-m3-primary">07 / Career & Talent Network</span>
+                  <h3 class="font-display font-extrabold text-2xl text-m3-on-surface mt-0.5">Karir di Ekosistem Han's Corp.</h3>
+                  <p class="text-sm text-m3-on-surface-variant mt-1 max-w-2xl">
+                    Temukan peluang karir, jejaring talenta profesional, dan kesempatan bertumbuh bersama berbagai lini bisnis terhubung kami.
+                  </p>
+                  <a href="https://indokerja.id/companies/hanscorp" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-m3-primary hover:underline mt-2 break-all">
+                    <span class="material-symbols-rounded text-[15px] shrink-0">link</span>
+                    <span>indokerja.id/companies/hanscorp</span>
+                  </a>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                <a href="https://indokerja.id/companies/hanscorp" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-m3-primary hover:bg-m3-primary-hover text-white text-sm font-semibold py-3.5 px-7 rounded-full shadow-m3-1 transition-all">
+                  <span>Lihat Peluang Karir</span>
+                  <span class="material-symbols-rounded text-[18px]">north_east</span>
+                </a>
+                <button type="button" onclick="openVentureModal('karir')" class="inline-flex items-center justify-center gap-1.5 bg-m3-surface-container hover:bg-m3-surface-container-high text-m3-on-surface text-sm font-semibold py-3.5 px-5 rounded-full transition-colors">
+                  <span class="material-symbols-rounded text-[18px]">info</span>
+                  <span>Detail</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 / GENERATION ACADEMY -->
+          <article data-category="services lifestyle" class="eco-card group relative flex flex-col justify-between rounded-[28px] bg-white border border-m3-outline-variant/70 hover:border-m3-primary p-7 shadow-m3-1 hover:shadow-m3-3 transition-all duration-300">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="text-xs font-bold tracking-wider uppercase text-m3-on-surface-variant bg-m3-surface-container px-3 py-1 rounded-full">03 / Education</span>
+                <div class="w-12 h-12 rounded-2xl bg-m3-surface-container-low text-m3-primary flex items-center justify-center group-hover:bg-m3-primary group-hover:text-white transition-colors">
+                  <span class="material-symbols-rounded text-[26px]">school</span>
+                </div>
+              </div>
+              <h3 class="font-display font-extrabold text-2xl text-m3-on-surface group-hover:text-m3-primary transition-colors">Generation Academy</h3>
+              <p class="text-xs font-semibold uppercase tracking-wider text-m3-on-surface-variant mt-1">Education & Academic Development</p>
+              <p class="text-sm text-m3-on-surface-variant mt-3 leading-relaxed">
+                Program pembelajaran terstruktur dan pengembangan akademik untuk mempersiapkan generasi unggul yang adaptif di era modern.
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-m3-outline-variant/50">
+              <button type="button" onclick="openVentureModal('generation')" class="w-full inline-flex items-center justify-center gap-2 bg-m3-secondary-container hover:bg-m3-primary text-m3-primary hover:text-white text-sm font-semibold py-3 px-5 rounded-full transition-colors">
+                <span>Eksplorasi Unit</span>
+                <span class="material-symbols-rounded text-[18px]">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 04 / TANUR MUTHMAINNAH -->
+          <article data-category="lifestyle services" class="eco-card group relative flex flex-col justify-between rounded-[28px] bg-white border border-m3-outline-variant/70 hover:border-m3-primary p-7 shadow-m3-1 hover:shadow-m3-3 transition-all duration-300">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="text-xs font-bold tracking-wider uppercase text-m3-on-surface-variant bg-m3-surface-container px-3 py-1 rounded-full">04 / Travel</span>
+                <div class="w-12 h-12 rounded-2xl bg-m3-surface-container-low text-m3-primary flex items-center justify-center group-hover:bg-m3-primary group-hover:text-white transition-colors">
+                  <span class="material-symbols-rounded text-[26px]">flight_takeoff</span>
+                </div>
+              </div>
+              <h3 class="font-display font-extrabold text-2xl text-m3-on-surface group-hover:text-m3-primary transition-colors">Tanur Muthmainnah</h3>
+              <p class="text-xs font-semibold uppercase tracking-wider text-m3-on-surface-variant mt-1">Hajj, Umrah & Spiritual Journeys</p>
+              <p class="text-sm text-m3-on-surface-variant mt-3 leading-relaxed">
+                Pendampingan perjalanan ibadah Haji, Umrah, dan wisata religi yang amanah, nyaman, serta terorganisir secara profesional.
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-m3-outline-variant/50">
+              <button type="button" onclick="openVentureModal('tanur')" class="w-full inline-flex items-center justify-center gap-2 bg-m3-secondary-container hover:bg-m3-primary text-m3-primary hover:text-white text-sm font-semibold py-3 px-5 rounded-full transition-colors">
+                <span>Eksplorasi Unit</span>
+                <span class="material-symbols-rounded text-[18px]">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 05 / NONGKRONG ACADEMY -->
+          <article data-category="lifestyle" class="eco-card group relative flex flex-col justify-between rounded-[28px] bg-white border border-m3-outline-variant/70 hover:border-m3-primary p-7 shadow-m3-1 hover:shadow-m3-3 transition-all duration-300">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="text-xs font-bold tracking-wider uppercase text-m3-on-surface-variant bg-m3-surface-container px-3 py-1 rounded-full">05 / Community</span>
+                <div class="w-12 h-12 rounded-2xl bg-m3-surface-container-low text-m3-primary flex items-center justify-center group-hover:bg-m3-primary group-hover:text-white transition-colors">
+                  <span class="material-symbols-rounded text-[26px]">groups</span>
+                </div>
+              </div>
+              <h3 class="font-display font-extrabold text-2xl text-m3-on-surface group-hover:text-m3-primary transition-colors">Nongkrong Academy</h3>
+              <p class="text-xs font-semibold uppercase tracking-wider text-m3-on-surface-variant mt-1">Community & Self-Development</p>
+              <p class="text-sm text-m3-on-surface-variant mt-3 leading-relaxed">
+                Ruang komunitas kolaboratif untuk bertukar wawasan, mengasah keterampilan praktis, dan membangun jejaring produktif.
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-m3-outline-variant/50">
+              <button type="button" onclick="openVentureModal('nongkrong')" class="w-full inline-flex items-center justify-center gap-2 bg-m3-secondary-container hover:bg-m3-primary text-m3-primary hover:text-white text-sm font-semibold py-3 px-5 rounded-full transition-colors">
+                <span>Eksplorasi Unit</span>
+                <span class="material-symbols-rounded text-[18px]">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 06 / EXA.ID -->
+          <article data-category="technology" class="eco-card group relative flex flex-col justify-between rounded-[28px] bg-white border border-m3-outline-variant/70 hover:border-m3-primary p-7 shadow-m3-1 hover:shadow-m3-3 transition-all duration-300">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <span class="text-xs font-bold tracking-wider uppercase text-m3-primary bg-m3-primary-container/70 px-3 py-1 rounded-full">06 / Tech & IT</span>
+                <div class="w-12 h-12 rounded-2xl bg-m3-surface-container-low text-m3-primary flex items-center justify-center group-hover:bg-m3-primary group-hover:text-white transition-colors">
+                  <span class="material-symbols-rounded text-[26px]">developer_board</span>
+                </div>
+              </div>
+              <h3 class="font-display font-extrabold text-2xl text-m3-on-surface group-hover:text-m3-primary transition-colors">EXA.ID</h3>
+              <p class="text-xs font-semibold uppercase tracking-wider text-m3-on-surface-variant mt-1">Hardware, Software & Digital Agency</p>
+              <p class="text-sm text-m3-on-surface-variant mt-3 leading-relaxed">
+                Solusi agensi digital, pengembangan perangkat lunak, infrastruktur IT, serta pengadaan perangkat komputasi modern untuk bisnis.
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-m3-outline-variant/50">
+              <button type="button" onclick="openVentureModal('exa')" class="w-full inline-flex items-center justify-center gap-2 bg-m3-secondary-container hover:bg-m3-primary text-m3-primary hover:text-white text-sm font-semibold py-3 px-5 rounded-full transition-colors">
+                <span>Eksplorasi Unit</span>
+                <span class="material-symbols-rounded text-[18px]">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 07 / KARIR (Wide Banner Card spanning cleanly on desktop) -->
+          <article data-category="career" class="eco-card sm:col-span-2 lg:col-span-3 group rounded-[28px] bg-white border border-m3-outline-variant/70 hover:border-m3-primary p-7 sm:p-8 shadow-m3-1 hover:shadow-m3-2 transition-all duration-300">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div class="flex items-start sm:items-center gap-5">
+                <div class="w-16 h-16 rounded-[22px] bg-m3-primary-container text-m3-primary flex items-center justify-center shrink-0 group-hover:bg-m3-primary group-hover:text-white transition-colors">
+                  <span class="material-symbols-rounded text-[32px]">work_history</span>
+                </div>
+                <div>
+                  <span class="text-xs font-bold tracking-wider uppercase text-m3-primary">07 / Career & Talent Network</span>
+                  <h3 class="font-display font-extrabold text-2xl text-m3-on-surface mt-0.5">Karir di Ekosistem Han's Corp.</h3>
+                  <p class="text-sm text-m3-on-surface-variant mt-1 max-w-2xl">
+                    Temukan peluang karir, jejaring talenta profesional, dan kesempatan bertumbuh bersama berbagai lini bisnis terhubung kami.
+                  </p>
+                </div>
+              </div>
+              <button type="button" onclick="openVentureModal('karir')" class="shrink-0 inline-flex items-center justify-center gap-2 bg-m3-primary hover:bg-m3-primary-hover text-white text-sm font-semibold py-3.5 px-7 rounded-full shadow-m3-1 transition-all">
+                <span>Lihat Peluang Karir</span>
+                <span class="material-symbols-rounded text-[18px]">north_east</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+
+        <p class="text-xs text-m3-on-surface-variant mt-6 text-center sm:text-left">
+          *Nama, kategori, dan deskripsi unit usaha dapat disesuaikan dengan struktur bisnis resmi Han's Corp.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 03: HOW WE CREATE VALUE (Telkom Transformation Pillars Style) -->
+    <!-- ===================================================================== -->
+    <section id="nilai" class="py-16 sm:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl space-y-3 mb-12">
+          <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-m3-primary bg-m3-primary-container/60 px-3.5 py-1.5 rounded-full">
+            03 — HOW WE CREATE VALUE
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] leading-tight text-m3-on-surface">
+            Lebih dari Sekadar Jaringan.<br />
+            <span class="text-m3-primary">Platform untuk Kemajuan.</span>
+          </h2>
+          <p class="text-base text-m3-on-surface-variant leading-relaxed">
+            Kami mempertemukan orang-orang dan kapabilitas yang tepat untuk mengubah setiap peluang menjadi hasil yang terukur dan praktis.
+          </p>
+        </div>
+
+        <!-- Interactive Material 3 Stepped Pillars -->
+        <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Left: Selector Steps -->
+          <div class="lg:col-span-5 space-y-3">
+            <button type="button" onclick="selectValuePillar(0)" data-pillar="0" class="pillar-btn w-full text-left p-5 rounded-[24px] bg-m3-primary text-white shadow-m3-2 transition-all">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-widest opacity-80">01 / CONNECT</span>
+                <span class="material-symbols-rounded">handshake</span>
+              </div>
+              <h3 class="font-display font-bold text-xl mt-2">Business Collaboration</h3>
+              <p class="text-sm opacity-90 mt-1">Menghubungkan pelanggan, mitra, dan kapabilitas lintas industri.</p>
+            </button>
+
+            <button type="button" onclick="selectValuePillar(1)" data-pillar="1" class="pillar-btn w-full text-left p-5 rounded-[24px] bg-m3-surface-container-low hover:bg-m3-surface-container text-m3-on-surface border border-m3-outline-variant/60 transition-all">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-widest text-m3-primary">02 / ENABLE</span>
+                <span class="material-symbols-rounded text-m3-primary">auto_awesome</span>
+              </div>
+              <h3 class="font-display font-bold text-xl mt-2">Digital Solutions</h3>
+              <p class="text-sm text-m3-on-surface-variant mt-1">Teknologi & otomasi untuk akses layanan yang lebih efisien.</p>
+            </button>
+
+            <button type="button" onclick="selectValuePillar(2)" data-pillar="2" class="pillar-btn w-full text-left p-5 rounded-[24px] bg-m3-surface-container-low hover:bg-m3-surface-container text-m3-on-surface border border-m3-outline-variant/60 transition-all">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-widest text-m3-primary">03 / GROW</span>
+                <span class="material-symbols-rounded text-m3-primary">trending_up</span>
+              </div>
+              <h3 class="font-display font-bold text-xl mt-2">Partnership Opportunities</h3>
+              <p class="text-sm text-m3-on-surface-variant mt-1">Membangun relasi untuk pertumbuhan berkelanjutan bersama.</p>
+            </button>
+          </div>
+
+          <!-- Right: Interactive Showcase Surface -->
+          <div class="lg:col-span-7 rounded-[32px] bg-m3-surface-container border border-m3-outline-variant/60 p-7 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+            <div class="absolute -bottom-16 -right-16 w-64 h-64 rounded-full bg-m3-primary/10 pointer-events-none"></div>
+            <div class="relative z-10 space-y-5">
+              <div class="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-m3-outline-variant/60 shadow-xs">
+                <span id="pillar-icon" class="material-symbols-rounded text-m3-primary text-[20px]">handshake</span>
+                <span id="pillar-tag" class="text-xs font-bold uppercase tracking-wider text-m3-primary">H AI+ • PILAR 01 / CONNECT</span>
+              </div>
+              <h3 id="pillar-title" class="font-display font-extrabold text-2xl sm:text-3xl text-m3-on-surface leading-tight">
+                Menyatukan Potensi Lintas Industri dalam Satu Pintu
+              </h3>
+              <p id="pillar-desc" class="text-base text-m3-on-surface-variant leading-relaxed">
+                Melalui jaringan Han's Corp., kebutuhan individu maupun korporasi — mulai dari proteksi finansial, aset properti, hingga solusi teknologi — dapat saling terhubung tanpa sekat untuk mempercepat eksekusi bisnis.
+              </p>
+
+              <!-- Bullet Highlights -->
+              <div id="pillar-points" class="grid sm:grid-cols-2 gap-3 pt-2">
+                <div class="flex items-start gap-3 bg-white p-4 rounded-2xl border border-m3-outline-variant/40">
+                  <span class="material-symbols-rounded text-m3-primary text-[20px] mt-0.5">check_circle</span>
+                  <span class="text-sm font-medium text-m3-on-surface">Sinergi B2C & B2B antar 7 unit usaha aktif</span>
+                </div>
+                <div class="flex items-start gap-3 bg-white p-4 rounded-2xl border border-m3-outline-variant/40">
+                  <span class="material-symbols-rounded text-m3-primary text-[20px] mt-0.5">check_circle</span>
+                  <span class="text-sm font-medium text-m3-on-surface">Akses langsung ke konsultan & praktisi ahli</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative z-10 mt-8 pt-6 border-t border-m3-outline-variant/60 flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-2 text-xs font-semibold text-m3-on-surface-variant">
+                <span class="w-2 h-2 rounded-full bg-m3-primary"></span>
+                Han's Corp. Value Framework
+              </div>
+              <a href="#kontak" class="inline-flex items-center gap-1.5 text-sm font-bold text-m3-primary hover:underline">
+                Diskusikan Kolaborasi <span class="material-symbols-rounded text-[18px]">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 04: PARTNERSHIP CTA BANNER                                    -->
+    <!-- ===================================================================== -->
+    <section id="kemitraan" class="py-10 sm:py-16 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-[36px] bg-gradient-to-r from-m3-primary via-[#B31523] to-[#8C0E19] text-white p-8 sm:p-12 lg:p-16 shadow-m3-3 relative overflow-hidden">
+          <svg class="absolute right-0 top-0 h-full w-auto text-white/10 pointer-events-none" viewBox="0 0 400 300" fill="none">
+            <circle cx="320" cy="150" r="140" stroke="currentColor" stroke-width="2" />
+            <circle cx="320" cy="150" r="95" stroke="currentColor" stroke-width="2" stroke-dasharray="8 8" />
+            <circle cx="320" cy="150" r="50" fill="currentColor" />
+          </svg>
+
+          <div class="relative z-10 max-w-2xl space-y-5">
+            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] bg-white/15 px-4 py-1.5 rounded-full">
+              04 — LET'S BUILD TOGETHER
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-tight">
+              Hal-hal Hebat Terjadi Saat Kita Terhubung.
+            </h2>
+            <p class="text-base sm:text-lg text-white/90 leading-relaxed">
+              Punya ide segar, peluang bisnis strategis, atau rencana kemitraan? Mari mulai percakapan bersama tim Han's Corp. sekarang.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="#kontak" class="inline-flex items-center gap-2 bg-white text-m3-primary hover:bg-m3-primary-container font-bold px-7 py-3.5 rounded-full shadow-md transition-all">
+                <span>Mulai Percakapan</span>
+                <span class="material-symbols-rounded text-[20px]">north_east</span>
+              </a>
+              <a href="https://wa.me/6285729637865?text=Halo%20Han's%20Corp.,%20saya%20tertarik%20untuk%20berdiskusi%20mengenai%20peluang%20kemitraan." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white border border-white/30 font-semibold px-6 py-3.5 rounded-full transition-all">
+                <span class="material-symbols-rounded text-[20px]">chat</span>
+                <span>WhatsApp Langsung</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 05: CONTACT & WHATSAPP HUB (Material 3 Outlined Fields)       -->
+    <!-- ===================================================================== -->
+    <section id="kontak" class="py-16 sm:py-24 bg-m3-surface-container-low border-t border-m3-outline-variant/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+          <!-- Left Info Column -->
+          <div class="lg:col-span-5 space-y-6">
+            <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-m3-primary bg-m3-primary-container/80 px-3.5 py-1.5 rounded-full">
+              05 — CONTACT
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-m3-on-surface leading-tight">
+              Mari Wujudkan Sesuatu yang <span class="text-m3-primary">Berdampak.</span>
+            </h2>
+            <p class="text-base text-m3-on-surface-variant leading-relaxed">
+              Ceritakan kebutuhan atau rencana yang ingin Anda bangun. Tim kami akan mengarahkan pertanyaan Anda ke unit ekosistem yang paling tepat.
+            </p>
+
+            <!-- Contact Info Cards -->
+            <div class="space-y-3 pt-2">
+              <div class="flex items-center gap-4 p-4 rounded-[24px] bg-white border border-m3-outline-variant/60 shadow-xs">
+                <div class="w-12 h-12 rounded-2xl bg-m3-primary-container text-m3-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-rounded text-[24px]">call</span>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <p class="text-xs font-bold uppercase tracking-wider text-m3-on-surface-variant">WhatsApp Resmi</p>
+                  <p class="text-base font-bold text-m3-on-surface truncate">0857 2963 7865</p>
+                </div>
+                <button type="button" onclick="copyText('085729637865', 'Nomor WhatsApp berhasil disalin!')" class="w-10 h-10 rounded-full hover:bg-m3-surface-container flex items-center justify-center text-m3-primary" title="Salin nomor">
+                  <span class="material-symbols-rounded text-[20px]">content_copy</span>
+                </button>
+              </div>
+
+              <div class="flex items-center gap-4 p-4 rounded-[24px] bg-white border border-m3-outline-variant/60 shadow-xs">
+                <div class="w-12 h-12 rounded-2xl bg-m3-primary-container text-m3-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-rounded text-[24px]">language</span>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <p class="text-xs font-bold uppercase tracking-wider text-m3-on-surface-variant">Official Website</p>
+                  <a href="https://www.hanscorp.my.id/" target="_blank" rel="noopener noreferrer" class="text-base font-bold text-m3-primary hover:underline truncate block">www.hanscorp.my.id</a>
+                </div>
+                <span class="material-symbols-rounded text-m3-on-surface-variant text-[20px]">north_east</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Form Column (Material 3 Elevated Card) -->
+          <div class="lg:col-span-7">
+            <form id="contact-form" onsubmit="handleMainContactSubmit(event)" class="rounded-[32px] bg-white border border-m3-outline-variant/70 p-6 sm:p-8 lg:p-10 shadow-m3-2 space-y-5">
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="c-name" class="block text-xs font-bold uppercase tracking-wider text-m3-on-surface-variant mb-2">Nama Lengkap *</label>
+                  <input id="c-name" type="text" required placeholder="Masukkan nama Anda" class="w-full px-4 py-3.5 rounded-2xl bg-m3-surface-container-low border border-m3-outline-variant focus:border-m3-primary focus:ring-2 focus:ring-m3-primary/20 outline-none text-sm transition-all" />
+                </div>
+                <div>
+                  <label for="c-email" class="block text-xs font-bold uppercase tracking-wider text-m3-on-surface-variant mb-2">Alamat Email *</label>
+                  <input id="c-email" type="email" required placeholder="nama@email.com" class="w-full px-4 py-3.5 rounded-2xl bg-m3-surface-container-low border border-m3-outline-variant focus:border-m3-primary focus:ring-2 focus:ring-m3-primary/20 outline-none text-sm transition-all" />
+                </div>
+              </div>
+
+              <div>
+                <label for="c-topic" class="block text-xs font-bold uppercase tracking-wider text-m3-on-surface-variant mb-2">Saya Tertarik Pada</label>
+                <select id="c-topic" class="w-full px-4 py-3.5 rounded-2xl bg-m3-surface-container-low border border-m3-outline-variant focus:border-m3-primary focus:ring-2 focus:ring-m3-primary/20 outline-none text-sm transition-all">
+                  <option value="Business partnership">Business Partnership (Kemitraan Bisnis)</option>
+                  <option value="Product or service">Product or Service (Layanan Ekosistem)</option>
+                  <option value="General inquiry">General Inquiry (Pertanyaan Umum)</option>
+                  <option value="Career opportunity">Career Opportunity (Peluang Karir)</option>
+                  <option value="Other">Other (Lainnya)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="c-message" class="block text-xs font-bold uppercase tracking-wider text-m3-on-surface-variant mb-2">Ceritakan Ide atau Kebutuhan Anda *</label>
+                <textarea id="c-message" rows="4" required placeholder="Tuliskan detail singkat mengenai kolaborasi atau layanan yang Anda cari..." class="w-full px-4 py-3.5 rounded-2xl bg-m3-surface-container-low border border-m3-outline-variant focus:border-m3-primary focus:ring-2 focus:ring-m3-primary/20 outline-none text-sm transition-all resize-none"></textarea>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                <p class="text-xs text-m3-on-surface-variant">
+                  Pesan diarahkan langsung ke WhatsApp resmi <strong>Han's Corp. (0857 2963 7865)</strong>.
+                </p>
+                <button type="submit" class="shrink-0 inline-flex items-center justify-center gap-2 bg-m3-primary hover:bg-m3-primary-hover text-white font-semibold px-7 py-3.5 rounded-full shadow-m3-2 hover:shadow-m3-3 transition-all">
+                  <span>Kirim via WhatsApp</span>
+                  <span class="material-symbols-rounded text-[18px]">send</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- CORPORATE FOOTER (Telkom Structured Multi-Column Footer)              -->
+  <!-- ===================================================================== -->
+  <footer class="bg-white border-t border-m3-outline-variant/70 pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-m3-outline-variant/50">
+
+        <!-- Brand Overview -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-m3-primary text-white flex items-center justify-center shadow-m3-1">
+              <span class="font-display font-extrabold text-lg">H<sup class="text-xs">+</sup></span>
+            </div>
+            <div>
+              <p class="font-display font-extrabold text-lg leading-none text-m3-on-surface">HAN'S <span class="text-m3-primary">CORP.</span></p>
+              <p class="text-[10px] font-bold tracking-[0.16em] uppercase text-m3-on-surface-variant mt-0.5">Business Ecosystem</p>
+            </div>
+          </div>
+          <p class="text-sm text-m3-on-surface-variant leading-relaxed max-w-sm">
+            One vision. Multiple ventures. Connected future. Ekosistem bisnis modern yang menghubungkan layanan finansial, properti, edukasi, perjalanan, komunitas, dan teknologi.
+          </p>
+          <div class="inline-flex items-center gap-2 text-xs font-semibold text-m3-primary bg-m3-surface-container-low px-3.5 py-2 rounded-full border border-m3-outline-variant/60">
+            <span class="material-symbols-rounded text-[16px]">verified</span>
+            Official Portal • www.hanscorp.my.id
+          </div>
+        </div>
+
+        <!-- Links: Perusahaan -->
+        <div class="lg:col-span-2 space-y-3">
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-m3-on-surface">Perusahaan</h4>
+          <ul class="space-y-2.5 text-sm text-m3-on-surface-variant">
+            <li><a href="#tentang" class="hover:text-m3-primary transition-colors">Profil Han's Corp.</a></li>
+            <li><a href="#dampak" class="hover:text-m3-primary transition-colors">Pencapaian & Skala</a></li>
+            <li><a href="#nilai" class="hover:text-m3-primary transition-colors">Pilar Penciptaan Nilai</a></li>
+            <li><a href="#kemitraan" class="hover:text-m3-primary transition-colors">Kemitraan Strategis</a></li>
+          </ul>
+        </div>
+
+        <!-- Links: Ekosistem -->
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-m3-on-surface">Ekosistem Bisnis</h4>
+          <ul class="space-y-2.5 text-sm text-m3-on-surface-variant">
+            <li><button type="button" onclick="openPrudentialModal()" class="hover:text-m3-primary transition-colors">Prudential (Form Konsultasi)</button></li>
+            <li><a href="https://www.brighton.co.id/raihancahtrarizqyprianpratama" target="_blank" rel="noopener noreferrer" class="hover:text-m3-primary transition-colors">Brighton (Properti & Real Estate)</a></li>
+            <li><a href="https://getwestra.com/generationacademy" target="_blank" rel="noopener noreferrer" class="hover:text-m3-primary transition-colors">Generation Academy</a></li>
+            <li><a href="https://tanurmuthmainnah.com" target="_blank" rel="noopener noreferrer" class="hover:text-m3-primary transition-colors">Tanur Muthmainnah</a></li>
+            <li><a href="https://nongkrongacademy.tujuhub.id/level-1-entrepreneur" target="_blank" rel="noopener noreferrer" class="hover:text-m3-primary transition-colors">Nongkrong Academy</a></li>
+            <li><a href="https://raihancahtra26.github.io/simservice/" target="_blank" rel="noopener noreferrer" class="hover:text-m3-primary transition-colors">EXA.ID (Digital & IT)</a></li>
+            <li><a href="https://indokerja.id/companies/hanscorp" target="_blank" rel="noopener noreferrer" class="hover:text-m3-primary transition-colors">Karir (IndoKerja)</a></li>
+          </ul>
+        </div>
+
+        <!-- Links: Layanan & Dukungan -->
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-m3-on-surface">Layanan Cepat</h4>
+          <div class="space-y-2.5">
+            <button type="button" onclick="openPrudentialModal()" class="w-full flex items-center justify-between px-4 py-2.5 rounded-2xl bg-m3-surface-container-low hover:bg-m3-primary-container/60 text-sm font-semibold text-m3-on-surface transition-colors">
+              <span>Form Konsultasi Prudential</span>
+              <span class="material-symbols-rounded text-m3-primary text-[18px]">north_east</span>
+            </button>
+            <button type="button" onclick="openBrightonModal('titip')" class="w-full flex items-center justify-between px-4 py-2.5 rounded-2xl bg-m3-surface-container-low hover:bg-m3-primary-container/60 text-sm font-semibold text-m3-on-surface transition-colors">
+              <span>Titip Jual/Sewa Brighton</span>
+              <span class="material-symbols-rounded text-m3-primary text-[18px]">north_east</span>
+            </button>
+            <a href="#kontak" class="w-full flex items-center justify-between px-4 py-2.5 rounded-2xl bg-m3-surface-container-low hover:bg-m3-primary-container/60 text-sm font-semibold text-m3-on-surface transition-colors">
+              <span>WhatsApp: 0857 2963 7865</span>
+              <span class="material-symbols-rounded text-m3-primary text-[18px]">chat</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Copyright Bar -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-m3-on-surface-variant">
+        <p>&copy; 2026 <strong>Han's Corp.</strong> (hanscorp.my.id). All rights reserved. Built for what's next.</p>
+        <div class="flex items-center gap-4">
+          <button type="button" onclick="showSnackbar('Data Anda dilindungi sesuai prinsip Pelindungan Data Pribadi (UU PDP).')" class="hover:text-m3-primary">Kebijakan Privasi</button>
+          <span>•</span>
+          <a href="#top" class="inline-flex items-center gap-1 font-bold text-m3-primary hover:underline">
+            Kembali ke atas <span class="material-symbols-rounded text-[16px]">arrow_upward</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: PRUDENTIAL CONSULTATION FORM (Sesuai Referensi Resmi)        -->
+  <!-- ===================================================================== -->
+  <div id="prudential-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-m3-inverse-surface/55 backdrop-blur-xs">
+    <div class="w-full max-w-3xl max-h-[92vh] flex flex-col rounded-[28px] bg-white shadow-2xl border border-m3-outline-variant overflow-hidden animate-fade-up">
+      <!-- Dialog Header -->
+      <div class="flex items-start justify-between gap-4 px-6 py-5 bg-m3-primary text-white">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-widest text-white/80">01 / PRUDENTIAL INDONESIA • KONSULTASI PROTEKSI</p>
+          <h3 class="font-display font-extrabold text-xl sm:text-2xl mt-0.5">Form Konsultasi Prudential</h3>
+        </div>
+        <button type="button" onclick="closeModal('prudential-modal')" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center shrink-0">
+          <span class="material-symbols-rounded">close</span>
+        </button>
+      </div>
+
+      <!-- Dialog Scrollable Body (Mirrors Uploaded Prudential Form Reference in Material 3) -->
+      <form id="prudential-form" onsubmit="handlePrudentialSubmit(event)" class="p-6 sm:p-8 space-y-6 overflow-y-auto">
+        <!-- Row 1 & 2: 2-Column Standard Inputs -->
+        <div class="grid sm:grid-cols-2 gap-4 sm:gap-5">
+          <div>
+            <label for="pru-name" class="block text-sm font-semibold text-m3-on-surface mb-1.5">
+              Nama <span class="text-m3-primary">*</span>
+            </label>
+            <input id="pru-name" type="text" required placeholder="Masukkan nama" class="w-full px-4 py-3 rounded-xl bg-white border border-m3-outline-variant focus:border-m3-primary focus:ring-2 focus:ring-m3-primary/20 outline-none text-sm transition-all" />
+          </div>
+          <div>
+            <label for="pru-email" class="block text-sm font-semibold text-m3-on-surface mb-1.5">
+              Alamat Email <span class="text-m3-primary">*</span>
+            </label>
+            <input id="pru-email" type="email" required placeholder="Masukkan email" class="w-full px-4 py-3 rounded-xl bg-white border border-m3-outline-variant focus:border-m3-primary focus:ring-2 focus:ring-m3-primary/20 outline-none text-sm transition-all" />
+          </div>
+          <div>
+            <label for="pru-phone" class="block text-sm font-semibold text-m3-on-surface mb-1.5">
+              Nomor Telepon (contoh: 0812xxxxxx) <span class="text-m3-primary">*</span>
+            </label>
+            <input id="pru-phone" type="tel" required placeholder="Masukkan nomor telepon" class="w-full px-4 py-3 rounded-xl bg-white border border-m3-outline-variant focus:border-m3-primary focus:ring-2 focus:ring-m3-primary/20 outline-none text-sm transition-all" />
+          </div>
+          <div>
+            <label for="pru-city" class="block text-sm font-semibold text-m3-on-surface mb-1.5">
+              Domisili <span class="text-m3-primary">*</span>
+            </label>
+            <div class="relative">
+              <span class="material-symbols-rounded absolute left-3.5 top-1/2 -translate-y-1/2 text-m3-on-surface-variant text-[20px] pointer-events-none">search</span>
+              <input id="pru-city" type="text" list="pru-domisili-list" required placeholder="Pilih domisili" class="w-full pl-11 pr-4 py-3 rounded-xl bg-white border border-m3-outline-variant focus:border-m3-primary focus:ring-2 focus:ring-m3-primary/20 outline-none text-sm transition-all" />
+              <datalist id="pru-domisili-list">
+                <option value="Surabaya"></option>
+                <option value="Gresik"></option>
+                <option value="Sidoarjo"></option>
+                <option value="Malang"></option>
+                <option value="Jakarta Selatan"></option>
+                <option value="Jakarta Pusat"></option>
+                <option value="Jakarta Barat"></option>
+                <option value="Jakarta Timur"></option>
+                <option value="Jakarta Utara"></option>
+                <option value="Tangerang"></option>
+                <option value="Bekasi"></option>
+                <option value="Depok"></option>
+                <option value="Bogor"></option>
+                <option value="Bandung"></option>
+                <option value="Semarang"></option>
+                <option value="Yogyakarta"></option>
+                <option value="Solo / Surakarta"></option>
+                <option value="Denpasar / Bali"></option>
+                <option value="Medan"></option>
+                <option value="Makassar"></option>
+                <option value="Palembang"></option>
+                <option value="Balikpapan"></option>
+              </datalist>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3: Protection Type Tiles (Left) & Contact Time Pills (Right) -->
+        <div class="grid md:grid-cols-2 gap-6 pt-1">
+          <!-- Left: Jenis Proteksi yang Dibutuhkan? -->
+          <div>
+            <p class="text-sm font-semibold text-m3-on-surface mb-3">Jenis Proteksi yang Dibutuhkan?</p>
+            <div class="grid grid-cols-2 gap-3" role="radiogroup" aria-label="Jenis Proteksi yang Dibutuhkan">
+              <button type="button" onclick="selectPruProtection(this)" data-value="Asuransi Kesehatan" class="pru-type-card flex flex-col items-center justify-center text-center gap-2 p-4 min-h-[108px] rounded-2xl border-2 border-m3-primary bg-m3-primary-container/35 text-m3-primary transition-all shadow-xs">
+                <span class="material-symbols-rounded text-[26px]">local_hospital</span>
+                <span class="text-xs sm:text-sm font-semibold leading-snug">Asuransi Kesehatan</span>
+              </button>
+
+              <button type="button" onclick="selectPruProtection(this)" data-value="Asuransi Penyakit Kritis" class="pru-type-card flex flex-col items-center justify-center text-center gap-2 p-4 min-h-[108px] rounded-2xl border border-m3-outline-variant bg-white hover:bg-m3-surface-container-low text-m3-on-surface transition-all">
+                <span class="material-symbols-rounded text-[26px] text-m3-on-surface-variant">monitor_heart</span>
+                <span class="text-xs sm:text-sm font-medium leading-snug">Asuransi Penyakit Kritis</span>
+              </button>
+
+              <button type="button" onclick="selectPruProtection(this)" data-value="Asuransi Jiwa" class="pru-type-card flex flex-col items-center justify-center text-center gap-2 p-4 min-h-[108px] rounded-2xl border border-m3-outline-variant bg-white hover:bg-m3-surface-container-low text-m3-on-surface transition-all">
+                <span class="material-symbols-rounded text-[26px] text-m3-on-surface-variant">favorite</span>
+                <span class="text-xs sm:text-sm font-medium leading-snug">Asuransi Jiwa</span>
+              </button>
+
+              <button type="button" onclick="selectPruProtection(this)" data-value="Asuransi Dikaitkan Investasi" class="pru-type-card flex flex-col items-center justify-center text-center gap-2 p-4 min-h-[108px] rounded-2xl border border-m3-outline-variant bg-white hover:bg-m3-surface-container-low text-m3-on-surface transition-all">
+                <span class="material-symbols-rounded text-[26px] text-m3-on-surface-variant">trending_up</span>
+                <span class="text-xs sm:text-sm font-medium leading-snug">Asuransi Dikaitkan Investasi</span>
+              </button>
+
+              <button type="button" onclick="selectPruProtection(this)" data-value="Belum Yakin, Ingin Konsultasi Dulu" class="pru-type-card flex flex-col items-center justify-center text-center gap-2 p-4 min-h-[108px] rounded-2xl border border-m3-outline-variant bg-white hover:bg-m3-surface-container-low text-m3-on-surface transition-all">
+                <span class="material-symbols-rounded text-[26px] text-m3-on-surface-variant">assignment</span>
+                <span class="text-xs sm:text-sm font-medium leading-snug">Belum Yakin, Ingin Konsultasi Dulu</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Waktu Ingin Dihubungi Tenaga Pemasar -->
+          <div>
+            <p class="text-sm font-semibold text-m3-on-surface mb-3">Waktu Ingin Dihubungi Tenaga Pemasar</p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" role="radiogroup" aria-label="Waktu Ingin Dihubungi Tenaga Pemasar">
+              <button type="button" onclick="selectPruTime(this)" data-value="08.00 - 11.00" class="pru-time-pill px-4 py-3 rounded-full border-2 border-m3-primary bg-m3-primary-container/35 text-m3-primary text-xs sm:text-sm font-semibold text-center leading-tight transition-all">
+                08.00 -<br />11.00
+              </button>
+              <button type="button" onclick="selectPruTime(this)" data-value="11.00 - 14.00" class="pru-time-pill px-4 py-3 rounded-full border border-m3-outline-variant bg-white hover:bg-m3-surface-container-low text-m3-on-surface text-xs sm:text-sm font-medium text-center leading-tight transition-all">
+                11.00 -<br />14.00
+              </button>
+              <button type="button" onclick="selectPruTime(this)" data-value="14.00 - 17.00" class="pru-time-pill px-4 py-3 rounded-full border border-m3-outline-variant bg-white hover:bg-m3-surface-container-low text-m3-on-surface text-xs sm:text-sm font-medium text-center leading-tight transition-all">
+                14.00 -<br />17.00
+              </button>
+              <button type="button" onclick="selectPruTime(this)" data-value="17.00 - 20.00" class="pru-time-pill px-4 py-3 rounded-full border border-m3-outline-variant bg-white hover:bg-m3-surface-container-low text-m3-on-surface text-xs sm:text-sm font-medium text-center leading-tight transition-all">
+                17.00 -<br />20.00
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Privacy Agreement (Exact Wording Matching Reference Image) -->
+        <label class="flex items-start gap-3 pt-1 cursor-pointer">
+          <input id="pru-consent" type="checkbox" required class="mt-1 accent-[#C81928] w-4 h-4 rounded shrink-0" />
+          <span class="text-xs sm:text-sm text-m3-on-surface-variant leading-relaxed">
+            Saya telah membaca, memahami dan memberikan persetujuan kepada Prudential Indonesia untuk mengumpulkan, menganalisis, menyimpan, membagikan Data Pribadi Saya sesuai prinsip Pelindungan Data Pribadi pada
+            <a href="https://www.prudential.co.id/id/privacy-policy/" target="_blank" rel="noopener noreferrer" class="text-m3-primary underline font-semibold hover:text-m3-primary-hover">Pemberitahuan Privasi</a>
+            yang dapat diperbaharui dari waktu ke waktu oleh Prudential Indonesia
+          </span>
+        </label>
+
+        <!-- Submit Row (Left-aligned Primary Submit Pill matching Reference + Optional Copy) -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-m3-outline-variant/50">
+          <button type="submit" class="inline-flex items-center justify-center gap-2 min-w-[140px] px-8 py-3 rounded-full bg-m3-primary hover:bg-m3-primary-hover text-white text-sm font-bold shadow-m3-2 transition-all">
+            <span>Submit</span>
+            <span class="material-symbols-rounded text-[18px]">send</span>
+          </button>
+          <button type="button" onclick="copyPrudentialSummary()" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-m3-secondary-container text-m3-primary text-xs sm:text-sm font-semibold hover:bg-m3-primary-container transition-colors">
+            <span class="material-symbols-rounded text-[18px]">content_copy</span>
+            Salin Ringkasan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: BRIGHTON 2-WAY PROPERTY SOLUTIONS (Preserved Feature)        -->
+  <!-- ===================================================================== -->
+  <div id="brighton-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-m3-inverse-surface/55 backdrop-blur-xs">
+    <div class="w-full max-w-2xl max-h-[90vh] flex flex-col rounded-[28px] bg-white shadow-2xl border border-m3-outline-variant overflow-hidden animate-fade-up">
+      <div class="flex items-start justify-between gap-4 px-6 py-5 bg-m3-primary text-white">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-widest text-white/80">02 / BRIGHTON REAL ESTATE • 2 ARAH LAYANAN</p>
+          <h3 class="font-display font-extrabold text-xl sm:text-2xl mt-0.5">Brighton Property Solutions</h3>
+        </div>
+        <button type="button" onclick="closeModal('brighton-modal')" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center shrink-0">
+          <span class="material-symbols-rounded">close</span>
+        </button>
+      </div>
+
+      <!-- Material 3 Segmented Tabs -->
+      <div class="px-6 pt-4 pb-2 bg-m3-surface-container-low border-b border-m3-outline-variant/60 flex gap-2">
+        <button id="br-tab-portal" type="button" onclick="switchBrightonTab('portal')" class="flex-1 py-2.5 px-4 rounded-full text-xs sm:text-sm font-bold bg-m3-primary text-white transition-all">
+          1. Portal Properti Brighton
+        </button>
+        <button id="br-tab-titip" type="button" onclick="switchBrightonTab('titip')" class="flex-1 py-2.5 px-4 rounded-full text-xs sm:text-sm font-bold bg-white text-m3-on-surface-variant border border-m3-outline-variant transition-all">
+          2. Form Titip Jual / Sewa
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto">
+        <!-- Tab 1: Portal -->
+        <div id="br-panel-portal" class="space-y-5">
+          <div class="rounded-[24px] bg-m3-surface-container-low p-6 border border-m3-outline-variant/60 space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-m3-primary-container text-m3-primary flex items-center justify-center">
+              <span class="material-symbols-rounded text-[26px]">home_work</span>
+            </div>
+            <h4 class="font-display font-bold text-xl text-m3-on-surface">Kunjungi Portal Properti Resmi Brighton</h4>
+            <p class="text-sm text-m3-on-surface-variant leading-relaxed">
+              Jelajahi ribuan listing properti terverifikasi (rumah, ruko, tanah, apartemen, gudang), simulasi KPR instan, dan konsultasi langsung bersama agen profesional Brighton.
+            </p>
+            <p class="text-xs font-semibold text-m3-primary bg-white inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-m3-outline-variant/60">
+              <span class="material-symbols-rounded text-[15px]">link</span>
+              brighton.co.id/raihancahtrarizqyprianpratama
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href="https://www.brighton.co.id/raihancahtrarizqyprianpratama" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-m3-primary hover:bg-m3-primary-hover text-white text-sm font-semibold px-6 py-3 rounded-full shadow-m3-1">
+                <span>Buka Situs Brighton</span>
+                <span class="material-symbols-rounded text-[18px]">north_east</span>
+              </a>
+              <button type="button" onclick="switchBrightonTab('titip')" class="inline-flex items-center gap-2 bg-white hover:bg-m3-secondary-container text-m3-primary border border-m3-primary/30 text-sm font-semibold px-5 py-3 rounded-full">
+                <span>Ingin Titip Jual / Sewa?</span>
+                <span class="material-symbols-rounded text-[18px]">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Form Titip Jual / Sewa -->
+        <form id="br-panel-titip" onsubmit="handleBrightonSubmit(event)" class="hidden space-y-4">
+          <p class="text-xs sm:text-sm text-m3-on-surface-variant bg-m3-surface-container-low p-3.5 rounded-2xl">
+            Lengkapi data properti berikut agar kami dapat membantu memasarkan properti Anda melalui Brighton App secara cepat dan akurat.
+          </p>
+
+          <div class="grid sm:grid-cols-2 gap-3.5">
+            <div>
+              <label class="block text-xs font-bold text-m3-on-surface-variant mb-1">Nama Pemilik *</label>
+              <input id="br-owner" type="text" required placeholder="Nama pemilik properti" class="w-full px-3.5 py-2.5 rounded-xl bg-m3-surface-container-low border border-m3-outline-variant focus:border-m3-primary outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-m3-on-surface-variant mb-1">Nomor WhatsApp *</label>
+              <input id="br-wa" type="tel" required placeholder="08xxxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-m3-surface-container-low border border-m3-outline-variant focus:border-m3-primary outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-m3-on-surface-variant mb-1">Tipe Transaksi</label>
+              <select id="br-type" class="w-full px-3.5 py-2.5 rounded-xl bg-m3-surface-container-low border border-m3-outline-variant focus:border-m3-primary outline-none text-sm">
+                <option>Jual</option>
+                <option>Sewa</option>
+                <option>Jual & Sewa</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-m3-on-surface-variant mb-1">Harga Penawaran</label>
+              <input id="br-price" type="text" placeholder="Contoh: Rp 1,5 M / Rp 50 Jt per tahun" class="w-full px-3.5 py-2.5 rounded-xl bg-m3-surface-container-low border border-m3-outline-variant focus:border-m3-primary outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-m3-on-surface-variant mb-1">Status Legalitas</label>
+              <select id="br-legal" class="w-full px-3.5 py-2.5 rounded-xl bg-m3-surface-container-low border border-m3-outline-variant focus:border-m3-primary outline-none text-sm">
+                <option>SHM</option>
+                <option>HGB</option>
+                <option>Lainnya</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-m3-on-surface-variant mb-1">Luas Tanah / Bangunan (m²)</label>
+              <input id="br-size" type="text" placeholder="Contoh: LT 120m² / LB 90m²" class="w-full px-3.5 py-2.5 rounded-xl bg-m3-surface-container-low border border-m3-outline-variant focus:border-m3-primary outline-none text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-m3-on-surface-variant mb-1">Alamat Lengkap & Spesifikasi (KT/KM/Listrik/Furnish) *</label>
+            <textarea id="br-address" rows="3" required placeholder="Tuliskan alamat properti, jumlah kamar tidur/mandi, daya listrik, kondisi furnish, dan fasilitas terdekat..." class="w-full px-3.5 py-2.5 rounded-xl bg-m3-surface-container-low border border-m3-outline-variant focus:border-m3-primary outline-none text-sm resize-none"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
+            <button type="button" onclick="copyBrightonSummary()" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-m3-secondary-container text-m3-primary text-sm font-semibold">
+              <span class="material-symbols-rounded text-[18px]">content_copy</span>
+              Salin Format Teks
+            </button>
+            <button type="submit" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-m3-primary hover:bg-m3-primary-hover text-white text-sm font-semibold shadow-m3-1">
+              <span>Kirim Data via WhatsApp</span>
+              <span class="material-symbols-rounded text-[18px]">send</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: VENTURE DETAIL DIALOG (Other 5 Ecosystem Units)              -->
+  <!-- ===================================================================== -->
+  <div id="venture-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-m3-inverse-surface/55 backdrop-blur-xs">
+    <div class="w-full max-w-lg rounded-[28px] bg-white shadow-2xl border border-m3-outline-variant overflow-hidden animate-fade-up">
+      <div class="px-6 py-5 bg-m3-surface-container-low border-b border-m3-outline-variant/60 flex items-center justify-between">
+        <span id="vm-badge" class="text-xs font-bold uppercase tracking-wider text-m3-primary">03 / EDUCATION</span>
+        <button type="button" onclick="closeModal('venture-modal')" class="w-9 h-9 rounded-full hover:bg-m3-surface-container-high flex items-center justify-center text-m3-on-surface-variant">
+          <span class="material-symbols-rounded">close</span>
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="w-14 h-14 rounded-2xl bg-m3-primary-container text-m3-primary flex items-center justify-center">
+          <span id="vm-icon" class="material-symbols-rounded text-[28px]">school</span>
+        </div>
+        <div>
+          <h3 id="vm-title" class="font-display font-extrabold text-2xl text-m3-on-surface">Generation Academy</h3>
+          <p id="vm-subtitle" class="text-xs font-semibold uppercase tracking-wider text-m3-primary mt-0.5">Learning & Academic Development</p>
+        </div>
+        <p id="vm-desc" class="text-sm text-m3-on-surface-variant leading-relaxed">
+          Deskripsi unit usaha.
+        </p>
+        <div id="vm-highlights" class="space-y-2 pt-1"></div>
+
+        <div class="pt-4 flex flex-wrap gap-2.5">
+          <a id="vm-site-link" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-m3-primary hover:bg-m3-primary-hover text-white text-sm font-semibold py-3 px-5 rounded-full shadow-m3-1">
+            <span>Kunjungi Situs Resmi</span>
+            <span class="material-symbols-rounded text-[18px]">north_east</span>
+          </a>
+          <a id="vm-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 bg-m3-secondary-container hover:bg-m3-primary-container text-m3-primary text-sm font-semibold py-3 px-5 rounded-full">
+            <span class="material-symbols-rounded text-[18px]">chat</span>
+            <span>WhatsApp</span>
+          </a>
+          <button type="button" onclick="closeModal('venture-modal')" class="px-4 py-3 rounded-full bg-m3-surface-container hover:bg-m3-surface-container-high text-m3-on-surface text-sm font-semibold">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MATERIAL 3 SNACKBAR (Non-Blocking Feedback, Zero alert())             -->
+  <!-- ===================================================================== -->
+  <div id="m3-snackbar" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden items-center gap-3 px-5 py-3.5 rounded-2xl bg-m3-inverse-surface text-m3-inverse-on-surface shadow-2xl text-sm font-medium max-w-[90vw]">
+    <span class="material-symbols-rounded text-emerald-400 text-[20px]">check_circle</span>
+    <span id="snackbar-text">Berhasil!</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC: CAROUSEL, FILTERS, MODALS, I18N, WHATSAPP BUILDER   -->
+  <!-- ===================================================================== -->
+  <script>
+    // Official Han's Corp. WhatsApp number
+    const HANSCORP_WA = '6285729637865';
+
+    /* --------------------------------------------------------------------- */
+    /* 1. HERO DYNAMIC CAROUSEL (Telkom 1/4 Elevating Your Future Style)     */
+    /* --------------------------------------------------------------------- */
+    const heroSlides = [
+      {
+        kicker: 'ONE VISION. MULTIPLE VENTURES.',
+        word: 'Masa Depan Terhubung.',
+        desc: "Han's Corp. menghubungkan manusia, layanan, teknologi, dan peluang lintas industri untuk mendorong pertumbuhan bisnis yang berkelanjutan.",
+        cardBadge: '01 / CONNECTED BUSINESS',
+        cardTitle: 'Built around ideas.<br/>Driven by collaboration.'
+      },
+      {
+        kicker: '07 INTEGRATED VENTURES',
+        word: 'Ekosistem Lintas Sektor.',
+        desc: 'Mulai dari proteksi finansial Prudential, properti Brighton, edukasi, perjalanan ibadah, komunitas, hingga agensi teknologi EXA.ID.',
+        cardBadge: '02 / MULTI-VENTURE SYNERGY',
+        cardTitle: 'Different strengths.<br/>One unified network.'
+      },
+      {
+        kicker: 'DIGITAL & AUTOMATION FIRST',
+        word: 'Inovasi Teknologi Cerdas.',
+        desc: 'Memanfaatkan transformasi digital dan otomasi melalui EXA.ID untuk menghadirkan layanan yang lebih cepat, transparan, dan efisien.',
+        cardBadge: '03 / DIGITAL ENABLEMENT',
+        cardTitle: 'Smart technology.<br/>Practical outcomes.'
+      },
+      {
+        kicker: 'SUSTAINABLE PARTNERSHIP',
+        word: 'Pertumbuhan Bersama.',
+        desc: 'Membuka ruang kolaborasi tanpa batas bagi mitra bisnis, talenta muda, dan pelanggan untuk bertumbuh menuju standar masa depan.',
+        cardBadge: '04 / SHARED GROWTH',
+        cardTitle: 'Good things happen<br/>when we connect.'
+      }
+    ];
+
+    let currentHeroIndex = 0;
+    let heroTimer = null;
+
+    function selectHeroSlide(index) {
+      currentHeroIndex = index;
+      const slide = heroSlides[index];
+
+      // Update text content cleanly
+      document.getElementById('hero-kicker').textContent = slide.kicker;
+      const wordEl = document.getElementById('hero-dynamic-word');
+      wordEl.style.opacity = '0';
+      wordEl.style.transform = 'translateY(8px)';
+
+      setTimeout(() => {
+        wordEl.textContent = slide.word;
+        wordEl.style.opacity = '1';
+        wordEl.style.transform = 'translateY(0)';
+      }, 160);
+
+      document.getElementById('hero-desc').textContent = slide.desc;
+      document.getElementById('hero-card-badge').textContent = slide.cardBadge;
+      document.getElementById('hero-card-title').innerHTML = slide.cardTitle;
+
+      // Update 4 Tab Indicators
+      document.querySelectorAll('.hero-tab').forEach((tab, idx) => {
+        const bar = tab.querySelector('.hero-bar');
+        const num = tab.querySelector('span:first-child');
+        const icon = tab.querySelector('.material-symbols-rounded');
+        bar.classList.remove('hero-progress-active');
+
+        if (idx === index) {
+          tab.className = 'hero-tab group text-left p-3 rounded-2xl bg-white border border-m3-primary shadow-m3-1 transition-all';
+          num.className = 'text-[11px] font-bold text-m3-primary';
+          icon.className = 'material-symbols-rounded text-[16px] text-m3-primary';
+          bar.style.width = '0%';
+          void bar.offsetWidth; // trigger reflow for restart
+          bar.classList.add('hero-progress-active');
+        } else {
+          tab.className = 'hero-tab group text-left p-3 rounded-2xl bg-white/70 hover:bg-white border border-m3-outline-variant/70 transition-all';
+          num.className = 'text-[11px] font-bold text-m3-on-surface-variant';
+          icon.className = 'material-symbols-rounded text-[16px] text-m3-on-surface-variant';
+          bar.style.width = '0%';
+        }
+      });
+
+      // Reset automatic rotation timer
+      clearInterval(heroTimer);
+      heroTimer = setInterval(() => {
+        selectHeroSlide((currentHeroIndex + 1) % heroSlides.length);
+      }, 6000);
+    }
+
+    /* --------------------------------------------------------------------- */
+    /* 2. ECOSYSTEM CATEGORY FILTER CHIPS (Material 3 Filter Chips)          */
+    /* --------------------------------------------------------------------- */
+    function filterEcosystem(category) {
+      // Update chip states
+      document.querySelectorAll('.eco-chip').forEach(chip => {
+        const isActive = chip.dataset.filter === category;
+        const label = chip.textContent.replace('check', '').trim();
+
+        if (isActive) {
+          chip.className = 'eco-chip inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-m3-primary text-white shadow-m3-1 transition-all';
+          chip.innerHTML = `<span class="material-symbols-rounded text-[16px]">check</span> ${label}`;
+        } else {
+          chip.className = 'eco-chip inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-m3-on-surface-variant border border-m3-outline-variant hover:bg-m3-secondary-container transition-all';
+          chip.textContent = label;
+        }
+      });
+
+      // Filter cards
+      document.querySelectorAll('.eco-card').forEach(card => {
+        const cats = card.dataset.category.split(' ');
+        if (category === 'all' || cats.includes(category)) {
+          card.classList.remove('hidden');
+          card.classList.add('animate-fade-up');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    /* --------------------------------------------------------------------- */
+    /* 3. VALUE CREATION INTERACTIVE PILLARS                                 */
+    /* --------------------------------------------------------------------- */
+    const valuePillars = [
+      {
+        icon: 'handshake',
+        tag: 'H AI+ • PILAR 01 / CONNECT',
+        title: 'Menyatukan Potensi Lintas Industri dalam Satu Pintu',
+        desc: "Melalui jaringan Han's Corp., kebutuhan individu maupun korporasi — mulai dari proteksi finansial, aset properti, hingga solusi teknologi — dapat saling terhubung tanpa sekat untuk mempercepat eksekusi bisnis.",
+        points: [
+          'Sinergi B2C & B2B antar 7 unit usaha aktif',
+          'Akses langsung ke konsultan & praktisi ahli'
+        ]
+      },
+      {
+        icon: 'auto_awesome',
+        tag: 'H AI+ • PILAR 02 / ENABLE',
+        title: 'Transformasi Digital & Otomasi Layanan Bisnis',
+        desc: 'Kami memanfaatkan teknologi modern, platform digital, dan otomasi operasional melalui EXA.ID agar setiap interaksi layanan menjadi lebih cepat, transparan, dan mudah diakses kapan saja.',
+        points: [
+          'Pengembangan sistem web, aplikasi & infrastruktur IT',
+          'Alur layanan terintegrasi ke WhatsApp & cloud'
+        ]
+      },
+      {
+        icon: 'trending_up',
+        tag: 'H AI+ • PILAR 03 / GROW',
+        title: 'Kemitraan Jangka Panjang & Pertumbuhan Berkelanjutan',
+        desc: 'Kami membangun hubungan strategis yang mengutamakan kepercayaan dan nilai bersama, membuka peluang karir, ekspansi pasar, dan kolaborasi usaha baru bagi seluruh mitra.',
+        points: [
+          'Program kemitraan fleksibel untuk individu & korporasi',
+          'Pengembangan talenta melalui komunitas & akademi'
+        ]
+      }
+    ];
+
+    function selectValuePillar(idx) {
+      const data = valuePillars[idx];
+      document.getElementById('pillar-icon').textContent = data.icon;
+      document.getElementById('pillar-tag').textContent = data.tag;
+      document.getElementById('pillar-title').textContent = data.title;
+      document.getElementById('pillar-desc').textContent = data.desc;
+
+      document.getElementById('pillar-points').innerHTML = data.points.map(pt => `
+        <div class="flex items-start gap-3 bg-white p-4 rounded-2xl border border-m3-outline-variant/40">
+          <span class="material-symbols-rounded text-m3-primary text-[20px] mt-0.5">check_circle</span>
+          <span class="text-sm font-medium text-m3-on-surface">${pt}</span>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.pillar-btn').forEach((btn, i) => {
+        const label = btn.querySelector('span:first-child');
+        const icon = btn.querySelector('.material-symbols-rounded');
+        const desc = btn.querySelector('p');
+        if (i === idx) {
+          btn.className = 'pillar-btn w-full text-left p-5 rounded-[24px] bg-m3-primary text-white shadow-m3-2 transition-all';
+          label.className = 'text-xs font-bold uppercase tracking-widest opacity-80';
+          icon.className = 'material-symbols-rounded';
+          desc.className = 'text-sm opacity-90 mt-1';
+        } else {
+          btn.className = 'pillar-btn w-full text-left p-5 rounded-[24px] bg-m3-surface-container-low hover:bg-m3-surface-container text-m3-on-surface border border-m3-outline-variant/60 transition-all';
+          label.className = 'text-xs font-bold uppercase tracking-widest text-m3-primary';
+          icon.className = 'material-symbols-rounded text-m3-primary';
+          desc.className = 'text-sm text-m3-on-surface-variant mt-1';
+        }
+      });
+    }
+
+    /* --------------------------------------------------------------------- */
+    /* 4. VENTURE DETAIL MODAL DATA & TRIGGERS                               */
+    /* --------------------------------------------------------------------- */
+    const ventureDetails = {
+      generation: {
+        badge: '03 / EDUCATION',
+        icon: 'school',
+        title: 'Generation Academy',
+        subtitle: 'Learning & Academic Development',
+        desc: 'Unit edukasi Han\'s Corp. yang berfokus pada pengembangan kemampuan akademik, bimbingan belajar terarah, serta peningkatan kompetensi generasi muda agar siap bersaing.',
+        highlights: ['Program pembelajaran adaptif & terstruktur', 'Mentor berpengalaman & suportif', 'Pengembangan karakter & kesiapan akademik'],
+        url: 'https://getwestra.com/generationacademy',
+        waMessage: "Halo Han's Corp., saya ingin mengetahui informasi lebih lanjut tentang Generation Academy."
+      },
+      tanur: {
+        badge: '04 / TRAVEL',
+        icon: 'flight_takeoff',
+        title: 'Tanur Muthmainnah',
+        subtitle: 'Hajj, Umrah & Spiritual Journeys',
+        desc: 'Layanan perjalanan ibadah Haji, Umrah, dan wisata religi yang mengedepankan kenyamanan, ketenangan ibadah, serta bimbingan manasik profesional dari keberangkatan hingga kepulangan.',
+        highlights: ['Pilihan paket Umrah & Haji terpercaya', 'Pembimbing ibadah berpengalaman', 'Akomodasi & layanan jamaah premium'],
+        url: 'https://tanurmuthmainnah.com',
+        waMessage: "Halo Han's Corp., saya ingin berkonsultasi mengenai paket Haji / Umrah Tanur Muthmainnah."
+      },
+      nongkrong: {
+        badge: '05 / COMMUNITY',
+        icon: 'groups',
+        title: 'Nongkrong Academy',
+        subtitle: 'Community, Skills & Self-Development',
+        desc: 'Wadah komunitas interaktif bagi profesional, mahasiswa, dan pelaku usaha untuk berbagi insight praktis, mengasah soft-skill, serta memperluas relasi kolaboratif secara santai namun produktif.',
+        highlights: ['Sesi diskusi, workshop & networking rutin', 'Pengembangan skill praktis & mindset bisnis', 'Terhubung langsung dengan ekosistem Han\'s Corp.'],
+        url: 'https://nongkrongacademy.tujuhub.id/level-1-entrepreneur',
+        waMessage: "Halo Han's Corp., saya tertarik bergabung dengan komunitas Nongkrong Academy."
+      },
+      exa: {
+        badge: '06 / HARDWARE & SOFTWARE',
+        icon: 'developer_board',
+        title: 'EXA.ID',
+        subtitle: 'Digital Agency, IT & Computing Solutions',
+        desc: 'Mitra teknologi di ekosistem Han\'s Corp. yang melayani pengembangan website, aplikasi bisnis, desain UI/UX, pengadaan hardware komputasi, hingga solusi digitalisasi perusahaan.',
+        highlights: ['Pembuatan Website, Aplikasi & Digital Branding', 'Solusi Hardware & Infrastruktur IT', 'Konsultasi transformasi digital untuk UMKM & korporasi'],
+        url: 'https://raihancahtra26.github.io/simservice/',
+        waMessage: "Halo Han's Corp., saya ingin berdiskusi mengenai layanan IT & Digital Agency dari EXA.ID."
+      },
+      karir: {
+        badge: '07 / CAREER',
+        icon: 'work_history',
+        title: 'Karir & Jejaring Talenta',
+        subtitle: 'Career Opportunities & Talent Network',
+        desc: 'Bergabunglah bersama ekosistem Han\'s Corp. untuk mengembangkan karir di sektor finansial, properti, edukasi, teknologi, maupun pemasaran digital dengan dukungan pelatihan berkelanjutan.',
+        highlights: ['Peluang karir penuh waktu & kemitraan fleksibel', 'Lingkungan kerja kolaboratif lintas industri', 'Mentoring & jenjang pengembangan diri'],
+        url: 'https://indokerja.id/companies/hanscorp',
+        waMessage: "Halo Han's Corp., saya tertarik mengetahui peluang karir yang tersedia di ekosistem Han's Corp."
+      }
+    };
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function openPrudentialModal() {
+      openModal('prudential-modal');
+    }
+
+    function openBrightonModal(tab = 'portal') {
+      switchBrightonTab(tab);
+      openModal('brighton-modal');
+    }
+
+    function switchBrightonTab(tab) {
+      const btnPortal = document.getElementById('br-tab-portal');
+      const btnTitip = document.getElementById('br-tab-titip');
+      const panelPortal = document.getElementById('br-panel-portal');
+      const panelTitip = document.getElementById('br-panel-titip');
+
+      if (tab === 'portal') {
+        btnPortal.className = 'flex-1 py-2.5 px-4 rounded-full text-xs sm:text-sm font-bold bg-m3-primary text-white transition-all';
+        btnTitip.className = 'flex-1 py-2.5 px-4 rounded-full text-xs sm:text-sm font-bold bg-white text-m3-on-surface-variant border border-m3-outline-variant transition-all';
+        panelPortal.classList.remove('hidden');
+        panelTitip.classList.add('hidden');
+      } else {
+        btnTitip.className = 'flex-1 py-2.5 px-4 rounded-full text-xs sm:text-sm font-bold bg-m3-primary text-white transition-all';
+        btnPortal.className = 'flex-1 py-2.5 px-4 rounded-full text-xs sm:text-sm font-bold bg-white text-m3-on-surface-variant border border-m3-outline-variant transition-all';
+        panelTitip.classList.remove('hidden');
+        panelPortal.classList.add('hidden');
+      }
+    }
+
+    function openVentureModal(key) {
+      const v = ventureDetails[key];
+      if (!v) return;
+      document.getElementById('vm-badge').textContent = v.badge;
+      document.getElementById('vm-icon').textContent = v.icon;
+      document.getElementById('vm-title').textContent = v.title;
+      document.getElementById('vm-subtitle').textContent = v.subtitle;
+      document.getElementById('vm-desc').textContent = v.desc;
+      document.getElementById('vm-highlights').innerHTML = v.highlights.map(h => `
+        <div class="flex items-center gap-2.5 text-sm text-m3-on-surface">
+          <span class="material-symbols-rounded text-m3-primary text-[18px]">check_circle</span>
+          <span>${h}</span>
+        </div>
+      `).join('');
+      document.getElementById('vm-site-link').href = v.url;
+      document.getElementById('vm-wa-link').href = `https://wa.me/${HANSCORP_WA}?text=${encodeURIComponent(v.waMessage)}`;
+      openModal('venture-modal');
+    }
+
+    /* --------------------------------------------------------------------- */
+    /* 5. SEARCH MODAL LOGIC                                                 */
+    /* --------------------------------------------------------------------- */
+    const searchableItems = [
+      { title: 'Prudential — Form Konsultasi', desc: 'Asuransi kesehatan, jiwa & proteksi', action: () => { closeModal('search-modal'); openPrudentialModal(); } },
+      { title: 'Brighton — Portal & Titip Properti', desc: 'brighton.co.id/raihancahtrarizqyprianpratama', action: () => { closeModal('search-modal'); openBrightonModal('portal'); } },
+      { title: 'EXA.ID — Digital & IT Agency', desc: 'raihancahtra26.github.io/simservice', action: () => { closeModal('search-modal'); window.open('https://raihancahtra26.github.io/simservice/', '_blank'); } },
+      { title: 'Generation Academy', desc: 'getwestra.com/generationacademy', action: () => { closeModal('search-modal'); window.open('https://getwestra.com/generationacademy', '_blank'); } },
+      { title: 'Tanur Muthmainnah', desc: 'tanurmuthmainnah.com', action: () => { closeModal('search-modal'); window.open('https://tanurmuthmainnah.com', '_blank'); } },
+      { title: 'Nongkrong Academy', desc: 'nongkrongacademy.tujuhub.id/level-1-entrepreneur', action: () => { closeModal('search-modal'); window.open('https://nongkrongacademy.tujuhub.id/level-1-entrepreneur', '_blank'); } },
+      { title: 'Karir Han\'s Corp.', desc: 'indokerja.id/companies/hanscorp', action: () => { closeModal('search-modal'); window.open('https://indokerja.id/companies/hanscorp', '_blank'); } },
+      { title: 'Hubungi WhatsApp Resmi', desc: '0857 2963 7865', action: () => { closeModal('search-modal'); window.location.hash = '#kontak'; } }
+    ];
+
+    function openSearchModal() {
+      openModal('search-modal');
+      const input = document.getElementById('search-input');
+      input.value = '';
+      handleSearchFilter('');
+      setTimeout(() => input.focus(), 100);
+    }
+
+    function handleSearchFilter(query) {
+      const q = query.toLowerCase().trim();
+      const filtered = searchableItems.filter(item =>
+        item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q)
+      );
+
+      const container = document.getElementById('search-results');
+      if (filtered.length === 0) {
+        container.innerHTML = `<p class="col-span-2 text-sm text-m3-on-surface-variant py-4 text-center">Tidak ditemukan hasil untuk "${query}".</p>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((item, idx) => `
+        <button type="button" data-sidx="${idx}" class="search-res-btn text-left p-3.5 rounded-2xl bg-m3-surface-container-low hover:bg-m3-primary-container/60 border border-m3-outline-variant/40 transition-colors flex items-center justify-between gap-2">
+          <div>
+            <p class="text-sm font-bold text-m3-on-surface">${item.title}</p>
+            <p class="text-xs text-m3-on-surface-variant mt-0.5">${item.desc}</p>
+          </div>
+          <span class="material-symbols-rounded text-m3-primary text-[18px]">north_east</span>
+        </button>
+      `).join('');
+
+      container.querySelectorAll('.search-res-btn').forEach((btn, i) => {
+        btn.addEventListener('click', filtered[i].action);
+      });
+    }
+
+    /* --------------------------------------------------------------------- */
+    /* 6. FORMS, WHATSAPP REDIRECT & CLIPBOARD HELPER (No alert())           */
+    /* --------------------------------------------------------------------- */
+    let selectedPruProtection = 'Asuransi Kesehatan';
+    let selectedPruTime = '08.00 - 11.00';
+
+    function selectPruProtection(btn) {
+      selectedPruProtection = btn.dataset.value;
+      document.querySelectorAll('.pru-type-card').forEach(card => {
+        const icon = card.querySelector('.material-symbols-rounded');
+        const label = card.querySelector('span:last-child');
+        if (card === btn) {
+          card.className = 'pru-type-card flex flex-col items-center justify-center text-center gap-2 p-4 min-h-[108px] rounded-2xl border-2 border-m3-primary bg-m3-primary-container/35 text-m3-primary transition-all shadow-xs';
+          icon.className = 'material-symbols-rounded text-[26px]';
+          label.className = 'text-xs sm:text-sm font-semibold leading-snug';
+        } else {
+          card.className = 'pru-type-card flex flex-col items-center justify-center text-center gap-2 p-4 min-h-[108px] rounded-2xl border border-m3-outline-variant bg-white hover:bg-m3-surface-container-low text-m3-on-surface transition-all';
+          icon.className = 'material-symbols-rounded text-[26px] text-m3-on-surface-variant';
+          label.className = 'text-xs sm:text-sm font-medium leading-snug';
+        }
+      });
+    }
+
+    function selectPruTime(btn) {
+      selectedPruTime = btn.dataset.value;
+      document.querySelectorAll('.pru-time-pill').forEach(pill => {
+        if (pill === btn) {
+          pill.className = 'pru-time-pill px-4 py-3 rounded-full border-2 border-m3-primary bg-m3-primary-container/35 text-m3-primary text-xs sm:text-sm font-semibold text-center leading-tight transition-all';
+        } else {
+          pill.className = 'pru-time-pill px-4 py-3 rounded-full border border-m3-outline-variant bg-white hover:bg-m3-surface-container-low text-m3-on-surface text-xs sm:text-sm font-medium text-center leading-tight transition-all';
+        }
+      });
+    }
+
+    function handleMainContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('c-name').value.trim();
+      const email = document.getElementById('c-email').value.trim();
+      const topic = document.getElementById('c-topic').value;
+      const msg = document.getElementById('c-message').value.trim();
+
+      const text = `Halo Han's Corp.,\n\nNama: ${name}\nEmail: ${email}\nTopik: ${topic}\nPesan:\n${msg}\n\n(Dikirim melalui website hanscorp.my.id)`;
+      window.open(`https://wa.me/${HANSCORP_WA}?text=${encodeURIComponent(text)}`, '_blank');
+      showSnackbar('Membuka WhatsApp resmi Han\'s Corp. ...');
+    }
+
+    function buildPrudentialText() {
+      const name = document.getElementById('pru-name').value.trim() || '-';
+      const email = document.getElementById('pru-email').value.trim() || '-';
+      const phone = document.getElementById('pru-phone').value.trim() || '-';
+      const city = document.getElementById('pru-city').value.trim() || '-';
+
+      return `Halo Han's Corp. (Prudential),\nSaya ingin mengajukan Konsultasi Proteksi:\n\n• Nama: ${name}\n• Alamat Email: ${email}\n• Nomor Telepon: ${phone}\n• Domisili: ${city}\n• Jenis Proteksi yang Dibutuhkan: ${selectedPruProtection}\n• Waktu Ingin Dihubungi Tenaga Pemasar: ${selectedPruTime}\n\nTerima kasih.`;
+    }
+
+    function buildPrudentialText() {
+      const name = document.getElementById('pru-name').value.trim() || '-';
+      const email = document.getElementById('pru-email').value.trim() || '-';
+      const phone = document.getElementById('pru-phone').value.trim() || '-';
+      const city = document.getElementById('pru-city').value.trim() || '-';
+      const type = document.getElementById('pru-type').value;
+      const time = document.getElementById('pru-time').value;
+
+      return `Halo Han's Corp. (Prudential),\nSaya ingin mengajukan Konsultasi Proteksi:\n\n• Nama: ${name}\n• Email: ${email}\n• No. Telepon: ${phone}\n• Domisili: ${city}\n• Jenis Proteksi: ${type}\n• Waktu Dihubungi: ${time}\n\nTerima kasih.`;
+    }
+
+    function handlePrudentialSubmit(e) {
+      e.preventDefault();
+      const text = buildPrudentialText();
+      window.open(`https://wa.me/${HANSCORP_WA}?text=${encodeURIComponent(text)}`, '_blank');
+      closeModal('prudential-modal');
+      showSnackbar('Ringkasan konsultasi Prudential diarahkan ke WhatsApp!');
+    }
+
+    function copyPrudentialSummary() {
+      copyText(buildPrudentialText(), 'Ringkasan konsultasi Prudential berhasil disalin!');
+    }
+
+    function buildBrightonText() {
+      const owner = document.getElementById('br-owner').value.trim() || '-';
+      const wa = document.getElementById('br-wa').value.trim() || '-';
+      const type = document.getElementById('br-type').value;
+      const price = document.getElementById('br-price').value.trim() || '-';
+      const legal = document.getElementById('br-legal').value;
+      const size = document.getElementById('br-size').value.trim() || '-';
+      const addr = document.getElementById('br-address').value.trim() || '-';
+
+      return `Halo Han's Corp. (Brighton Property),\nSaya ingin menitipkan pemasaran properti:\n\n• Nama Pemilik: ${owner}\n• WhatsApp: ${wa}\n• Transaksi: ${type}\n• Harga: ${price}\n• Legalitas: ${legal}\n• Luas: ${size}\n• Alamat & Detail:\n${addr}`;
+    }
+
+    function handleBrightonSubmit(e) {
+      e.preventDefault();
+      const text = buildBrightonText();
+      window.open(`https://wa.me/${HANSCORP_WA}?text=${encodeURIComponent(text)}`, '_blank');
+      closeModal('brighton-modal');
+      showSnackbar('Data titip properti Brighton diarahkan ke WhatsApp!');
+    }
+
+    function copyBrightonSummary() {
+      copyText(buildBrightonText(), 'Format data titip properti berhasil disalin!');
+    }
+
+    /* Clipboard fallback using document.execCommand('copy') for iFrame safety */
+    function copyText(text, successMsg) {
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.focus();
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showSnackbar(successMsg);
+      } catch (err) {
+        showSnackbar('Gagal menyalin teks otomatis.');
+      }
+    }
+
+    /* Material 3 Snackbar */
+    let snackbarTimeout;
+    function showSnackbar(message) {
+      const bar = document.getElementById('m3-snackbar');
+      document.getElementById('snackbar-text').textContent = message;
+      bar.classList.remove('hidden');
+      bar.classList.add('flex');
+      clearTimeout(snackbarTimeout);
+      snackbarTimeout = setTimeout(() => {
+        bar.classList.add('hidden');
+        bar.classList.remove('flex');
+      }, 3600);
+    }
+
+    /* --------------------------------------------------------------------- */
+    /* 7. MOBILE MENU & LANGUAGE SWITCHER (ID / EN)                          */
+    /* --------------------------------------------------------------------- */
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobile-drawer');
+      const icon = document.getElementById('mobile-menu-icon');
+      const isHidden = drawer.classList.contains('hidden');
+      if (isHidden) {
+        drawer.classList.remove('hidden');
+        icon.textContent = 'close';
+        document.body.style.overflow = 'hidden';
+      } else {
+        drawer.classList.add('hidden');
+        icon.textContent = 'menu';
+        document.body.style.overflow = '';
+      }
+    }
+
+    const i18nDict = {
+      id: {
+        nav_profile: "Profil Han's Corp",
+        nav_who: 'Siapa Kami',
+        nav_impact: 'Pencapaian & Skala',
+        nav_pillars: 'Pilar Penciptaan Nilai',
+        nav_ecosystem: 'Ekosistem Bisnis',
+        nav_solutions: 'Solusi & Nilai',
+        nav_partnership: 'Kemitraan',
+        nav_career: 'Karir',
+        nav_cta: 'Hubungi Kami',
+        hero_prefix: 'Membangun',
+        hero_btn_explore: 'Jelajahi Ekosistem',
+        hero_btn_discover: "Kenali Han's Corp."
+      },
+      en: {
+        nav_profile: "About Han's Corp",
+        nav_who: 'Who We Are',
+        nav_impact: 'Scale & Impact',
+        nav_pillars: 'Value Pillars',
+        nav_ecosystem: 'Business Ecosystem',
+        nav_solutions: 'Solutions',
+        nav_partnership: 'Partnership',
+        nav_career: 'Career',
+        nav_cta: "Let's Talk",
+        hero_prefix: 'Elevating Your',
+        hero_btn_explore: 'Explore Ecosystem',
+        hero_btn_discover: "Discover Han's Corp."
+      }
+    };
+
+    function setLanguage(lang) {
+      const dict = i18nDict[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      const idBtn = document.getElementById('lang-id');
+      const enBtn = document.getElementById('lang-en');
+      if (idBtn && enBtn) {
+        if (lang === 'id') {
+          idBtn.className = 'px-3 py-1 rounded-full text-xs font-bold transition-all bg-m3-primary text-white shadow-sm';
+          enBtn.className = 'px-3 py-1 rounded-full text-xs font-bold transition-all text-m3-on-surface-variant hover:text-m3-on-surface';
+        } else {
+          enBtn.className = 'px-3 py-1 rounded-full text-xs font-bold transition-all bg-m3-primary text-white shadow-sm';
+          idBtn.className = 'px-3 py-1 rounded-full text-xs font-bold transition-all text-m3-on-surface-variant hover:text-m3-on-surface';
+        }
+      }
+      showSnackbar(lang === 'id' ? 'Bahasa diubah ke Indonesia (ID)' : 'Language switched to English (EN)');
+    }
+
+    // Close modals when clicking backdrop or pressing Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        ['search-modal', 'prudential-modal', 'brighton-modal', 'venture-modal'].forEach(closeModal);
+      }
+    });
+    ['search-modal', 'prudential-modal', 'brighton-modal', 'venture-modal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) closeModal(id);
+      });
+    });
+
+    // Initialize interactive hero slider on load
+    window.addEventListener('DOMContentLoaded', () => {
+      selectHeroSlide(0);
+    });
+  </script>
+</body>
+</html>
